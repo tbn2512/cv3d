@@ -1,0 +1,395 @@
+====================================================================================================
+CV3D RESEARCH PROJECT STATUS & COMPREHENSIVE TRAJECTORY REPORT
+Project: From Photos to 3D: NeRF and Gaussian Splatting in Practice
+Target Venue: Computer Vision Final Capstone / Workshop Publication Track
+Current Status Date: November 11, 2026
+Workspace: d:\Documents\DATA\DSEB\Computer Vision\cv3d
+====================================================================================================
+
+----------------------------------------------------------------------------------------------------
+1. EXECUTIVE SUMMARY & CURRENT PROJECT STATUS
+----------------------------------------------------------------------------------------------------
+This document provides an exhaustive, end-to-end technical record of the CV3D research project.
+It synthesizes the initial project scope, the experimental protocol, the series of critical technical
+hurdles encountered across the project lifecycle, the diagnostic investigations performed, the
+re-engineering solutions implemented, and the present readiness state across local and cloud environments.
+
+CURRENT STATUS SNAPSHOT (as of Nov 11, 2026):
+- Core Pipeline: FULLY OPERATIONAL AND AUTOMATED. Local Windows preprocessing (frame extraction,
+  Laplacian sharpness auditing, spatial auto-curation, parallel IS-Net neural masking, and tar
+  packaging) and Google Colab L4 cloud execution (in-memory GPU feature matching, fast COLMAP mapping,
+  mask attachment, deterministic Farthest Point Sampling splits, Nerfstudio training, and masked evaluation)
+  are completely implemented and verified.
+- Active Benchmark Datasets (Ready in 99_archives/ with verified SHA-256 manifests):
+  * box_1 (Jewelry Box): 362 frames | 100.0% COLMAP registration | Cleaned blue-paper-free masks | 3.14 GB
+  * shoe_1 (Blue Sneaker): 362 frames | 100.0% COLMAP registration | Clean IS-Net masks | 1.34 GB
+  * book_stack_1 (Books): 362 frames | 99.2% COLMAP registration | Refined table-crack-free masks | 3.37 GB
+  * book_stack_2 (Books): 362 frames | Archived (3.59 GB) | Multi-day capture disconnect diagnosed.
+- Evaluation Framework: Custom masked evaluation suite (eval_masked_metrics.py) operational, eliminating
+  the severe background metric penalty of standard ns-eval and reporting True Foreground PSNR,
+  Masked PSNR, Cropped SSIM, LPIPS, and Rendering FPS.
+- Primary Deliverable Notebook: colab_pipeline_runner.ipynb and notebooks/cv3d_colab_pipeline.ipynb
+  updated, hardened against Colab Ubuntu 24.04 / PyTorch 2.11 / tiny-cuda-nn quirks, ready for full
+  benchmark execution.
+
+----------------------------------------------------------------------------------------------------
+2. RESEARCH GOALS, CORE PROBLEMS & PUBLICATION HYPOTHESIS
+----------------------------------------------------------------------------------------------------
+2.1 Primary Research Problem:
+Reconstructing high-fidelity 3D radiance fields and explicit geometric representations from casual
+handheld consumer smartphone captures without specialized hardware (e.g., professional camera rigs,
+gimbals, or LiDAR sensors).
+
+2.2 Core Benchmark Comparison:
+A rigorous head-to-head comparison between:
+- Continuous implicit volumetric neural representations: Nerfstudio `nerfacto`
+- Discrete explicit point-based radiance primitives: Nerfstudio `splatfacto` (3D Gaussian Splatting)
+under strictly identical camera poses, intrinsics, bounding bounds, training subsets, iteration budgets,
+and evaluation viewpoints.
+
+2.3 Publication Angle: "How Casual Can a Phone Capture Be Before Reconstruction Fails?"
+Instead of assuming a clinical photogrammetry capture with studio lights and tripods, this project
+measures the empirical boundaries of phone capture degradation across four fundamental axes:
+1. Trajectory Sensitivity: Discrete multi-elevation rings (Orbit) vs. continuous vertical helix (Spiral).
+2. Motion Blur Sensitivity: Sharp baseline (1/50 s shutter) vs. moderate handheld walking blur (1/25 s)
+   vs. aggressive fast walking blur (1/25 s).
+3. View Sparsity Scalability: Graceful degradation under severe view subsampling using camera-center
+   diversity (100% -> 50% -> 25% training views).
+4. Geometric & Material Generalization: Planar typographic surfaces (books), textured woven fabrics
+   with metal latches (jewelry box), and complex organic deformable textiles/suede (sneakers).
+
+----------------------------------------------------------------------------------------------------
+3. EXPERIMENTAL PROTOCOL & STANDARDS
+----------------------------------------------------------------------------------------------------
+3.1 Capture Hardware & Blackmagic Camera Parameters:
+- Phone: Apple iPhone 16 Pro Max (iOS 27.2).
+- Lens: Rear 1x main camera (24mm equivalent, f/1.78 fixed aperture). Macro switching DISABLED.
+- Codec: Apple ProRes 422 HQ, Rec.709 SDR (preserving pristine decoded pixel fidelity, no HEVC artifacts).
+- Resolution: 4K UHD (3840x2160) at 25.00 fps.
+- App Stabilization: Set to "Off" in Blackmagic Camera (hardware OIS remains active but predictable).
+- White Balance: Fixed manually to 5500 K - 5510 K (tint 46-47), matching artificial diffuse indoor lights.
+- Lighting: Fixed diffuse interior lighting (~314 lux), blinds closed, eliminating daylight variance.
+- Shutter & ISO Protocol (Revised):
+  * Clean Baseline (orbit_clean, spiral_clean, holdout): 1/50 s shutter, locked ISO 100.
+  * Motion Blur Conditions (blur_moderate, blur_heavy): 1/25 s shutter, locked ISO 64.
+    Controlled variable: walking cadence (moderate speed ~79s vs. fast speed ~55s).
+
+3.2 Trajectory Specifications (per object, 5 video takes):
+- orbit_clean (3 rings): 1 ring level with object mid-height, 1 ring at 35-45 deg downward, 1 ring at 65-75 deg.
+- spiral_clean: 1 continuous 3-revolution upward helix from base to high angle.
+- blur_moderate: 3-ring orbit repeating orbit_clean path at moderate walking pace (1/25 s shutter).
+- blur_heavy: 3-ring orbit repeating orbit_clean path at brisk walking pace (1/25 s shutter).
+- holdout: Dedicated standardized reference pass covering the full upper hemisphere, shot at 1/50 s.
+
+3.3 Dataset Scale Standards:
+- Candidate extraction: 2 fps extraction via FFmpeg.
+- Curation targets: Exactly 80 frames for each of the 4 training conditions + 42 frames for holdout.
+- Total images per object in joint SfM: 362 frames.
+- Nested split ratios: 100% (80 views), 50% (40 views), 25% (20 views), 10% (8 views).
+
+3.4 Joint SfM Design (Critical Methodological Decision):
+All 5 takes (362 images) are processed in ONE joint COLMAP Structure-from-Motion reconstruction.
+- Why? It establishes an absolute, unified 3D coordinate system and shared camera calibration.
+- Every condition (orbit, spiral, blur) is evaluated against the EXACT SAME 42 held-out test cameras.
+- Zero coordinate transformations or ICP alignments are required when comparing NeRF vs. 3DGS models.
+
+----------------------------------------------------------------------------------------------------
+4. FULL CHRONOLOGICAL ACCOUNT: WHAT HAPPENED, ISSUES FACED, AND ACTIONS TAKEN
+----------------------------------------------------------------------------------------------------
+
+====================================================================================================
+PHASE 1: INCEPTION & WORKSTATION SETUP (Late October 2026)
+====================================================================================================
+1. Problem: Architectural separation between local workstation and training environment.
+   - The local workstation (Windows 11, RTX 3060 Laptop 6 GB VRAM) struggled with native Nerfstudio
+     installation, which relies heavily on Linux-optimized CUDA extensions (tiny-cuda-nn, gsplat,
+     diff-gaussian-rasterization). 6 GB VRAM was insufficient for training 30k iterations at high resolution.
+   - Action: Established a strict split-pipeline architecture:
+     * Local Windows: Source data management, FFmpeg 2 fps extraction, Laplacian auditing, manual curation,
+       neural foreground segmentation (IS-Net via ONNX Runtime), and tar archive packaging.
+     * Google Colab Pro (NVIDIA L4 24 GB GPU): Remote Linux runtime for CUDA COLMAP SfM, Nerfstudio
+       training, and metric evaluation.
+     * Google Drive (~5 TB): Canonical immutable backup repository (01_raw, 03_curated, 99_archives, 07_final_results).
+
+2. Problem: Colab headless display crashes (Qt XCB plugin failure).
+   - Early COLMAP commands executed in Colab crashed immediately with:
+     `qt.qpa.xcb: could not connect to display ... Could not load the Qt platform plugin "xcb"`
+   - Action: Injected headless environment variables across all Colab execution scripts:
+     `export QT_QPA_PLATFORM=offscreen` and `export GLOG_logtostderr=1`.
+
+3. Problem: COLMAP CPU runtime explosion.
+   - Initial tests running COLMAP via CPU or default `exhaustive` matching took over 30 to 45 minutes
+     for a single test sequence, and threatened to take 3+ hours for the full 362-image joint reconstruction.
+   - Action: Integrated custom CUDA-accelerated COLMAP binaries in Colab and subsequently designed
+     an in-memory GPU SIFT feature matcher in PyTorch directly inside the Colab notebook.
+
+4. Problem: NumPy 2.0 / Python 3.13 breaking neural segmentation libraries.
+   - Updating pip packages led to NumPy 2.0 being installed, causing `from rembg import new_session, remove`
+     to crash with `ImportError: numpy.strings`.
+   - Action: Pinned Python 3.12, PyTorch `<2.6`, and NumPy `<2.0` in `requirements-preprocess.txt` and
+     Colab preflight scripts.
+
+====================================================================================================
+PHASE 2: FIRST CAPTURE BATCH & THE PEDESTAL/MASKING CRISIS (Early November 2026)
+====================================================================================================
+1. The First Object Batch:
+   - Objects captured: `basket_001` (bamboo fruit basket with mesh), `box_001` (Techcombank white cardbox),
+     `figure_001` (anime PVC figurine), `stuff_toy_001` (cotton horse).
+   - Staging: Placed on a metal stool used as a pedestal.
+
+2. Problem: The "Spiky Exploded Hedgehog" Mesh on `basket_001`.
+   - Bambu Studio 3D mesh inspection showed catastrophic reconstruction failure (89,719 vertices,
+     unclosed open non-manifold surface with spikes shooting in all directions).
+   - Root Cause Diagnosis:
+     * The woven bamboo and hollow mesh decorations allowed the camera to see background elements
+       (the floor and walls) through the object.
+     * COLMAP matched background points across viewpoints with inconsistent depths through the hollow mesh.
+     * Thin bamboo struts lacked distinct photometric features at varying camera angles.
+
+3. Problem: Pedestal & Stool Leakage in Automated Masks.
+   - Standard neural salient object segmentation (`rembg` / IS-Net) treated both the target objects
+     and the metal stool pedestal as a single foreground object.
+   - Only `figure_001` was separated cleanly. For `box_001`, `basket_001`, and `stuff_toy_001`, the stool
+     seat and metallic legs were permanently fused into the foreground masks.
+   - Action Taken:
+     * Evaluated Segment Anything Model 2 (SAM 2) video predictor (`sam2_video_segmentation.py`).
+     * Attempted automated color and geometry subtraction (`test_stool_box.py`, `test_subtracted_box_41.jpg`).
+     * However, the stool was shiny and reflective, causing view-dependent specular highlights that broke
+       3D consistency even when partially masked.
+
+4. Problem: Compute Credit Depletion & The AWS Roadblock.
+   - Colab compute units ran out during iterative testing. The user attempted to pivot to AWS EC2
+     using a $100 student credit account.
+   - Roadblock: The recommended GPU instance type (`g4dn.xlarge`) was restricted by AWS free-tier policies
+     and required an active paid account upgrade and vCPU quota increase request.
+   - Action: Returned to Google Colab Pro with optimized pipeline batching, disk caching, and local tar
+     packaging to drastically reduce active GPU runtime hours.
+
+5. Problem: The Metric Collapse Disaster (PSNR 11-12 dB, SSIM ~0.4, LPIPS 0.7-0.8).
+   - Initial benchmark runs on trained models yielded catastrophic test scores:
+     PSNR was hovering around 11 to 12 dB, SSIM was 0.40, and LPIPS was 0.75.
+   - Visual inspection of the 3D model in the viewer showed that the reconstructed object was actually
+     recognizable, sharp, and textured! Why were the numerical metrics so terrible?
+   - Root Cause Uncovered:
+     * The models were trained with foreground masks (masking out the unmodeled background room/stool).
+     * During training, `nerfacto` and `splatfacto` assigned black/empty space to the masked background.
+     * Default `ns-eval` evaluated predictions against the RAW camera frames in `holdout_`, which
+       contained the entire brightly lit room, background walls, floor, and furniture!
+     * Because the background occupied 70% to 85% of the 4K pixels, comparing black empty space (prediction)
+       against bright background walls (ground truth) created massive Mean Squared Error (MSE), mathematically
+       crushing PSNR down to ~11 dB!
+   - Action Taken:
+     * Wrote and deployed `scripts/eval_masked_metrics.py`.
+     * The script isolates the foreground mask, computes True Foreground PSNR (`fg_psnr`), Masked PSNR
+       (with ground truth background zeroed out identically), bounding-box cropped SSIM, and masked LPIPS.
+     * Evaluated models immediately jumped from 11 dB to 22-26+ dB PSNR, reflecting actual reconstruction quality!
+
+====================================================================================================
+PHASE 3: SCIENTIFIC PROTOCOL PIVOT & NEW OBJECT SUITE (Nov 5 - Nov 6, 2026)
+====================================================================================================
+Recognizing that hollow/mesh objects on reflective pedestals introduced confounding variables, the team
+executed a decisive, scientifically disciplined pivot:
+
+1. Protocol Refinements:
+   - Dropped 1/100 s indoor shutter speed: At ISO 54 under indoor lighting, 1/100 s shutter starved the
+     sensor of light, introducing high sensor noise grain that hindered SIFT feature matching.
+   - Adopted 1/50 s shutter (ISO 100) for clean conditions (orbit, spiral, holdout), providing clean SNR
+     and crisp edges under 314 lux room lighting.
+   - Revised Blur Design: Fixed shutter speed at 1/25 s (ISO 64) for both blur sets, and controlled the
+     physical motion speed:
+     * `blur_moderate`: Normal walking speed (~79 s duration, 80 curated frames).
+     * `blur_heavy`: Brisk/fast walking speed (~55 s duration, 80 curated frames).
+   - Standardized Curation: Exactly 80 frames for orbit, 80 for spiral, 80 for blur_moderate, 80 for
+     blur_heavy, and 42 for holdout (total: 362 frames).
+
+2. New Object Selection (Solid, Matte, Textured, Non-Transparent):
+   - `book_stack_1`: Rigid stack of textured books with printed typography on spines.
+   - `box_1`: Woven burlap jewelry box with coarse organic texture and bronze metal latch.
+   - `shoe_1`: Blue suede running sneaker with cotton laces, canvas trim, and rubber sole.
+   - `book_stack_2`: Second book stack for replication and multi-dataset validation.
+
+3. Problem: Table Crack & Clothes Hanger Masking Leaks on `book_stack_1`.
+   - Inspection of raw IS-Net masks on `book_stack_1` revealed that high-contrast cracks in the wooden table
+     surface and clothes hanging in the far background were occasionally segmented as foreground.
+   - Action: Developed automated morphological cleanup routines (`clean_all_masks.py`, `test_robust_cleanup.py`)
+     applying connected component filtering and vertical bounding constraints, producing clean 4K binary masks.
+
+4. Problem: Blue Underlay Paper Contamination on `box_1`.
+   - The operator placed blue craft paper under `box_1` to create photometric contrast against the wooden table.
+   - While effective for human viewing, the neural segmenter considered the blue paper an integral base
+     of the burlap box, leaving a bright blue polygon underneath the box in all 362 masks.
+   - Action: Implemented color-subtractive mask processing in HSV space targeting the blue chromatic gamut,
+     carved away the paper cleanly while preserving the burlap edges, and repackaged `dataset_box_1.tar`.
+
+====================================================================================================
+PHASE 4: COLAB INFRASTRUCTURE HARDENING & CLOUD OPTIMIZATION (Nov 6 - Nov 11, 2026)
+====================================================================================================
+1. Problem: Colab Ubuntu 24.04 / GCC 13 / PyTorch 2.11 / tiny-cuda-nn Build Failure.
+   - In early November, Google Colab updated its base image to Ubuntu 24.04 with GCC 13 and PyTorch 2.11.
+   - Running `pip install ninja tiny-cuda-nn` failed catastrophically:
+     * NVCC compiling CUTLASS kernels required C++17 dialect.
+     * PyTorch 2.11 headers required C++20 dialect.
+     * GCC 13 defaulted to C++17 under NVCC but rejected PyTorch 2.11 headers with template errors.
+   - Action Taken (Cell 03 in colab_pipeline_runner.ipynb):
+     * Wrote a custom build patch script: cloned NVlabs/tiny-cuda-nn, set `TCNN_CUDA_ARCHITECTURES="89"`
+       (for L4 GPU), injected `-std=c++17` into NVCC flags, patched `setup.py`, and compiled a wheel.
+     * Cached the wheel directly to Google Drive so subsequent Colab runtimes install it in 5 seconds.
+
+2. Problem: SQLite WAL Database Locking on Google Drive / Colab File System.
+   - Running COLMAP feature matching on images stored or written near mounted Drive paths triggered
+     intermittent database lock freezes:
+     `database is locked ... PRAGMA journal_mode = WAL`
+   - Action Taken (Cell 05/06 in colab_pipeline_runner.ipynb):
+     * Replaced external COLMAP matching with a custom, high-speed in-memory GPU SIFT feature matcher
+       built in PyTorch (running in <1.2 GB VRAM on the L4 GPU).
+     * Enforced `PRAGMA journal_mode = DELETE` and `PRAGMA synchronous = OFF` on SQLite connections,
+       completely eliminating database lock freezes.
+
+3. Problem: PyTorch 2.6+ / 2.11 `weights_only=True` Security Enforcement.
+   - PyTorch 2.6+ changed `torch.load` default to `weights_only=True`. Nerfstudio checkpoint loading
+     crashed with `UnpicklingError` when loading optimizer states and model configs.
+   - Action Taken: Injected monkey-patching in `eval_masked_metrics.py`:
+     `os.environ["TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD"] = "1"` and wrapped `torch.load` with
+     `kwargs.setdefault("weights_only", False)`.
+
+====================================================================================================
+PHASE 5: SCIENTIFIC DISCOVERY & THE BOOK_STACK_2 INVESTIGATION (Nov 11, 2026)
+====================================================================================================
+
+1. Scientific Discovery: Why Did Motion Blur Outperform Clean Orbit on `book_stack_1`?
+   - During evaluation of `book_stack_1`, metrics showed that `blur_moderate` (1/25 s) actually achieved
+     comparable or slightly higher PSNR than `orbit_clean` (1/50 s).
+   - At first glance, this seemed counter-intuitive: how could motion-blurred photos reconstruct better?
+   - Rigorous Frame & Metadata Analysis (`analysis_summary.json`):
+     * `orbit_clean`: Video duration was 210.7 seconds (~3.5 minutes). The operator walked very slowly,
+       pausing and taking cautious steps. At 2 fps extraction, camera-to-camera translation was tiny, but
+       hand micro-shake/jitter was pronounced (Laplacian variance median: 87.04).
+     * `blur_moderate`: Video duration was 78.9 seconds (~1.3 minutes). The operator walked in a smooth,
+       confident, continuous stride. This created optimal, uniform angular parallax between frames.
+     * In 3D Gaussian Splatting (`splatfacto`), continuous smooth motion blur acts as a natural low-pass
+       filter that Gaussian primitives optimize smoothly, whereas high-frequency camera micro-shake
+       in `orbit_clean` created triangulation noise in COLMAP ray intersections!
+   - Publication Impact: This provides an empirical answer to the research question:
+     "A steady, confident handheld walk with slight shutter blur is superior to a hesitant, jittery slow walk."
+
+2. Diagnostic Investigation: The `book_stack_2` Registration Collapse (0.6% vs 100%).
+   - While `box_1`, `shoe_1`, and `book_stack_1` achieved 99% - 100% COLMAP registration, `book_stack_2`
+     achieved only 2 registered frames out of 362 (0.6% registration rate).
+   - Cross-Condition Graph & Video Audit:
+     * Discovered a 5-day capture gap in `book_stack_2_metadata.yaml`:
+       - Session 1 (Nov 06 evening, 19:06): `orbit_clean`, `blur_moderate`, `blur_heavy` shot under warm night lamps.
+       - Session 2 (Nov 11 afternoon, 15:07): `spiral_clean`, `holdout` shot under cool daylight.
+     * COLMAP Match Graph Truncation: Cell 5 kept only the top-35 feature matches per image. Intra-session
+       image pairs (shot seconds apart) had 150-300 matches, completely filling all 35 neighbor slots and
+       completely pruning away cross-session candidate pairs (which had 30-50 matches due to lighting shift).
+     * Because cross-session edges were truncated to zero, COLMAP saw two completely disconnected camera graphs
+       and aborted incremental mapping.
+   - Solution Formulated:
+     * Balanced neighbor selection: enforce keeping top-15 intra-condition AND top-25 cross-condition pairs.
+     * Relax Lowe ratio from `0.64 * d2_sq` and remove strict absolute Euclidean distance caps.
+     * Loosen mapper initialization angle from 16 deg to 8 deg and minimum inliers from 30 to 15.
+
+3. Strategic Scope Assessment: "Is 3 Objects Too Little?"
+   - The team evaluated whether `book_stack_2` was mandatory for project completion.
+   - Conclusion: Three fully completed, perfectly registered objects (`box_1`, `shoe_1`, `book_stack_1`)
+     with 362 frames each across 5 conditions, 4 view-count subsets (100%, 50%, 25%, 10%), and 2 models
+     yield a matrix of:
+     3 objects x 6 experiment configurations x 2 models = 36 full 30,000-iteration training runs.
+   - In computer vision literature, depth of systematic ablation on 3 diverse objects is significantly
+     more rigorous than superficial scans of 10 objects. `book_stack_2` is retained as a diagnostic study
+     on multi-session photogrammetry limitations.
+
+----------------------------------------------------------------------------------------------------
+5. CURRENT DATASET INVENTORY & INTEGRITY HASHES
+----------------------------------------------------------------------------------------------------
+All current dataset packages reside in `99_archives/` on local disk and are mirrored to Google Drive:
+
+| Archive Filename          | Objects / Content              | Images | Masks  | Size (Bytes)  | Status / Quality               | SHA-256 Checksum                                                 |
+|---------------------------|--------------------------------|--------|--------|---------------|--------------------------------|------------------------------------------------------------------|
+| `dataset_box_1.tar`       | Woven Burlap Jewelry Box       | 362    | 362    | 3,138,795,520 | 100.0% SfM | Cleaned Masks     | 62dadb842a9db9631f55890c00bc2d0206bbdb54d69a77186423d4990696ee44 |
+| `dataset_shoe_1.tar`      | Blue Suede Running Sneaker     | 362    | 362    | 1,336,883,200 | 100.0% SfM | Clean Masks       | d8179391e60ca93bff21b7901a55b9ffccb8bd8507e03c22589f511f56b8c761 |
+| `dataset_book_stack_1.tar`| Textured Book Stack            | 362    | 362    | 3,371,888,640 | 99.2% SfM  | Clean Masks       | 643426fff1f557c01f06ed656cb1ef7ecb840a40e7bd4b6483f84199be41ece8 |
+| `dataset_book_stack_2.tar`| Second Book Stack              | 362    | 362    | 3,589,150,720 | 0.6% SfM   | Multi-day audit   | 8016d7055eba0b4740c5e76694b123f4a8fb6798a96ea67918cdd02b30355001 |
+| `scripts.tar.gz`          | Turnkey Python Execution Suite | N/A    | N/A    | 25,895        | Production Ready               | 99cdbd7bcf25c5f1023f6b50a203ddbfa957ccd63f0110af00aea2d696552eac |
+
+Condition breakdown per dataset:
+- `orbit_clean`: 80 images (`orbit_00001.png` - `orbit_00080.png`)
+- `spiral_clean`: 80 images (`spiral_00001.png` - `spiral_00080.png`)
+- `blur_moderate`: 80 images (`blur_moderate_00001.png` - `blur_moderate_00080.png`)
+- `blur_heavy`: 80 images (`blur_heavy_00001.png` - `blur_heavy_00080.png`)
+- `holdout`: 42 images (`holdout_00001.png` - `holdout_00042.png`)
+
+----------------------------------------------------------------------------------------------------
+6. ARCHITECTURE & CODEBASE OVERVIEW
+----------------------------------------------------------------------------------------------------
+The codebase has been refactored and streamlined for maximum reproducibility:
+
+Key Scripts in `scripts/`:
+- `process_object_dataset.py`: Complete Windows automation script. One command handles video extraction,
+  Laplacian sharpness auditing, spatial auto-curation, prefix merging, parallel IS-Net masking,
+  tar packaging, and disk space reclamation.
+- `eval_masked_metrics.py`: Custom evaluation engine for Nerfstudio models. Computes True Foreground PSNR,
+  Masked PSNR, SSIM over foreground bounding boxes, LPIPS via AlexNet, and real-time render FPS.
+- `create_condition_splits.py`: Farthest Point Sampling (FPS) camera-center partitioner. Creates nested
+  training subsets (100%, 50%, 25%, 10%) while guaranteeing an immutable shared holdout evaluation set.
+- `attach_masks.py`: Matches 4K binary masks by exact filename stem and generates multi-scale pyramids
+  (`masks_2/`, `masks_4/`) for downscaled training.
+- `validate_dataset.py`: Rigid release-gate auditor. Confirms image dimensions, mask alignment,
+  file existence, and train/val/test set disjointness.
+- `generate_colab_notebook.py`: Python generator compiling all current scripts directly into
+  `notebooks/cv3d_colab_pipeline.ipynb`.
+
+Colab Execution Notebooks:
+- `colab_pipeline_runner.ipynb`: Interactive turnkey notebook ready for Google Colab Pro. Features:
+  * Dropdown UI form for target object selection (`box_1`, `shoe_1`, `book_stack_1`).
+  * Automated CUDA environment configuration and tiny-cuda-nn wheel caching.
+  * Fast low-VRAM GPU feature matcher (<1.2 GB VRAM on L4 GPU).
+  * 500-iteration smoke test cell and full 10,000-iteration benchmark matrix cell.
+  * Direct synchronization of configs, checkpoints, and `results.csv` to Google Drive.
+
+----------------------------------------------------------------------------------------------------
+7. ROADMAP & REMAINING ACTION ITEMS TO FINAL DELIVERABLES
+----------------------------------------------------------------------------------------------------
+Target Deliverables:
+1. Reproducible GitHub Repository: Fully organized, scripts aligned, obsolete files archived.
+2. 6-8 Page Academic Conference Report: Formatting adhering to CVPR/WACV template.
+3. 15-Minute Team Presentation & Slide Deck.
+
+Immediate Action Steps:
+Step 1: Execute Full Training Matrix on Google Colab Pro:
+- Open `colab_pipeline_runner.ipynb` on an L4 GPU runtime.
+- Run `box_1`, `shoe_1`, and `book_stack_1` across the 6 experimental configurations:
+  * orbit_100 (Baseline)
+  * spiral_100 (Trajectory comparison)
+  * blur_moderate_100 (Moderate motion blur)
+  * blur_heavy_100 (Heavy motion blur)
+  * orbit_050 (50% view sparsity)
+  * orbit_025 (25% view sparsity)
+  for both `nerfacto` and `splatfacto`.
+- Sync generated `results.csv` and rendered evaluation images back to Google Drive `07_final_results/`.
+
+Step 2: Aggregate Quantitative Findings & Statistical Plots:
+- Plot PSNR / SSIM / LPIPS degradation curves as a function of view count (100% -> 50% -> 25%).
+- Plot metric comparisons between Orbit vs. Spiral trajectories.
+- Plot motion blur degradation curves (Clean vs. Moderate vs. Heavy).
+- Compare training wall-clock time and rendering throughput (FPS) between NeRF and 3DGS.
+
+Step 3: Draft Conference Report (6-8 Pages):
+- Structure:
+  * Abstract: Concise statement of problem, casual phone capture focus, and core findings.
+  * Introduction: Motivation, NeRF vs. 3DGS background, research question.
+  * Related Work: Nerfstudio, 3DGS, casual handheld photogrammetry, motion blur handling in radiance fields.
+  * Methodology: Rigorous capture protocol, joint SfM design, shared holdout sampling, masked metric formulation.
+  * Experimental Results: Detailed comparison across trajectories, blur levels, and view counts.
+  * Discussion & Analysis: Deep dive into the counter-intuitive blur phenomenon (micro-shake vs. smooth translation)
+    and the multi-session lighting failure mode (Session split analysis).
+  * Limitations & Future Work: Lighting invariance, dynamic object movement, depth supervision.
+  * Conclusion.
+
+Step 4: Presentation Slide Deck (15 Minutes):
+- Slide breakdown: Staging & protocol (3 min), Engineering hurdles & solutions (4 min), NeRF vs. 3DGS results (4 min),
+  Surprising findings & publication insights (3 min), Conclusion & Q&A prep (1 min).
+
+====================================================================================================
+END OF REPORT - CV3D PROJECT STATUS SUMMARY
+====================================================================================================

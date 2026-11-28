@@ -3,8 +3,8 @@ capture_id: book_stack_1
 capture_date_local: "2026-11-05"
 operator: tbn
 object_id: book_stack_1
-object_description: Stack of books with textured covers and visible text spines on stationary support
-object_dimensions_cm: [TBD, TBD, TBD]
+object_description: Stack of books (height 19 cm; base book 24x16 cm tapering to top book 15x8 cm) with textured covers and visible text spines on stationary support
+object_dimensions_cm: [24.0, 16.0, 19.0]
 object_material_finish: Matte paper and cardboard book covers with printed spine typography
 capture_condition: multi_condition_benchmark
 phone: iPhone 16 Pro Max

@@ -35,7 +35,7 @@ def main() -> None:
     p.add_argument("--condition-prefix", required=True, help="Filename stem prefix, e.g. orbit_")
     p.add_argument("--holdout-prefix", default="holdout_")
     p.add_argument("--val-fraction", type=float, default=0.35, help="Fraction of holdout pool reserved for validation.")
-    p.add_argument("--ratios", default="1.0,0.5,0.25,0.10")
+    p.add_argument("--ratios", default="1.0,0.5,0.25")
     a = p.parse_args()
 
     base = a.dataset / "transforms.json"
