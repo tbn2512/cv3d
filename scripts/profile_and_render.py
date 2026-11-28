@@ -89,11 +89,59 @@ def _read_config_metadata(config_path: Path) -> Dict[str, Any]:
     return meta
 
 
+def _build_config_patcher(
+    config_path: Path,
+    data_override: Path | None,
+    load_dir_override: Path | None,
+):
+    """Build an eval_setup callback that fixes flattened Drive checkpoint paths and data paths."""
+    ckpt_dir: Path | None = None
+    if load_dir_override is not None:
+        ckpt_dir = load_dir_override.resolve()
+    else:
+        local_models = config_path.parent / "nerfstudio_models"
+        if local_models.is_dir():
+            ckpt_dir = local_models.resolve()
+
+    data_path = data_override.resolve() if data_override is not None else None
+
+    def patch_config(cfg: Any) -> Any:
+        if ckpt_dir is not None:
+            cfg.load_dir = ckpt_dir
+            # Path.__truediv__ returns the right-hand operand when absolute, keeping get_checkpoint_dir() at ckpt_dir.
+            cfg.relative_model_dir = ckpt_dir
+        if data_path is not None:
+            cfg.data = data_path
+            pipeline_cfg = getattr(cfg, "pipeline", None)
+            dm_cfg = getattr(pipeline_cfg, "datamanager", None) if pipeline_cfg is not None else None
+            if dm_cfg is not None:
+                if hasattr(dm_cfg, "data"):
+                    dm_cfg.data = data_path
+                dp_cfg = getattr(dm_cfg, "dataparser", None)
+                if dp_cfg is not None and hasattr(dp_cfg, "data"):
+                    dp_cfg.data = data_path
+        return cfg
+
+    return patch_config
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Profile Nerfstudio checkpoint (FPS, VRAM, params/Gaussians) and save aligned renders."
     )
     parser.add_argument("--config", type=Path, required=True, help="Path to config.yml")
+    parser.add_argument(
+        "--data",
+        type=Path,
+        default=None,
+        help="Override dataset transforms JSON / data path in config",
+    )
+    parser.add_argument(
+        "--load-dir",
+        type=Path,
+        default=None,
+        help="Override checkpoint directory (auto-detects <config.parent>/nerfstudio_models if flattened)",
+    )
     parser.add_argument("--output-json", type=Path, default=None, help="Output JSON path")
     parser.add_argument("--render-dir", type=Path, default=None, help="Directory for aligned PNG renders")
     parser.add_argument(
@@ -106,9 +154,15 @@ def main() -> None:
 
     render_indices = {int(x.strip()) for x in args.render_indices.split(",") if x.strip()}
     cfg_meta = _read_config_metadata(args.config)
+    patch_cfg = _build_config_patcher(args.config, args.data, args.load_dir)
 
     print(f"Loading pipeline from {args.config}...")
-    _, pipeline, _, _ = eval_setup(args.config, eval_num_rays_per_chunk=None, test_mode="test")
+    _, pipeline, _, _ = eval_setup(
+        args.config,
+        eval_num_rays_per_chunk=None,
+        test_mode="test",
+        update_config_callback=patch_cfg,
+    )
     pipeline.model.eval()
     device = pipeline.device
     complexity = _extract_model_complexity(pipeline)

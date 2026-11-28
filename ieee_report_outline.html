@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IEEE Report Outline — From Photos to 3D: NeRF &amp; 3DGS in Practice</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --ink: #18202c;
+      --muted: #526072;
+      --border: #dce3ec;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --fig: #0f766e;
+      --fig-soft: #f0fdfa;
+      --tbl: #7c3aed;
+      --tbl-soft: #f5f3ff;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --warn-border: #fcd34d;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px 14px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.48;
+    }
+
+    .page {
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 28px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+    }
+
+    header {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      font-size: 20px;
+      line-height: 1.25;
+      margin: 0 0 8px 0;
+      font-weight: 750;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: #eef2f7;
+      color: #273244;
+      border: 1px solid var(--border);
+    }
+
+    .pill.primary {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: #bfdbfe;
+    }
+
+    h2 {
+      font-size: 14.5px;
+      margin: 18px 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .budget-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 1px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 14px;
+      font-size: 12.5px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 6px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: #243042;
+    }
+
+    tr.total-row td {
+      background: #f1f5f9;
+      font-weight: 700;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 2px;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 13px;
+      background: #fcfdff;
+      break-inside: avoid;
+    }
+
+    .card.full {
+      grid-column: 1 / -1;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-size: 13.5px;
+      font-weight: 750;
+      color: var(--ink);
+    }
+
+    ul {
+      margin: 4px 0 0 17px;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.8px;
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+      color: #0f172a;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      vertical-align: middle;
+    }
+
+    .badge.fig {
+      background: var(--fig-soft);
+      color: var(--fig);
+      border: 1px solid #99f6e4;
+    }
+
+    .badge.tbl {
+      background: var(--tbl-soft);
+      color: var(--tbl);
+      border: 1px solid #ddd6fe;
+    }
+
+    .subhead {
+      font-weight: 700;
+      color: #1e293b;
+      margin-top: 7px;
+      margin-bottom: 2px;
+      font-size: 12.6px;
+    }
+
+    .subhead:first-of-type {
+      margin-top: 2px;
+    }
+
+    .callout {
+      margin-top: 14px;
+      padding: 10px 13px;
+      border-radius: 8px;
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      break-inside: avoid;
+    }
+
+    .callout-title {
+      font-size: 12.8px;
+      font-weight: 750;
+      color: var(--warn);
+      margin-bottom: 4px;
+    }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 14px;
+      margin: 4px 0 0 16px;
+      font-size: 12.5px;
+    }
+
+    .ref-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 18px;
+      font-size: 12px;
+      margin: 4px 0 0 17px;
+    }
+
+    footer {
+      margin-top: 14px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 760px) {
+      .grid-2, .grid-3, .checklist, .ref-list {
+        grid-template-columns: 1fr;
+      }
+      .page { padding: 16px; }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+        font-size: 11.5px;
+      }
+      .page {
+        max-width: none;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+      h2 { margin-top: 12px; }
+      .card { background: #ffffff; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="eyebrow">CV3D IEEE Conference Report Blueprint</div>
+      <h1>From Photos to 3D: Empirical Benchmark of <code>nerfacto</code> and <code>splatfacto</code> in Practice</h1>
+      <div class="meta-pills">
+        <span class="pill primary">Template: IEEEtran Double-Column</span>
+        <span class="pill primary">Length: 4–5 Pages (Target ~5.0 pp)</span>
+        <span class="pill">Visuals: 4 Figures + 3 Tables</span>
+        <span class="pill">Scope: 36 Runs (10k Iters, L4 GPU) + <code>book_stack_2</code> SfM Case</span>
+      </div>
+    </header>
+
+    <h2>
+      <span>Page &amp; Column Budget Overview</span>
+      <span class="budget-tag">Tight 5-Page Packing (Dedicated Lit. Review in Sec. II · Architecture in Sec. III)</span>
+    </h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 31%;">Report Section</th>
+          <th style="width: 14%;">Budget</th>
+          <th style="width: 55%;">Visuals, Tables &amp; Core Role</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Title, Authors, Abstract &amp; Index Terms</strong></td>
+          <td>~0.35 p</td>
+          <td>Headline question, 3-object / 36-run protocol (10k iters), key quantitative &amp; failure takeaways</td>
+        </tr>
+        <tr>
+          <td><strong>I. Introduction</strong></td>
+          <td>~0.40 p</td>
+          <td>Casual smartphone motivation, guiding research question, and 3–4 key contributions</td>
+        </tr>
+        <tr>
+          <td><strong>II. Literature Review</strong></td>
+          <td>~0.40 p</td>
+          <td>Compact survey of Implicit NeRF (<code>nerfacto</code>), Explicit 3DGS (<code>splatfacto</code>), casual/degraded capture &amp; SfM sensitivity, and the practical benchmark gap</td>
+        </tr>
+        <tr>
+          <td><strong>III. Methodology</strong> (incl. Architecture)</td>
+          <td>~1.20 p</td>
+          <td><span class="badge fig">Fig. 1</span> Split Local–Cloud Pipeline &amp; Model Architecture &nbsp; <span class="badge tbl">Table I</span> Capture &amp; Dataset Specs</td>
+        </tr>
+        <tr>
+          <td><strong>IV. Experimental Results &amp; Analysis</strong></td>
+          <td>~1.80 p</td>
+          <td><span class="badge tbl">Table II</span> Quality &amp; Efficiency &nbsp; <span class="badge fig">Fig. 2</span> 3-Way Visual Grid &nbsp; <span class="badge fig">Fig. 3</span> Sparsity/Blur Curves &nbsp; <span class="badge tbl">Table III</span> + <span class="badge fig">Fig. 4</span> Ablations &amp; <code>book_stack_2</code></td>
+        </tr>
+        <tr>
+          <td><strong>V. Conclusion</strong> (Achievements &amp; Limitations)</td>
+          <td>~0.50 p</td>
+          <td>Verified achievements, practical smartphone capture checklist, methodological &amp; hardware limitations</td>
+        </tr>
+        <tr>
+          <td><strong>References</strong></td>
+          <td>~0.35 p</td>
+          <td>12–16 IEEE conference/journal citations (<code>\bibliographystyle{IEEEtran}</code>)</td>
+        </tr>
+        <tr class="total-row">
+          <td>Total Document Target</td>
+          <td>~5.00 pp</td>
+          <td>4 Figures + 3 Tables · Double-Column IEEE Format</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>
+      <span>Detailed Section-by-Section Outline</span>
+      <span class="budget-tag">6 Sections + References</span>
+    </h2>
+
+    <div class="grid-2">
+      <!-- Abstract -->
+      <section class="card">
+        <div class="card-head">
+          <span class="card-title">Title, Abstract &amp; Index Terms</span>
+          <span class="budget-tag">~0.35 p</span>
+        </div>
+        <ul>
+          <li><strong>Working Title:</strong> <em>From Photos to 3D: An Empirical Benchmark of Nerfacto and 3D Gaussian Splatting Under Casual Smartphone Capture</em>.</li>
+          <li><strong>Abstract (150–200 words):</strong>
+            <ul>
+              <li><em>Problem:</em> Reconstructing 3D objects from casual handheld smartphone video without tripods, gimbals, or LiDAR.</li>
+              <li><em>Protocol:</em> Controlled RGB-only benchmark comparing Nerfstudio <code>nerfacto</code> vs. <code>splatfacto</code> across 3 matte objects (<code>box_1</code>, <code>shoe_1</code>, <code>book_stack_1</code>; 362 frames/object; 36 runs at <strong>10,000 iterations</strong> on NVIDIA L4) + diagnostic <code>book_stack_2</code>.</li>
+              <li><em>Findings:</em> FG PSNR/SSIM/LPIPS winner, FPS &amp; VRAM trade-off, blur/cadence observation, sparsity cliff, and <code>book_stack_2</code> graph-balancing outcome.</li>
+            </ul>
+          </li>
+          <li><strong>Index Terms:</strong> NeRF, 3D Gaussian Splatting, Structure-from-Motion, Smartphone Photogrammetry, Novel View Synthesis.</li>
+        </ul>
+      </section>
+
+      <!-- Section I -->
+      <section class="card">
+        <div class="card-head">
+          <span class="card-title">I. Introduction</span>
+          <span class="budget-tag">~0.40 p</span>
+        </div>
+        <ul>
+          <li><strong>Motivation &amp; Problem:</strong> Contrast studio/turntable photogrammetry with casual handheld smartphone capture without tripods, gimbals, or LiDAR.</li>
+          <li><strong>Research Question:</strong> <em>"How casual can a smartphone capture be before NeRF and 3DGS reconstruction degrades or fails?"</em></li>
+          <li><strong>Scope &amp; Benchmark Axes:</strong> Head-to-head RGB-only comparison of <code>nerfacto</code> vs. <code>splatfacto</code> across trajectory, motion blur, view sparsity, and object material/geometry.</li>
+          <li><strong>Contributions (3–4 tight bullets):</strong>
+            <ul>
+              <li>Reproducible iPhone &rarr; COLMAP &rarr; Nerfstudio benchmark (3 objects, 36 runs at 10k iters).</li>
+              <li>Foreground-masked evaluation suite fixing the ~11 dB background penalty of raw <code>ns-eval</code>.</li>
+              <li>Efficiency (time, VRAM, FPS) + trajectory/blur/sparsity boundary measurements.</li>
+              <li>Train-only COLMAP leakage ablation &amp; verified <code>book_stack_2</code> multi-session failure study.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Section II: Literature Review -->
+      <section class="card full">
+        <div class="card-head">
+          <span class="card-title">II. Literature Review</span>
+          <span class="budget-tag">~0.40 p</span>
+        </div>
+        <div class="grid-3">
+          <div>
+            <div class="subhead">A. Implicit Radiance Fields</div>
+            <ul>
+              <li>Progression from coordinate-MLP NeRF &rarr; anti-aliased Mip-NeRF 360 &rarr; Instant-NGP multi-resolution hash encodings.</li>
+              <li>Nerfstudio <code>nerfacto</code> as a practical unified baseline combining proposal sampling, hash grids, and per-frame appearance embeddings.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="subhead">B. Explicit 3DGS Primitives</div>
+            <ul>
+              <li>3D Gaussian Splatting (Kerbl et al.) &amp; Nerfstudio <code>splatfacto</code> (<code>gsplat</code>) replacing volumetric ray marching with SfM-seeded anisotropic Gaussians.</li>
+              <li>Adaptive density control and differentiable tile rasterization enabling real-time rendering speeds.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="subhead">C. Casual Capture &amp; Research Gap</div>
+            <ul>
+              <li>Prior degraded-capture studies address isolated factors: motion blur (Deblur-NeRF, BAD-Gaussians), sparse views (RegNeRF, FSGS), or COLMAP SIFT sensitivity.</li>
+              <li><strong>Identified Gap:</strong> Few unified smartphone studies jointly benchmark trajectory, blur, sparsity, efficiency, and SfM collapse under one controlled protocol.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section III -->
+      <section class="card full">
+        <div class="card-head">
+          <span class="card-title">III. Methodology (with Pipeline &amp; Model Architecture)</span>
+          <span class="budget-tag">~1.20 pp</span>
+        </div>
+        <div class="grid-2" style="margin-top: 2px;">
+          <div>
+            <div class="subhead">A. End-to-End Split Architecture <span class="badge fig">Fig. 1 (figure*)</span></div>
+            <ul>
+              <li><strong>Local Windows Preprocessing:</strong> 4K ProRes 422 HQ video &rarr; 2 fps FFmpeg extraction &rarr; Laplacian sharpness audit &amp; curation (362 frames/object) &rarr; IS-Net (<code>rembg</code>) + HSV/morphological cleanup (table cracks on <code>book_stack_1</code>; blue underlay on <code>box_1</code>).</li>
+              <li><strong>Colab L4 Reconstruction:</strong> Joint COLMAP SfM via low-VRAM PyTorch FP16 GPU SIFT matching + WAL-safe SQLite (<code>DELETE</code> mode) &rarr; exact-stem mask pyramids (<code>masks/</code>, <code>masks_2/</code>, <code>masks_4/</code>) &rarr; FPS splits &rarr; Nerfstudio training &amp; eval.</li>
+            </ul>
+            <div class="subhead">B. Reconstruction Architectures &amp; Training Budget</div>
+            <ul>
+              <li><strong><code>nerfacto</code> (Implicit):</strong> Multi-resolution hash-grid (<code>tiny-cuda-nn</code>) + proposal samplers + MLP predicting density &sigma; and view-dependent color <strong>c</strong>.</li>
+              <li><strong><code>splatfacto</code> (Explicit):</strong> SfM-initialized 3D Gaussians (<strong>&mu;</strong>, <strong>&Sigma;</strong>, &alpha;, SH) rendered via <code>gsplat</code> with adaptive density control.</li>
+              <li><strong>Budget Disclosure:</strong> All 36 runs use <strong>10,000 iters</strong>, <code>--downscale-factor 2</code>, <code>--images-on-gpu False</code> on L4 (24 GB) — noting equal iterations &ne; equal wall-clock time or convergence (default <code>splatfacto</code> densification runs to 15k).</li>
+            </ul>
+          </div>
+          <div>
+            <div class="subhead">C. Capture Protocol &amp; Dataset <span class="badge tbl">Table I</span></div>
+            <ul>
+              <li><strong>Hardware:</strong> iPhone 16 Pro Max (iOS 27.2), Blackmagic Cam 1x lens (24 mm, f/1.78), 25 fps, ProRes 422 HQ Rec.709 SDR, fixed WB (5500–5510 K), ~314 lux diffuse indoor light, app stabilization Off (OIS active).</li>
+              <li><strong>Objects &amp; Resolution:</strong> <code>box_1</code> (12&times;12&times;10 cm, <code>2160&times;3840</code>), <code>book_stack_1</code> (24&times;16&times;19 cm, <code>2160&times;3840</code>), <code>shoe_1</code> (26&times;9&times;11 cm, <code>2160&times;1214</code>), plus diagnostic <code>book_stack_2</code> (24&times;14&times;19 cm).</li>
+              <li><strong>Conditions (362 frames/obj):</strong> 80 each for <code>orbit_clean</code>, <code>spiral_clean</code> (1/50 s, ISO 100), <code>blur_moderate</code>, <code>blur_heavy</code> (1/25 s, ISO 64, moderate vs. brisk pace) + 42 <code>holdout</code> (1/50 s).</li>
+              <li><strong>Sparsity Splits:</strong> Nested FPS subsets at <code>100%</code> (80), <code>50%</code> (40), <code>25%</code> (20) views; explicitly disclose <code>10%</code> (8 views) was omitted from training.</li>
+            </ul>
+            <div class="subhead">D. Joint SfM Trade-off &amp; Masked Evaluation</div>
+            <ul>
+              <li><strong>Joint SfM Rationale &amp; Risk:</strong> Ensures unified world coordinates and identical 27 test cameras across conditions, while introducing BA pose &amp; <code>sparse_pc.ply</code> initialization leakage (quantified in Sec. IV-E).</li>
+              <li><strong>Masked Metrics (<code>eval_masked_metrics.py</code>):</strong> Fixes raw <code>ns-eval</code> collapse (~11 dB from black background vs. bright unmasked walls) via <strong>FG-Only PSNR</strong>, <strong>Cropped SSIM</strong>, <strong>Masked LPIPS</strong>, <strong>FPS</strong>, and <strong>Peak VRAM</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section IV -->
+      <section class="card full">
+        <div class="card-head">
+          <span class="card-title">IV. Experimental Results &amp; Analysis</span>
+          <span class="budget-tag">~1.80 pp</span>
+        </div>
+        <div class="grid-2" style="margin-top: 2px;">
+          <div>
+            <div class="subhead">A. Baseline Head-to-Head <span class="badge tbl">Table II (table*)</span> <span class="badge fig">Fig. 2 (figure*)</span></div>
+            <ul>
+              <li><strong>Table II (Master Matrix):</strong> FG PSNR, SSIM, LPIPS across all 3 objects &times; 6 configurations (<code>orbit_100</code>, <code>spiral_100</code>, <code>blur_moderate</code>, <code>blur_heavy</code>, <code>orbit_050</code>, <code>orbit_025</code>) + resolution-stratified Train Time, Peak Train/Eval VRAM, Render FPS, Checkpoint Size / Primitives.</li>
+              <li><strong>Fig. 2 (3-Way Visual Grid):</strong> <code>Ground Truth | Nerfacto | Splatfacto</code> with zoomed texture crops (book-spine text, burlap weave/clasp, suede/laces) exposing floaters vs. over-smoothing.</li>
+            </ul>
+            <div class="subhead">B. Trajectory &amp; Motion Blur (Observations vs. Hypotheses)</div>
+            <ul>
+              <li><strong>Empirical Observations:</strong> Measured metrics for <code>orbit</code>, <code>spiral</code>, <code>blur_moderate</code>, <code>blur_heavy</code> paired with test-view angular proximity (&Delta;&theta;<sub>min</sub>), elevation span, step CV, COLMAP reprojection error, Laplacian median, and clip duration.</li>
+              <li><strong>Hypotheses &amp; Confounders:</strong> Explicitly separated discussion of coupled covariates — shutter (1/50 vs. 1/25 s), ISO (100 vs. 64), walking cadence smoothness vs. micro-shake, and path proximity to holdout views.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="subhead">C. View Sparsity Scalability (100% &rarr; 50% &rarr; 25%) <span class="badge fig">Fig. 3 (figure*)</span></div>
+            <ul>
+              <li><strong>Fig. 3 (Multi-Panel):</strong> (a) FG PSNR / LPIPS curves over <code>80 &rarr; 40 &rarr; 20</code> views; (b) FPS elevation-ring retention &amp; angular-gap &Delta;&theta;<sub>min</sub> vs. per-frame PSNR drop (Spearman &rho;); (c) compact worst-view visual strip (<code>GT | 80v | 40v | 20v</code>).</li>
+            </ul>
+            <div class="subhead">D. Computational Efficiency Trade-offs</div>
+            <ul>
+              <li>Render FPS speedup (<code>splatfacto</code> vs. <code>nerfacto</code>), clean L4 wall-clock timing (noting the raw <code>box_1</code> throttling outlier if cited), peak Train/Eval VRAM stratified by pixel count (<code>1080&times;1920</code> vs. <code>1080&times;607</code>), and checkpoint size.</li>
+            </ul>
+            <div class="subhead">E. Diagnostic Ablations &amp; Failure Case <span class="badge tbl">Table III</span> <span class="badge fig">Fig. 4</span></div>
+            <ul>
+              <li><strong>Joint vs. Train-Only COLMAP (<code>box_1 orbit_100</code>):</strong> Sparse-point holdout provenance audit + frozen-map <code>image_registrator</code> localization (&Delta; FG PSNR/SSIM/LPIPS &amp; Sim(3) pose discrepancy).</li>
+              <li><strong>Multi-Session Collapse (<code>book_stack_2</code>):</strong> Warm night lamp (Nov 06) vs. cool daylight (Nov 11) visual pair (<strong>Fig. 4</strong>) + 3-stage graph-balancing ablation (<code>2/362 = 0.6%</code> baseline &rarr; balanced intra/cross pairs &rarr; relaxed matching + multi-model check).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section V -->
+      <section class="card">
+        <div class="card-head">
+          <span class="card-title">V. Conclusion (Achievements &amp; Limitations)</span>
+          <span class="budget-tag">~0.50 p</span>
+        </div>
+        <div class="subhead">A. Achievements &amp; Practical Capture Guidelines (~0.25 p)</div>
+        <ul>
+          <li>Summarize validated pipeline, masked evaluation correction, 36-run empirical benchmark, and verified SfM failure diagnosis.</li>
+          <li><strong>4–5 Actionable Smartphone Rules:</strong> Single-session constant lighting; steady continuous stride over hesitant steps; &ge;40 views for high-fidelity recovery; solid matte objects/staging; when to pick <code>splatfacto</code> vs. <code>nerfacto</code>.</li>
+        </ul>
+        <div class="subhead">B. Limitations &amp; Future Work (~0.25 p)</div>
+        <ul>
+          <li><strong>Methodological:</strong> Joint SfM pose/point leakage; 10,000-iter budget (below <code>splatfacto</code> 15k densification cutoff).</li>
+          <li><strong>Experimental:</strong> Coupled handheld covariates (shutter/ISO/speed); 10% split omitted; <code>shoe_1</code> resolution difference.</li>
+          <li><strong>Scope &amp; Future:</strong> Static matte indoor RGB-only scope &rarr; learned illumination-invariant matchers (SuperPoint/LightGlue), dynamic/reflective scenes, and iPhone LiDAR depth supervision.</li>
+        </ul>
+      </section>
+
+      <!-- References -->
+      <section class="card">
+        <div class="card-head">
+          <span class="card-title">References (Target: 12–16 IEEE Citations)</span>
+          <span class="budget-tag">~0.35 p</span>
+        </div>
+        <ul class="ref-list">
+          <li>Mildenhall et al., <em>NeRF</em> (ECCV 2020)</li>
+          <li>Barron et al., <em>Mip-NeRF 360</em> (CVPR 2022)</li>
+          <li>M&uuml;ller et al., <em>Instant-NGP</em> (SIGGRAPH 2022)</li>
+          <li>Tancik et al., <em>Nerfstudio</em> (SIGGRAPH 2023)</li>
+          <li>Kerbl et al., <em>3D Gaussian Splatting</em> (SIGGRAPH 2023)</li>
+          <li>Ye et al., <em>gsplat</em> (2024/2025)</li>
+          <li>Sch&ouml;nberger &amp; Frahm, <em>COLMAP</em> (CVPR 2016)</li>
+          <li>Lowe, <em>SIFT</em> (IJCV 2004)</li>
+          <li>Qin et al., <em>IS-Net / DIS</em> (ECCV 2022)</li>
+          <li>Wang et al., <em>SSIM</em> (IEEE TIP 2004)</li>
+          <li>Zhang et al., <em>LPIPS</em> (CVPR 2018)</li>
+          <li>Ma et al., <em>Deblur-NeRF</em> / Zhao et al., <em>BAD-Gaussians</em></li>
+          <li>Niemeyer et al., <em>RegNeRF</em> / Zhu et al., <em>FSGS</em></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">Mandatory Pre-Writing Accuracy Guardrails</div>
+      <ul class="checklist">
+        <li><strong>Report <code>10,000</code> iterations consistently</strong> across all main tables/text (never claim 30,000 unless citing a separate optional check).</li>
+        <li><strong>Stratify efficiency metrics by resolution:</strong> <code>shoe_1</code> is <code>1080&times;607</code> at 2&times; downscale vs. <code>1080&times;1920</code> for <code>box_1</code> and <code>book_stack_1</code>.</li>
+        <li><strong>Separate Observations from Hypotheses</strong> strictly in Sec. IV-B; treat coupled shutter/ISO/cadence effects honestly.</li>
+        <li><strong>Declare scope transparently:</strong> state <code>orbit_010</code> (10%) was not trained and <code>book_stack_2</code> was evaluated at the SfM stage only.</li>
+      </ul>
+    </div>
+
+    <footer>
+      <span>Workspace: <code>cv3d</code> · Protocol: iPhone 16 Pro Max &rarr; COLMAP &rarr; Nerfstudio</span>
+      <span>Tip: Open in browser &amp; use <strong>Ctrl+P</strong> for a clean 1–2 page PDF handout</span>
+    </footer>
+  </div>
+</body>
+</html>
