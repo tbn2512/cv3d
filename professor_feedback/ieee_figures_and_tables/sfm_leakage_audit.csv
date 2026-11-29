@@ -1,0 +1,4 @@
+object_id,registered_images,reg_orbit,reg_spiral,reg_blur_moderate,reg_blur_heavy,reg_holdout,total_points3d,mean_reproj_error_px,pts_with_any_holdout,pct_with_any_holdout,pts_orbit_only_ge2_no_holdout,pct_orbit_only_ge2_no_holdout,pts_orbit_ge2_and_holdout,pct_orbit_ge2_and_holdout,pts_missing_under_orbit_only,pct_missing_under_orbit_only,pts_non_orbit_assisted_by_holdout,pts_spiral_ge2,pts_blur_moderate_ge2,pts_blur_heavy_ge2
+box_1,359,80,80,80,77,42,68896,1.1166,29055,42.17,14753,21.41,13217,19.18,40926,59.4,15838,29747,15139,9357
+shoe_1,362,80,80,80,80,42,80910,0.97,34094,42.14,18744,23.17,15632,19.32,46534,57.51,18462,34314,31889,26480
+book_stack_1,362,80,80,80,80,42,102316,1.3391,36591,35.76,23318,22.79,18566,18.15,60432,59.06,18025,44888,33252,31387

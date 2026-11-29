@@ -1,0 +1,295 @@
+{
+  "metrics": {
+    "foreground_only_psnr_mean": 21.53,
+    "masked_full_psnr_mean": 26.95,
+    "unmasked_raw_psnr_mean": 9.96,
+    "ssim_mean": 0.8041,
+    "lpips_mean": 0.0644,
+    "render_fps": 113.54,
+    "ms_per_frame": 8.81
+  },
+  "efficiency": {
+    "method_name": "splatfacto",
+    "max_num_iterations": 10000,
+    "eval_height": 1920,
+    "eval_width": 1080,
+    "peak_eval_vram_allocated_mb": 771.5,
+    "peak_eval_vram_reserved_mb": 848.0,
+    "checkpoint_size_mb": 84.36,
+    "num_parameters": 9017429,
+    "num_gaussians": 110959
+  },
+  "num_frames_evaluated": 27,
+  "per_frame": [
+    {
+      "frame_idx": 0,
+      "filename": "holdout_00001.png",
+      "fg_psnr": 20.1038,
+      "masked_psnr": 25.6706,
+      "unmasked_psnr": 9.6193,
+      "ssim": 0.7223,
+      "lpips": 0.0638,
+      "render_sec": 0.00944
+    },
+    {
+      "frame_idx": 1,
+      "filename": "holdout_00004.png",
+      "fg_psnr": 20.6291,
+      "masked_psnr": 26.0807,
+      "unmasked_psnr": 9.5678,
+      "ssim": 0.729,
+      "lpips": 0.0647,
+      "render_sec": 0.00913
+    },
+    {
+      "frame_idx": 2,
+      "filename": "holdout_00007.png",
+      "fg_psnr": 20.7431,
+      "masked_psnr": 26.9821,
+      "unmasked_psnr": 8.9434,
+      "ssim": 0.6364,
+      "lpips": 0.0691,
+      "render_sec": 0.00832
+    },
+    {
+      "frame_idx": 3,
+      "filename": "holdout_00009.png",
+      "fg_psnr": 20.8682,
+      "masked_psnr": 26.6423,
+      "unmasked_psnr": 9.162,
+      "ssim": 0.6843,
+      "lpips": 0.0713,
+      "render_sec": 0.00858
+    },
+    {
+      "frame_idx": 4,
+      "filename": "holdout_00011.png",
+      "fg_psnr": 21.9382,
+      "masked_psnr": 27.3885,
+      "unmasked_psnr": 8.9561,
+      "ssim": 0.7393,
+      "lpips": 0.0708,
+      "render_sec": 0.00852
+    },
+    {
+      "frame_idx": 5,
+      "filename": "holdout_00012.png",
+      "fg_psnr": 22.0296,
+      "masked_psnr": 27.133,
+      "unmasked_psnr": 9.6501,
+      "ssim": 0.8004,
+      "lpips": 0.0743,
+      "render_sec": 0.01078
+    },
+    {
+      "frame_idx": 6,
+      "filename": "holdout_00013.png",
+      "fg_psnr": 21.7026,
+      "masked_psnr": 26.8288,
+      "unmasked_psnr": 10.4504,
+      "ssim": 0.8311,
+      "lpips": 0.068,
+      "render_sec": 0.0089
+    },
+    {
+      "frame_idx": 7,
+      "filename": "holdout_00014.png",
+      "fg_psnr": 22.8865,
+      "masked_psnr": 28.3689,
+      "unmasked_psnr": 10.3581,
+      "ssim": 0.8255,
+      "lpips": 0.0705,
+      "render_sec": 0.00848
+    },
+    {
+      "frame_idx": 8,
+      "filename": "holdout_00016.png",
+      "fg_psnr": 23.7787,
+      "masked_psnr": 28.8668,
+      "unmasked_psnr": 9.944,
+      "ssim": 0.8302,
+      "lpips": 0.0826,
+      "render_sec": 0.0089
+    },
+    {
+      "frame_idx": 9,
+      "filename": "holdout_00017.png",
+      "fg_psnr": 23.9415,
+      "masked_psnr": 29.9607,
+      "unmasked_psnr": 9.586,
+      "ssim": 0.8505,
+      "lpips": 0.0686,
+      "render_sec": 0.00875
+    },
+    {
+      "frame_idx": 10,
+      "filename": "holdout_00018.png",
+      "fg_psnr": 21.9224,
+      "masked_psnr": 26.6417,
+      "unmasked_psnr": 10.051,
+      "ssim": 0.839,
+      "lpips": 0.0811,
+      "render_sec": 0.0088
+    },
+    {
+      "frame_idx": 11,
+      "filename": "holdout_00020.png",
+      "fg_psnr": 20.7249,
+      "masked_psnr": 25.6276,
+      "unmasked_psnr": 10.0836,
+      "ssim": 0.8316,
+      "lpips": 0.0726,
+      "render_sec": 0.00876
+    },
+    {
+      "frame_idx": 12,
+      "filename": "holdout_00021.png",
+      "fg_psnr": 21.6702,
+      "masked_psnr": 26.7906,
+      "unmasked_psnr": 10.0431,
+      "ssim": 0.8488,
+      "lpips": 0.0609,
+      "render_sec": 0.00845
+    },
+    {
+      "frame_idx": 13,
+      "filename": "holdout_00022.png",
+      "fg_psnr": 20.603,
+      "masked_psnr": 26.0419,
+      "unmasked_psnr": 10.8498,
+      "ssim": 0.8319,
+      "lpips": 0.0476,
+      "render_sec": 0.00848
+    },
+    {
+      "frame_idx": 14,
+      "filename": "holdout_00024.png",
+      "fg_psnr": 20.1417,
+      "masked_psnr": 25.5806,
+      "unmasked_psnr": 10.3092,
+      "ssim": 0.801,
+      "lpips": 0.0524,
+      "render_sec": 0.00827
+    },
+    {
+      "frame_idx": 15,
+      "filename": "holdout_00025.png",
+      "fg_psnr": 20.7548,
+      "masked_psnr": 26.2345,
+      "unmasked_psnr": 9.9547,
+      "ssim": 0.8125,
+      "lpips": 0.0388,
+      "render_sec": 0.00828
+    },
+    {
+      "frame_idx": 16,
+      "filename": "holdout_00026.png",
+      "fg_psnr": 20.3305,
+      "masked_psnr": 26.348,
+      "unmasked_psnr": 9.5939,
+      "ssim": 0.81,
+      "lpips": 0.0383,
+      "render_sec": 0.00812
+    },
+    {
+      "frame_idx": 17,
+      "filename": "holdout_00027.png",
+      "fg_psnr": 20.9696,
+      "masked_psnr": 26.6894,
+      "unmasked_psnr": 9.3455,
+      "ssim": 0.8341,
+      "lpips": 0.0366,
+      "render_sec": 0.00818
+    },
+    {
+      "frame_idx": 18,
+      "filename": "holdout_00029.png",
+      "fg_psnr": 21.3158,
+      "masked_psnr": 26.6012,
+      "unmasked_psnr": 10.1145,
+      "ssim": 0.8632,
+      "lpips": 0.0484,
+      "render_sec": 0.00875
+    },
+    {
+      "frame_idx": 19,
+      "filename": "holdout_00032.png",
+      "fg_psnr": 21.9338,
+      "masked_psnr": 27.0319,
+      "unmasked_psnr": 10.3634,
+      "ssim": 0.8529,
+      "lpips": 0.0546,
+      "render_sec": 0.00901
+    },
+    {
+      "frame_idx": 20,
+      "filename": "holdout_00033.png",
+      "fg_psnr": 21.8193,
+      "masked_psnr": 27.5737,
+      "unmasked_psnr": 10.4131,
+      "ssim": 0.8282,
+      "lpips": 0.0643,
+      "render_sec": 0.00881
+    },
+    {
+      "frame_idx": 21,
+      "filename": "holdout_00035.png",
+      "fg_psnr": 24.0594,
+      "masked_psnr": 29.1758,
+      "unmasked_psnr": 11.3987,
+      "ssim": 0.8686,
+      "lpips": 0.0774,
+      "render_sec": 0.00938
+    },
+    {
+      "frame_idx": 22,
+      "filename": "holdout_00037.png",
+      "fg_psnr": 22.9952,
+      "masked_psnr": 27.9621,
+      "unmasked_psnr": 11.0092,
+      "ssim": 0.8424,
+      "lpips": 0.0782,
+      "render_sec": 0.00923
+    },
+    {
+      "frame_idx": 23,
+      "filename": "holdout_00038.png",
+      "fg_psnr": 21.3887,
+      "masked_psnr": 26.792,
+      "unmasked_psnr": 10.5616,
+      "ssim": 0.8334,
+      "lpips": 0.0631,
+      "render_sec": 0.00891
+    },
+    {
+      "frame_idx": 24,
+      "filename": "holdout_00039.png",
+      "fg_psnr": 22.3252,
+      "masked_psnr": 27.2758,
+      "unmasked_psnr": 10.31,
+      "ssim": 0.8489,
+      "lpips": 0.0683,
+      "render_sec": 0.00924
+    },
+    {
+      "frame_idx": 25,
+      "filename": "holdout_00041.png",
+      "fg_psnr": 21.9447,
+      "masked_psnr": 27.6862,
+      "unmasked_psnr": 9.1463,
+      "ssim": 0.7828,
+      "lpips": 0.0647,
+      "render_sec": 0.00867
+    },
+    {
+      "frame_idx": 26,
+      "filename": "holdout_00042.png",
+      "fg_psnr": 17.8337,
+      "masked_psnr": 23.5718,
+      "unmasked_psnr": 9.0533,
+      "ssim": 0.7333,
+      "lpips": 0.0882,
+      "render_sec": 0.00865
+    }
+  ]
+}

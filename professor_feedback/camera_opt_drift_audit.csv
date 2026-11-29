@@ -1,0 +1,9 @@
+object_id,experiment,camera_optimizer_mode,use_appearance_embedding,num_train_cameras,trans_norm_mean,trans_norm_max,global_trans_shift_norm,rot_deg_mean,rot_deg_max,global_rot_shift_deg,dx_px_mean,dy_px_mean,shift_mag_px_mean,raw_fg_psnr_mean,shift_aligned_fg_psnr_mean,psnr_gain_2d_align_db,mean_brightness_diff
+box_1,blur_heavy_100,SO3xR3,True,77,0.00327,0.01661,0.0002,0.453,1.928,0.066,-0.068,0.258,0.294,16.331,16.451,0.12,11.628
+box_1,blur_moderate_100,SO3xR3,True,80,0.00513,0.02011,0.00076,0.697,2.489,0.068,-0.131,0.172,0.296,17.734,17.881,0.146,3.939
+box_1,orbit_025,SO3xR3,True,20,6e-05,0.0002,2e-05,0.461,0.889,0.14,0.065,0.211,0.241,13.066,13.11,0.044,-6.822
+box_1,orbit_050,SO3xR3,True,40,0.00012,0.00034,2e-05,0.629,1.856,0.217,0.002,0.248,0.253,13.921,13.967,0.046,-3.658
+box_1,orbit_100,SO3xR3,True,80,0.00382,0.01394,0.00027,0.746,2.696,0.1,0.03,0.317,0.365,16.256,16.389,0.133,9.396
+box_1,spiral_100,SO3xR3,True,80,0.00509,0.01967,0.0004,0.829,2.029,0.069,0.045,0.202,0.262,16.643,16.809,0.166,0.404
+shoe_1,orbit_100,SO3xR3,True,80,0.00793,0.03587,0.00076,0.58,2.254,0.11,0.135,0.279,0.363,11.522,11.583,0.061,-3.193
+book_stack_1,orbit_100,SO3xR3,True,80,0.00487,0.02097,0.00034,0.683,2.045,0.025,0.09,0.092,0.325,12.91,12.906,-0.005,-22.014

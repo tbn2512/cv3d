@@ -102,9 +102,18 @@ def _annotate_grid(panels: List[np.ndarray], titles: List[str], pad: int = 12, h
     total_h = target_h + header_h + pad * 2
     canvas = Image.new("RGB", (total_w, total_h), (255, 255, 255))
     draw = ImageDraw.Draw(canvas)
-    try:
-        font = ImageFont.truetype("arial.ttf", 18)
-    except Exception:
+    font = None
+    for font_name in (
+        "arial.ttf",
+        "DejaVuSans.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    ):
+        try:
+            font = ImageFont.truetype(font_name, 18)
+            break
+        except Exception:
+            continue
+    if font is None:
         font = ImageFont.load_default()
 
     x = pad
@@ -165,8 +174,8 @@ def build_head_to_head(
         "Ground Truth (Masked)",
         f"Nerfacto (10k) {_lookup_metric(nerf_json, frame_idx)}".strip(),
         f"Splatfacto (10k) {_lookup_metric(splat_json, frame_idx)}".strip(),
-        "|GT − Nerfacto| ×4",
-        "|GT − Splatfacto| ×4",
+        "|GT - Nerfacto| x4",
+        "|GT - Splatfacto| x4",
     ]
     canvas = _annotate_grid(panels, titles)
     output_path.parent.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,3 @@
+object_id,iterations,method,wall_clock_sec,fg_psnr,ssim,lpips,render_fps,num_gaussians
+box_1,30000,nerfacto,1924.93,12.99,0.4762,0.1587,0.19,
+box_1,30000,splatfacto,2598.04,23.21,0.6753,0.0708,86.38,123971.0

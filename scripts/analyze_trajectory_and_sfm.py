@@ -339,9 +339,9 @@ def analyze_object(
                 ax.set_ylim(0, 90)
                 ax.set_yticks([30, 60, 90])
                 ax.set_yticklabels(["60°", "30°", "0°"], fontsize=7)
-                ax.set_title(cond, fontsize=10, pad=10)
+                ax.set_title(cond, fontsize=10, pad=22)
                 ax.legend(loc="lower right", fontsize=7, frameon=True)
-            fig.suptitle(f"{object_id}: Polar Camera Hemisphere Coverage (Elevation Rings vs. Holdout Test)", fontsize=11)
+            fig.suptitle(f"{object_id}: Polar Camera Hemisphere Coverage (Elevation Rings vs. Holdout Test)", fontsize=11, y=1.03)
             fig.tight_layout()
             out_fig = output_dir / f"fig_{object_id}_polar_coverage.png"
             fig.savefig(out_fig, dpi=300, bbox_inches="tight")

@@ -1,0 +1,4 @@
+variant,num_submodels,submodel_sizes,raw_intra_edges,raw_cross_session_edges,verified_intra_edges,verified_cross_session_edges,model0_registered,model0_reg_pct,all_submodels_registered,all_submodels_reg_pct,reg_orbit,reg_blur_moderate,reg_blur_heavy,reg_spiral,reg_holdout
+v1_baseline_top35,1,362,4626,3651,4626,3651,362,100.0,362,100.0,80,80,80,80,42
+v2_balanced_graph,1,2,6106,3386,6106,3386,2,0.55,2,0.55,0,0,0,1,1
+v3_balanced_relaxed,1,362,6084,3392,6084,3392,362,100.0,362,100.0,80,80,80,80,42

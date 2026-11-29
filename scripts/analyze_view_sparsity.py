@@ -223,6 +223,8 @@ def _plot_figures(
     results_rows: List[Dict[str, str]],
     coverage_extras: Dict[str, Dict[str, Any]],
     output_dir: Path,
+    exclude_sparsity_objects: Tuple[str, ...] = ("shoe_1",),
+    ablation_rows: List[Dict[str, str]] | None = None,
 ) -> None:
     try:
         import matplotlib
@@ -233,18 +235,22 @@ def _plot_figures(
         print(f"Skipping matplotlib figures ({exc})")
         return
 
-    # 1. View Sparsity Degradation Curves (100% -> 50% -> 25%)
+    # 1. View Sparsity Degradation Curves (100% -> 50% -> 25%) on aligned objects
     view_counts = {"orbit_025": 20, "orbit_050": 40, "orbit_100": 80}
-    sparsity_rows = [r for r in results_rows if r.get("experiment") in view_counts]
+    sparsity_rows = [
+        r for r in results_rows
+        if r.get("experiment") in view_counts and r.get("object_id") not in set(exclude_sparsity_objects)
+    ]
     if sparsity_rows:
-        fig, axes = plt.subplots(1, 3, figsize=(13.5, 4.0), dpi=300)
+        fig, axes = plt.subplots(1, 3, figsize=(13.8, 4.2), dpi=300)
         metrics = [
             ("fg_psnr", "FG PSNR (dB) ↑"),
             ("ssim", "Cropped SSIM ↑"),
             ("lpips", "Masked LPIPS ↓"),
         ]
         colors = {"nerfacto": "#1f77b4", "splatfacto": "#d62728"}
-        labels = {"nerfacto": "Nerfacto (NeRF)", "splatfacto": "Splatfacto (3DGS)"}
+        labels = {"nerfacto": "Nerfacto (default)", "splatfacto": "Splatfacto (3DGS)"}
+        obj_styles = {"box_1": "--", "book_stack_1": ":"}
         objects = sorted({r["object_id"] for r in sparsity_rows})
 
         for ax, (col, ylabel) in zip(axes, metrics):
@@ -261,7 +267,15 @@ def _plot_figures(
                         vals.append(float(match[0][col]) if match and match[0].get(col) else np.nan)
                     if not all(np.isnan(vals)):
                         obj_series.append(vals)
-                        ax.plot(xs, vals, color=colors[method], alpha=0.25, linewidth=1.2, linestyle="--")
+                        ax.plot(
+                            xs,
+                            vals,
+                            color=colors[method],
+                            alpha=0.45,
+                            linewidth=1.3,
+                            linestyle=obj_styles.get(obj, "--"),
+                            label=f"{obj} ({method})" if col == "fg_psnr" else None,
+                        )
                 if obj_series:
                     arr = np.asarray(obj_series, dtype=np.float64)
                     mean_v = np.nanmean(arr, axis=0)
@@ -270,18 +284,41 @@ def _plot_figures(
                         xs,
                         mean_v,
                         marker="o",
-                        linewidth=2.3,
+                        linewidth=2.4,
                         color=colors[method],
-                        label=labels[method],
+                        label=f"{labels[method]} Mean ± Std" if col == "fg_psnr" else None,
                     )
                     ax.fill_between(xs, mean_v - std_v, mean_v + std_v, color=colors[method], alpha=0.14)
+
+            if ablation_rows:
+                no_app_vals = []
+                for ar in ablation_rows:
+                    if ar.get("variant") == "nerfacto_cam_opt_off_no_app" and ar.get("object_id") in set(objects) and ar.get(col):
+                        no_app_vals.append(float(ar[col]))
+                if no_app_vals:
+                    ax.scatter(
+                        [80] * len(no_app_vals),
+                        no_app_vals,
+                        marker="*",
+                        s=120,
+                        color="#2ca02c",
+                        edgecolors="black",
+                        linewidths=0.6,
+                        zorder=5,
+                        label="Nerfacto (cam_opt=off, no_app @ 80v)" if col == "fg_psnr" else None,
+                    )
+
             ax.set_xticks([20, 40, 80])
             ax.set_xticklabels(["20\n(25%)", "40\n(50%)", "80\n(100%)"])
             ax.set_xlabel("Training Views (Orbit)")
             ax.set_ylabel(ylabel)
             ax.grid(True, linestyle=":", alpha=0.5)
-        axes[0].legend(frameon=True, fontsize=8.5)
-        fig.suptitle("View Sparsity Degradation Across Objects (10,000 Iterations; Mean ± Std)", fontsize=11.5)
+        axes[0].legend(frameon=True, fontsize=7.2, loc="best")
+        excl_note = f"; {', '.join(exclude_sparsity_objects)} orbit omitted (SfM pose offset)" if exclude_sparsity_objects else ""
+        fig.suptitle(
+            f"View Sparsity Degradation on Aligned Objects (10k Iters; 10% [8v] unexecuted{excl_note})",
+            fontsize=11,
+        )
         fig.tight_layout()
         out_p = output_dir / "fig_view_sparsity_curves.png"
         fig.savefig(out_p, dpi=300, bbox_inches="tight")
@@ -325,15 +362,22 @@ def _plot_figures(
         plt.close(fig)
         print(f"Saved {out_cov}")
 
-    # 3. Efficiency vs Quality Pareto Plot (stratified by resolution/object)
+    # 3. Efficiency vs Quality Pareto Plot (stratified by resolution/object; aligned shoe_1 blur_moderate)
     eff_rows = [
         r for r in results_rows
-        if r.get("experiment") == "orbit_100" and r.get("render_fps") and r.get("fg_psnr")
+        if r.get("render_fps") and r.get("fg_psnr") and (
+            (r.get("object_id") != "shoe_1" and r.get("experiment") == "orbit_100")
+            or (r.get("object_id") == "shoe_1" and r.get("experiment") == "blur_moderate_100")
+        )
     ]
     if eff_rows:
-        fig, ax = plt.subplots(figsize=(6.5, 4.3), dpi=300)
+        fig, ax = plt.subplots(figsize=(8.6, 4.4), dpi=300)
         markers = {"box_1": "o", "book_stack_1": "s", "shoe_1": "^"}
-        res_note = {"box_1": "1080×1920", "book_stack_1": "1080×1920", "shoe_1": "1080×607"}
+        res_note = {
+            "box_1": "orbit_100, 1080×1920",
+            "book_stack_1": "orbit_100, 1080×1920",
+            "shoe_1": "blur_mod, 1080×607",
+        }
         colors = {"nerfacto": "#1f77b4", "splatfacto": "#d62728"}
         for r in eff_rows:
             obj = r["object_id"]
@@ -343,17 +387,31 @@ def _plot_figures(
                 float(r["fg_psnr"]),
                 color=colors.get(m, "gray"),
                 marker=markers.get(obj, "D"),
-                s=95,
+                s=100,
                 edgecolors="black",
                 linewidths=0.6,
                 label=f"{obj} ({res_note.get(obj, '')}) — {m}",
             )
+        if ablation_rows:
+            for ar in ablation_rows:
+                if ar.get("variant") == "nerfacto_cam_opt_off_no_app" and ar.get("render_fps") and ar.get("fg_psnr"):
+                    obj = ar["object_id"]
+                    ax.scatter(
+                        float(ar["render_fps"]),
+                        float(ar["fg_psnr"]),
+                        color="#2ca02c",
+                        marker=markers.get(obj, "D"),
+                        s=105,
+                        edgecolors="black",
+                        linewidths=0.7,
+                        label=f"{obj} ({res_note.get(obj, '')}) — nerfacto (no_app)",
+                    )
         ax.set_xscale("log")
         ax.set_xlabel("Inference Speed — Render FPS (log scale) ↑")
         ax.set_ylabel("Foreground PSNR on Held-Out Views (dB) ↑")
-        ax.set_title("Quality vs. Rendering Throughput (Orbit 100%, 10k Iters, L4 GPU)")
+        ax.set_title("Quality vs. Rendering Throughput (Aligned Conditions, 10k Iters, L4 GPU)")
         ax.grid(True, which="both", linestyle=":", alpha=0.5)
-        ax.legend(fontsize=7.5, loc="lower right", frameon=True)
+        ax.legend(fontsize=7.8, loc="center left", bbox_to_anchor=(1.02, 0.5), frameon=True)
         fig.tight_layout()
         out_pareto = output_dir / "fig_efficiency_pareto.png"
         fig.savefig(out_pareto, dpi=300, bbox_inches="tight")
@@ -376,6 +434,8 @@ def main() -> None:
     p.add_argument("--sfm-dirs", nargs="+", required=True, help="object_id=/path/to/joint_sfm")
     p.add_argument("--results-csvs", nargs="*", default=[], help="Optional results.csv files for plotting")
     p.add_argument("--per-frame-dir", type=Path, default=None, help="Directory with profile_and_render JSONs")
+    p.add_argument("--ablation-csvs", nargs="*", default=[], help="Optional camera_opt_ablation*.csv files for no_app overlay")
+    p.add_argument("--exclude-sparsity-objects", nargs="*", default=["shoe_1"], help="Objects excluded from pooled sparsity curves")
     p.add_argument("--output-dir", type=Path, required=True)
     args = p.parse_args()
 
@@ -423,7 +483,14 @@ def main() -> None:
         print(f"Wrote {p3}")
 
     results_rows = _load_results_csvs([Path(x) for x in args.results_csvs])
-    _plot_figures(results_rows, extras, args.output_dir)
+    ablation_rows = _load_results_csvs([Path(x) for x in args.ablation_csvs])
+    _plot_figures(
+        results_rows,
+        extras,
+        args.output_dir,
+        exclude_sparsity_objects=tuple(args.exclude_sparsity_objects),
+        ablation_rows=ablation_rows,
+    )
 
 
 if __name__ == "__main__":

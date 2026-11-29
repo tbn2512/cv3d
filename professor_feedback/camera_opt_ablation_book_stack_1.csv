@@ -1,0 +1,5 @@
+object_id,variant,fg_psnr,masked_psnr,ssim,lpips,shift_mag_px_mean,mean_brightness_diff,render_fps,wall_clock_sec
+book_stack_1,nerfacto_SO3xR3_baseline,11.69,17.1,0.5548,0.2224,0.602,-13.833,0.19,
+book_stack_1,nerfacto_cam_opt_off,12.82,18.24,0.6062,0.183,0.553,-14.353,0.19,601.83
+book_stack_1,nerfacto_cam_opt_off_no_app,19.08,24.5,0.7756,0.0787,0.524,-4.297,0.22,556.8
+book_stack_1,splatfacto_off_baseline,22.12,27.53,0.8187,0.0589,0.461,-4.983,130.09,
