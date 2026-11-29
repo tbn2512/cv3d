@@ -1,4 +1,4 @@
-object_id,nerfacto_spearman_rho,nerfacto_pearson_r,nerfacto_worst_drop_idx,splatfacto_spearman_rho,splatfacto_pearson_r,splatfacto_worst_drop_idx
-box_1,0.0409,-0.037,4,0.0182,0.1524,6
-shoe_1,0.0548,-0.0596,25,-0.145,-0.188,26
-book_stack_1,0.1367,0.1634,9,0.6004,0.5604,20
+object_id,nerfacto_spearman_rho,nerfacto_pearson_r,nerfacto_worst_drop_idx,splatfacto_spearman_rho,splatfacto_pearson_r,splatfacto_worst_drop_idx,nerfacto_no_app_spearman_rho,nerfacto_no_app_pearson_r,nerfacto_no_app_worst_drop_idx
+box_1,0.0409,-0.037,4,0.0182,0.1524,6,0.4841,0.4109,24
+shoe_1,0.0548,-0.0596,25,-0.145,-0.188,26,,,
+book_stack_1,0.1367,0.1634,9,0.6004,0.5604,20,0.1958,0.2315,3

@@ -291,22 +291,63 @@ def _plot_figures(
                     ax.fill_between(xs, mean_v - std_v, mean_v + std_v, color=colors[method], alpha=0.14)
 
             if ablation_rows:
-                no_app_vals = []
-                for ar in ablation_rows:
-                    if ar.get("variant") == "nerfacto_cam_opt_off_no_app" and ar.get("object_id") in set(objects) and ar.get(col):
-                        no_app_vals.append(float(ar[col]))
-                if no_app_vals:
-                    ax.scatter(
-                        [80] * len(no_app_vals),
-                        no_app_vals,
-                        marker="*",
-                        s=120,
+                # Support either full 3-point nerfacto_no_app CSV rows (camera_optimizer_mode=off, use_appearance_embedding=False)
+                # or legacy 80-view pilot rows (variant=nerfacto_cam_opt_off_no_app).
+                full_noapp_series = []
+                for obj in objects:
+                    vals = []
+                    for exp in ("orbit_025", "orbit_050", "orbit_100"):
+                        match = [
+                            ar
+                            for ar in ablation_rows
+                            if ar.get("object_id") == obj
+                            and ar.get("experiment") == exp
+                            and str(ar.get("use_appearance_embedding", "")).lower() == "false"
+                            and ar.get(col)
+                        ]
+                        vals.append(float(match[0][col]) if match else np.nan)
+                    if not all(np.isnan(vals)):
+                        full_noapp_series.append((obj, vals))
+
+                if full_noapp_series:
+                    for obj, vals in full_noapp_series:
+                        ax.plot(
+                            xs,
+                            vals,
+                            color="#2ca02c",
+                            alpha=0.45,
+                            linewidth=1.3,
+                            linestyle=obj_styles.get(obj, "--"),
+                        )
+                    arr_na = np.asarray([v for _, v in full_noapp_series], dtype=np.float64)
+                    mean_na = np.nanmean(arr_na, axis=0)
+                    std_na = np.nanstd(arr_na, axis=0)
+                    ax.plot(
+                        xs,
+                        mean_na,
+                        marker="o",
+                        linewidth=2.4,
                         color="#2ca02c",
-                        edgecolors="black",
-                        linewidths=0.6,
-                        zorder=5,
-                        label="Nerfacto (cam_opt=off, no_app @ 80v)" if col == "fg_psnr" else None,
+                        label="Nerfacto (cam_opt=off, no_app) Mean ± Std" if col == "fg_psnr" else None,
                     )
+                    ax.fill_between(xs, mean_na - std_na, mean_na + std_na, color="#2ca02c", alpha=0.14)
+                else:
+                    no_app_vals = []
+                    for ar in ablation_rows:
+                        if ar.get("variant") == "nerfacto_cam_opt_off_no_app" and ar.get("object_id") in set(objects) and ar.get(col):
+                            no_app_vals.append(float(ar[col]))
+                    if no_app_vals:
+                        ax.scatter(
+                            [80] * len(no_app_vals),
+                            no_app_vals,
+                            marker="*",
+                            s=120,
+                            color="#2ca02c",
+                            edgecolors="black",
+                            linewidths=0.6,
+                            zorder=5,
+                            label="Nerfacto (cam_opt=off, no_app @ 80v)" if col == "fg_psnr" else None,
+                        )
 
             ax.set_xticks([20, 40, 80])
             ax.set_xticklabels(["20\n(25%)", "40\n(50%)", "80\n(100%)"])
@@ -394,7 +435,15 @@ def _plot_figures(
             )
         if ablation_rows:
             for ar in ablation_rows:
-                if ar.get("variant") == "nerfacto_cam_opt_off_no_app" and ar.get("render_fps") and ar.get("fg_psnr"):
+                is_pilot = ar.get("variant") == "nerfacto_cam_opt_off_no_app"
+                is_full_aligned = (
+                    str(ar.get("use_appearance_embedding", "")).lower() == "false"
+                    and (
+                        (ar.get("object_id") != "shoe_1" and ar.get("experiment") == "orbit_100")
+                        or (ar.get("object_id") == "shoe_1" and ar.get("experiment") == "blur_moderate_100")
+                    )
+                )
+                if (is_pilot or is_full_aligned) and ar.get("render_fps") and ar.get("fg_psnr"):
                     obj = ar["object_id"]
                     ax.scatter(
                         float(ar["render_fps"]),

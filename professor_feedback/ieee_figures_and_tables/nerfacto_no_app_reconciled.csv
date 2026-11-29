@@ -1,0 +1,15 @@
+object_id,experiment,method,camera_optimizer_mode,use_appearance_embedding,wall_clock_sec,fg_psnr,masked_psnr,ssim,lpips,render_fps,peak_eval_vram_alloc_mb,num_parameters
+box_1,orbit_100,nerfacto,off,False,584.69,18.61,25.21,0.6218,0.1059,0.22,1859.76,16305040
+box_1,spiral_100,nerfacto,off,False,583.59,20.99,27.58,0.6241,0.0896,0.22,1859.76,16305040
+box_1,blur_moderate_100,nerfacto,off,False,575.37,21.12,27.71,0.6258,0.0992,0.22,1859.76,16305040
+box_1,blur_heavy_100,nerfacto,off,False,578.87,17.69,24.29,0.601,0.1289,0.22,1859.76,16305040
+box_1,orbit_050,nerfacto,off,False,561.92,11.04,17.64,0.4448,0.1689,0.22,1859.76,16305040
+box_1,orbit_025,nerfacto,off,False,554.52,11.75,18.34,0.4382,0.1546,0.22,1859.76,16305040
+book_stack_1,orbit_100,nerfacto,off,False,567.0,20.02,25.43,0.7898,0.0669,0.22,1859.76,16305040
+book_stack_1,spiral_100,nerfacto,off,False,564.76,20.34,25.75,0.793,0.0757,0.22,1859.76,16305040
+book_stack_1,blur_moderate_100,nerfacto,off,False,567.46,19.88,25.29,0.7859,0.0906,0.22,1859.76,16305040
+book_stack_1,blur_heavy_100,nerfacto,off,False,565.44,19.27,24.68,0.7663,0.0968,0.22,1859.76,16305040
+book_stack_1,orbit_050,nerfacto,off,False,560.56,10.82,16.24,0.5351,0.2165,0.22,1859.76,16305040
+book_stack_1,orbit_025,nerfacto,off,False,553.41,10.25,15.66,0.5216,0.2183,0.22,1859.76,16305040
+shoe_1,blur_moderate_100,nerfacto,off,False,429.76,18.27,23.9,0.7833,0.1227,0.71,1499.63,16305040
+shoe_1,blur_heavy_100,nerfacto,off,False,420.35,15.98,21.62,0.7475,0.1461,0.71,1499.63,16305040

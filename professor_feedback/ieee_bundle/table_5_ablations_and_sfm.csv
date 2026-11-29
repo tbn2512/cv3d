@@ -1,0 +1,14 @@
+ablation_group,object_id,variant_or_protocol,fg_psnr,ssim,lpips,reg_pct_or_pts,render_fps,wall_clock_sec,key_finding
+A_nerfacto_config_orbit_100,box_1,nerfacto_SO3xR3_baseline,14.41,0.5186,0.1541,shift=0.365px; bright_diff=9.396,0.19,,Appearance embedding collapse (~+4.3 to +7.4 dB pilot lift) dominates pose drift
+A_nerfacto_config_orbit_100,box_1,nerfacto_cam_opt_off,15.15,0.5397,0.138,shift=0.241px; bright_diff=18.988,0.19,638.68,Appearance embedding collapse (~+4.3 to +7.4 dB pilot lift) dominates pose drift
+A_nerfacto_config_orbit_100,box_1,nerfacto_cam_opt_off_no_app,18.74,0.6235,0.1043,shift=0.211px; bright_diff=4.258,0.22,604.34,Appearance embedding collapse (~+4.3 to +7.4 dB pilot lift) dominates pose drift
+A_nerfacto_config_orbit_100,box_1,splatfacto_off_baseline,23.76,0.6778,0.0763,shift=0.24px; bright_diff=-0.316,125.36,,Appearance embedding collapse (~+4.3 to +7.4 dB pilot lift) dominates pose drift
+A_nerfacto_config_orbit_100,book_stack_1,nerfacto_SO3xR3_baseline,11.69,0.5548,0.2224,shift=0.602px; bright_diff=-13.833,0.19,,Appearance embedding collapse (~+4.3 to +7.4 dB pilot lift) dominates pose drift
+A_nerfacto_config_orbit_100,book_stack_1,nerfacto_cam_opt_off,12.82,0.6062,0.183,shift=0.553px; bright_diff=-14.353,0.19,601.83,Appearance embedding collapse (~+4.3 to +7.4 dB pilot lift) dominates pose drift
+A_nerfacto_config_orbit_100,book_stack_1,nerfacto_cam_opt_off_no_app,19.08,0.7756,0.0787,shift=0.524px; bright_diff=-4.297,0.22,556.8,Appearance embedding collapse (~+4.3 to +7.4 dB pilot lift) dominates pose drift
+A_nerfacto_config_orbit_100,book_stack_1,splatfacto_off_baseline,22.12,0.8187,0.0589,shift=0.461px; bright_diff=-4.983,130.09,,Appearance embedding collapse (~+4.3 to +7.4 dB pilot lift) dominates pose drift
+B_train_only_colmap_orbit_100,box_1,train_only_nerfacto,13.97,0.5097,0.1544,pts=39234/68896; rot=0.1598deg,,659.39,-1.70 dB on splatfacto (seed loss); -0.44 dB on nerfacto; 0.16 deg pose diff
+B_train_only_colmap_orbit_100,box_1,train_only_splatfacto,22.06,0.6492,0.0889,pts=39234/68896; rot=0.1598deg,,554.62,-1.70 dB on splatfacto (seed loss); -0.44 dB on nerfacto; 0.16 deg pose diff
+C_book_stack_2_multisession_sfm,book_stack_2,v1_baseline_top35,,,,362/362 (100.0%); cross_edges=3651,,,v2 collapsed (0.55%) from strict seed check under multiple_models=0; v3 relaxed thresholds -> 100%
+C_book_stack_2_multisession_sfm,book_stack_2,v2_balanced_graph,,,,2/362 (0.55%); cross_edges=3386,,,v2 collapsed (0.55%) from strict seed check under multiple_models=0; v3 relaxed thresholds -> 100%
+C_book_stack_2_multisession_sfm,book_stack_2,v3_balanced_relaxed,,,,362/362 (100.0%); cross_edges=3392,,,v2 collapsed (0.55%) from strict seed check under multiple_models=0; v3 relaxed thresholds -> 100%

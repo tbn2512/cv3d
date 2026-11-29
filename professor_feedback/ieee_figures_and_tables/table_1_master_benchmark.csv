@@ -1,0 +1,22 @@
+object_id,experiment,aligned_for_accuracy,nerf_def_fg_psnr,nerf_def_ssim,nerf_def_lpips,nerf_noapp_fg_psnr,nerf_noapp_ssim,nerf_noapp_lpips,splat_fg_psnr,splat_ssim,splat_lpips,delta_noapp_vs_def_db,delta_splat_vs_noapp_db,nerf_noapp_fps,splat_fps,splat_num_gaussians,notes
+box_1,orbit_100,True,14.41,0.5186,0.1541,18.61,0.6218,0.1059,23.76,0.6778,0.0763,4.2,5.15,0.22,126.83,124297,Aligned
+box_1,spiral_100,True,15.97,0.5444,0.1517,20.99,0.6241,0.0896,22.79,0.637,0.0731,5.02,1.8,0.22,126.61,150615,Aligned
+box_1,blur_moderate_100,True,16.05,0.5542,0.1439,21.12,0.6258,0.0992,23.5,0.6429,0.0923,5.07,2.38,0.22,134.19,112622,Aligned
+box_1,blur_heavy_100,True,14.8,0.5514,0.1535,17.69,0.601,0.1289,23.73,0.6411,0.1168,2.89,6.04,0.22,132.95,93701,Aligned
+box_1,orbit_050,True,13.07,0.4739,0.1577,11.04,0.4448,0.1689,21.63,0.6346,0.0913,-2.03,10.59,0.22,99.25,165627,Aligned
+box_1,orbit_025,True,12.78,0.4569,0.1551,11.75,0.4382,0.1546,18.86,0.5726,0.1149,-1.03,7.11,0.22,98.67,278086,Aligned
+book_stack_1,orbit_100,True,11.69,0.5548,0.2224,20.02,0.7898,0.0669,22.12,0.8187,0.0589,8.33,2.1,0.22,131.8,95005,Aligned
+book_stack_1,spiral_100,True,15.82,0.6777,0.1128,20.34,0.793,0.0757,22.27,0.8236,0.0604,4.52,1.93,0.22,127.08,105816,Aligned
+book_stack_1,blur_moderate_100,True,16.68,0.6597,0.1086,19.88,0.7859,0.0906,22.41,0.8254,0.0769,3.2,2.53,0.22,142.66,80178,Aligned
+book_stack_1,blur_heavy_100,True,15.89,0.6547,0.1234,19.27,0.7663,0.0968,22.29,0.8175,0.0801,3.38,3.02,0.22,134.61,96106,Aligned
+book_stack_1,orbit_050,True,11.51,0.5576,0.2215,10.82,0.5351,0.2165,21.53,0.8041,0.0644,-0.69,10.71,0.22,113.54,110959,Aligned
+book_stack_1,orbit_025,True,11.08,0.5268,0.2217,10.25,0.5216,0.2183,20.21,0.7821,0.0734,-0.83,9.96,0.22,115.36,111943,Aligned
+shoe_1,orbit_100,False,10.91,0.5579,0.2148,,,,10.49,0.5722,0.2136,,,,238.23,87759,Excluded from pooled accuracy: Joint-SfM cross-take pose offset (~40-60px); no_app rerun skipped
+shoe_1,spiral_100,False,10.8,0.5479,0.219,,,,10.47,0.5766,0.218,,,,239.89,87640,Excluded from pooled accuracy: Joint-SfM cross-take pose offset (~40-60px); no_app rerun skipped
+shoe_1,blur_moderate_100,True,10.07,0.561,0.2259,18.27,0.7833,0.1227,23.14,0.8276,0.1042,8.2,4.87,0.71,254.28,80970,Aligned
+shoe_1,blur_heavy_100,True,9.46,0.562,0.2333,15.98,0.7475,0.1461,22.83,0.8207,0.1144,6.52,6.85,0.71,261.91,73883,Aligned
+shoe_1,orbit_050,False,9.81,0.5383,0.2276,,,,10.5,0.5657,0.2131,,,,247.87,100572,Excluded from pooled accuracy: Joint-SfM cross-take pose offset (~40-60px); no_app rerun skipped
+shoe_1,orbit_025,False,10.16,0.5208,0.2373,,,,10.71,0.5599,0.2111,,,,225.65,126343,Excluded from pooled accuracy: Joint-SfM cross-take pose offset (~40-60px); no_app rerun skipped
+POOLED_ALIGNED_DENSE_80V (n=10),MEAN,True,14.08,0.5838,0.163,19.22,0.7139,0.1022,22.88,0.7532,0.0853,5.14,3.66,0.32,157.29,101319,box_1 (4) + book_stack_1 (4) + shoe_1 blur (2)
+POOLED_ALIGNED_SPARSE_40V (n=2),MEAN,True,12.29,0.5157,0.1896,10.93,0.4899,0.1927,21.58,0.7194,0.0779,-1.36,10.65,0.22,106.4,138293,box_1 orbit_050 + book_stack_1 orbit_050
+POOLED_ALIGNED_SPARSE_20V (n=2),MEAN,True,11.93,0.4919,0.1884,11.0,0.4799,0.1865,19.54,0.6774,0.0942,-0.93,8.54,0.22,107.02,195014,box_1 orbit_025 + book_stack_1 orbit_025
