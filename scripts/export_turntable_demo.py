@@ -3,7 +3,7 @@
 Supports two execution modes:
 1. ``local-showcase`` (runs locally with OpenCV + FFmpeg, zero GPU/checkpoint dependency):
    Builds crisp H.264 MP4 + GIF comparison reels directly from curated orbit captures,
-   holdout renders (``professor_feedback/renders_no_app/``), head-to-head/sparsity
+   holdout renders (``results/renders_no_app/``), head-to-head/sparsity
    panels, and forensic figures:
    - ``cv3d_benchmark_showcase.mp4`` (+ ``.gif``): Multi-scene overview reel covering
      smartphone capture orbit, calibrated Nerfacto vs. Splatfacto quality, 80->40->20
@@ -33,10 +33,10 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-PF_DIR = REPO_ROOT / "professor_feedback"
-RENDERS_NO_APP = PF_DIR / "renders_no_app"
-PER_FRAME_NO_APP = PF_DIR / "per_frame_metrics_no_app"
-IEEE_BUNDLE = PF_DIR / "ieee_bundle"
+RESULTS_DIR = REPO_ROOT / "results"
+RENDERS_NO_APP = RESULTS_DIR / "renders_no_app"
+PER_FRAME_NO_APP = RESULTS_DIR / "per_frame_metrics_no_app"
+IEEE_BUNDLE = RESULTS_DIR / "ieee_bundle"
 
 
 def _font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:

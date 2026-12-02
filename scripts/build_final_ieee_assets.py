@@ -16,10 +16,10 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-PF_DIR = REPO_ROOT / "professor_feedback"
-BUNDLE_DIR = PF_DIR / "ieee_bundle"
-IEEE_OUT_DIR = PF_DIR / "ieee_figures_and_tables"
-ZIP_PATH = PF_DIR / "ieee_figures_and_tables.zip"
+RESULTS_DIR = REPO_ROOT / "results"
+BUNDLE_DIR = RESULTS_DIR / "ieee_bundle"
+IEEE_OUT_DIR = RESULTS_DIR / "ieee_figures_and_tables"
+ZIP_PATH = RESULTS_DIR / "ieee_figures_and_tables.zip"
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
@@ -143,15 +143,15 @@ def _draw_marker(
 # 1. Reconcile 14-run nerfacto (no_app) dataset
 # ---------------------------------------------------------------------------
 def reconcile_no_app_data() -> List[Dict[str, str]]:
-    all_raw_path = PF_DIR / "nerfacto_no_app_all.csv"
-    backup_path = PF_DIR / "nerfacto_no_app_all_raw_backup.csv"
+    all_raw_path = RESULTS_DIR / "nerfacto_no_app_all.csv"
+    backup_path = RESULTS_DIR / "nerfacto_no_app_all_raw_backup.csv"
     if not backup_path.is_file():
         shutil.copy2(all_raw_path, backup_path)
         print(f"Backed up raw nerfacto_no_app_all.csv -> {backup_path.name}")
 
-    box_rows = [r for r in _read_csv(PF_DIR / "nerfacto_no_app_box_1.csv") if r["object_id"] == "box_1"]
+    box_rows = [r for r in _read_csv(RESULTS_DIR / "nerfacto_no_app_box_1.csv") if r["object_id"] == "box_1"]
     book_rows = [r for r in _read_csv(backup_path) if r["object_id"] == "book_stack_1"]
-    shoe_rows = [r for r in _read_csv(PF_DIR / "nerfacto_no_app_shoe_1.csv") if r["object_id"] == "shoe_1"]
+    shoe_rows = [r for r in _read_csv(RESULTS_DIR / "nerfacto_no_app_shoe_1.csv") if r["object_id"] == "shoe_1"]
 
     reconciled = box_rows + book_rows + shoe_rows
     if len(reconciled) != 14:
@@ -180,7 +180,7 @@ def reconcile_no_app_data() -> List[Dict[str, str]]:
     for row in reconciled:
         obj = row["object_id"]
         exp = row["experiment"]
-        jpath = PF_DIR / "per_frame_metrics_no_app" / f"{obj}_{exp}_nerfacto.json"
+        jpath = RESULTS_DIR / "per_frame_metrics_no_app" / f"{obj}_{exp}_nerfacto.json"
         if not jpath.is_file():
             raise FileNotFoundError(f"Missing JSON: {jpath}")
         jdata = json.loads(jpath.read_text(encoding="utf-8"))
@@ -197,7 +197,7 @@ def reconcile_no_app_data() -> List[Dict[str, str]]:
                 raise AssertionError(f"Mismatch {obj}/{exp} {label}: CSV={v_csv} vs JSON={v_json}")
 
     fieldnames = list(reconciled[0].keys())
-    _write_csv(PF_DIR / "nerfacto_no_app_all.csv", fieldnames, reconciled)
+    _write_csv(RESULTS_DIR / "nerfacto_no_app_all.csv", fieldnames, reconciled)
     _write_csv(BUNDLE_DIR / "nerfacto_no_app_reconciled.csv", fieldnames, reconciled)
     print("Verified & wrote canonical 14-row nerfacto_no_app_all.csv (100% JSON match).")
     return reconciled
@@ -238,7 +238,7 @@ def restore_preserved_hygiene_files() -> None:
 # 3. Generate final IEEE tables
 # ---------------------------------------------------------------------------
 def build_tables(noapp_rows: List[Dict[str, str]]) -> None:
-    eff_rows = _read_csv(PF_DIR / "efficiency_profile_all.csv")
+    eff_rows = _read_csv(RESULTS_DIR / "efficiency_profile_all.csv")
     base_idx = {(r["object_id"], r["experiment"], r["method"]): r for r in eff_rows}
     noapp_idx = {(r["object_id"], r["experiment"]): r for r in noapp_rows}
 
@@ -509,8 +509,8 @@ def build_tables(noapp_rows: List[Dict[str, str]]) -> None:
     _write_csv(BUNDLE_DIR / "table_3_view_sparsity.csv", t3_fields, t3_rows)
 
     # --- Table 4: Efficiency & Hardware ---
-    clean_bench = _read_csv(PF_DIR / "clean_train_benchmark.csv")
-    conv_rows = _read_csv(PF_DIR / "convergence_10k_vs_30k.csv")
+    clean_bench = _read_csv(RESULTS_DIR / "clean_train_benchmark.csv")
+    conv_rows = _read_csv(RESULTS_DIR / "convergence_10k_vs_30k.csv")
     clean_vram = {r["method"]: float(r["peak_train_vram_mb"]) for r in clean_bench}
 
     t4_fields = [
@@ -641,8 +641,8 @@ def build_tables(noapp_rows: List[Dict[str, str]]) -> None:
     ]
     t5_rows: List[Dict[str, Any]] = []
     for path, obj_label in [
-        (PF_DIR / "camera_opt_ablation.csv", "box_1"),
-        (PF_DIR / "camera_opt_ablation_book_stack_1.csv", "book_stack_1"),
+        (RESULTS_DIR / "camera_opt_ablation.csv", "box_1"),
+        (RESULTS_DIR / "camera_opt_ablation_book_stack_1.csv", "book_stack_1"),
     ]:
         for r in _read_csv(path):
             t5_rows.append(
@@ -660,7 +660,7 @@ def build_tables(noapp_rows: List[Dict[str, str]]) -> None:
                 }
             )
     leak_map = {r["object_id"]: r for r in _read_csv(BUNDLE_DIR / "sfm_leakage_audit.csv")}
-    for r in _read_csv(PF_DIR / "train_only_colmap_ablation.csv"):
+    for r in _read_csv(RESULTS_DIR / "train_only_colmap_ablation.csv"):
         lk = leak_map[r["object_id"]]
         t5_rows.append(
             {
@@ -676,7 +676,7 @@ def build_tables(noapp_rows: List[Dict[str, str]]) -> None:
                 "key_finding": "-1.70 dB on splatfacto (seed loss); -0.44 dB on nerfacto; 0.16 deg pose diff",
             }
         )
-    for r in _read_csv(PF_DIR / "book_stack_2_ablation.csv"):
+    for r in _read_csv(RESULTS_DIR / "book_stack_2_ablation.csv"):
         t5_rows.append(
             {
                 "ablation_group": "C_book_stack_2_multisession_sfm",
@@ -722,8 +722,8 @@ def build_tables(noapp_rows: List[Dict[str, str]]) -> None:
         obj = cr["object_id"]
         out_r = dict(cr)
         if obj in {"box_1", "book_stack_1"}:
-            j100 = json.loads((PF_DIR / "per_frame_metrics_no_app" / f"{obj}_orbit_100_nerfacto.json").read_text(encoding="utf-8"))
-            j025 = json.loads((PF_DIR / "per_frame_metrics_no_app" / f"{obj}_orbit_025_nerfacto.json").read_text(encoding="utf-8"))
+            j100 = json.loads((RESULTS_DIR / "per_frame_metrics_no_app" / f"{obj}_orbit_100_nerfacto.json").read_text(encoding="utf-8"))
+            j025 = json.loads((RESULTS_DIR / "per_frame_metrics_no_app" / f"{obj}_orbit_025_nerfacto.json").read_text(encoding="utf-8"))
             m100 = {Path(it["filename"]).name: float(it["fg_psnr"]) for it in j100["per_frame"]}
             m025 = {Path(it["filename"]).name: float(it["fg_psnr"]) for it in j025["per_frame"]}
             sub_gaps = [g for g in gap_rows if g["object_id"] == obj]
@@ -747,7 +747,7 @@ def build_tables(noapp_rows: List[Dict[str, str]]) -> None:
 # 4. Charts rendered cleanly via 2x-supersampled Pillow + LANCZOS
 # ---------------------------------------------------------------------------
 def build_view_sparsity_curves(noapp_rows: List[Dict[str, str]]) -> None:
-    eff_rows = _read_csv(PF_DIR / "efficiency_profile_all.csv")
+    eff_rows = _read_csv(RESULTS_DIR / "efficiency_profile_all.csv")
     base_idx = {(r["object_id"], r["experiment"], r["method"]): r for r in eff_rows}
     noapp_idx = {(r["object_id"], r["experiment"]): r for r in noapp_rows}
 
@@ -932,7 +932,7 @@ def build_view_sparsity_curves(noapp_rows: List[Dict[str, str]]) -> None:
 
 
 def build_efficiency_pareto(noapp_rows: List[Dict[str, str]]) -> None:
-    eff_rows = _read_csv(PF_DIR / "efficiency_profile_all.csv")
+    eff_rows = _read_csv(RESULTS_DIR / "efficiency_profile_all.csv")
     base_idx = {(r["object_id"], r["experiment"], r["method"]): r for r in eff_rows}
     noapp_idx = {(r["object_id"], r["experiment"]): r for r in noapp_rows}
 
@@ -1057,7 +1057,7 @@ def build_efficiency_pareto(noapp_rows: List[Dict[str, str]]) -> None:
 
 
 def build_trajectory_blur_comparison(noapp_rows: List[Dict[str, str]]) -> None:
-    eff_rows = _read_csv(PF_DIR / "efficiency_profile_all.csv")
+    eff_rows = _read_csv(RESULTS_DIR / "efficiency_profile_all.csv")
     base_idx = {(r["object_id"], r["experiment"], r["method"]): r for r in eff_rows}
     noapp_idx = {(r["object_id"], r["experiment"]): r for r in noapp_rows}
 
@@ -1214,9 +1214,9 @@ def update_head_to_head_and_visuals() -> None:
     target_h = 460
 
     for obj in ("box_1", "book_stack_1"):
-        rdir = PF_DIR / "renders_no_app" / obj / "orbit_100_nerfacto"
-        nerf_json = PF_DIR / "per_frame_metrics_no_app" / f"{obj}_orbit_100_nerfacto.json"
-        splat_json = PF_DIR / "per_frame_metrics" / f"{obj}_orbit_100_splatfacto.json"
+        rdir = RESULTS_DIR / "renders_no_app" / obj / "orbit_100_nerfacto"
+        nerf_json = RESULTS_DIR / "per_frame_metrics_no_app" / f"{obj}_orbit_100_nerfacto.json"
+        splat_json = RESULTS_DIR / "per_frame_metrics" / f"{obj}_orbit_100_splatfacto.json"
 
         for fidx in (0, 10, 20):
             existing_p = IEEE_OUT_DIR / f"fig_head_to_head_{obj}_f{fidx:02d}.png"
@@ -1271,10 +1271,10 @@ def update_head_to_head_and_visuals() -> None:
             print(f"Updated {out_p.name} (GT alignment MAD={mad:.2f})")
 
     # New aligned shoe_1 blur comparison panel at frame 10
-    shoe_mod_dir = PF_DIR / "renders_no_app" / "shoe_1" / "blur_moderate_100_nerfacto"
-    shoe_hvy_dir = PF_DIR / "renders_no_app" / "shoe_1" / "blur_heavy_100_nerfacto"
-    shoe_mod_json = PF_DIR / "per_frame_metrics_no_app" / "shoe_1_blur_moderate_100_nerfacto.json"
-    shoe_hvy_json = PF_DIR / "per_frame_metrics_no_app" / "shoe_1_blur_heavy_100_nerfacto.json"
+    shoe_mod_dir = RESULTS_DIR / "renders_no_app" / "shoe_1" / "blur_moderate_100_nerfacto"
+    shoe_hvy_dir = RESULTS_DIR / "renders_no_app" / "shoe_1" / "blur_heavy_100_nerfacto"
+    shoe_mod_json = RESULTS_DIR / "per_frame_metrics_no_app" / "shoe_1_blur_moderate_100_nerfacto.json"
+    shoe_hvy_json = RESULTS_DIR / "per_frame_metrics_no_app" / "shoe_1_blur_heavy_100_nerfacto.json"
 
     fidx = 10
     tag = f"frame_{fidx:04d}"
@@ -1313,17 +1313,17 @@ def update_head_to_head_and_visuals() -> None:
     for obj, fidx_s, out_path in strip_specs:
         tag_s = f"frame_{fidx_s:04d}"
         dirs = [
-            PF_DIR / "renders_no_app" / obj / "orbit_100_nerfacto",
-            PF_DIR / "renders_no_app" / obj / "orbit_050_nerfacto",
-            PF_DIR / "renders_no_app" / obj / "orbit_025_nerfacto",
+            RESULTS_DIR / "renders_no_app" / obj / "orbit_100_nerfacto",
+            RESULTS_DIR / "renders_no_app" / obj / "orbit_050_nerfacto",
+            RESULTS_DIR / "renders_no_app" / obj / "orbit_025_nerfacto",
         ]
         gt = _load_rgb(dirs[0] / f"{tag_s}_gt_masked.png")
         mask = cv2.imread(str(dirs[0] / f"{tag_s}_mask.png"), cv2.IMREAD_GRAYSCALE)
         x0, y0, x1, y1 = _fg_bbox(mask)
         panels = [gt[y0:y1, x0:x1]] + [_load_rgb(d / f"{tag_s}_pred_masked.png")[y0:y1, x0:x1] for d in dirs]
-        p100 = _lookup_frame_psnr(PF_DIR / "per_frame_metrics_no_app" / f"{obj}_orbit_100_nerfacto.json", fidx_s)
-        p050 = _lookup_frame_psnr(PF_DIR / "per_frame_metrics_no_app" / f"{obj}_orbit_050_nerfacto.json", fidx_s)
-        p025 = _lookup_frame_psnr(PF_DIR / "per_frame_metrics_no_app" / f"{obj}_orbit_025_nerfacto.json", fidx_s)
+        p100 = _lookup_frame_psnr(RESULTS_DIR / "per_frame_metrics_no_app" / f"{obj}_orbit_100_nerfacto.json", fidx_s)
+        p050 = _lookup_frame_psnr(RESULTS_DIR / "per_frame_metrics_no_app" / f"{obj}_orbit_050_nerfacto.json", fidx_s)
+        p025 = _lookup_frame_psnr(RESULTS_DIR / "per_frame_metrics_no_app" / f"{obj}_orbit_025_nerfacto.json", fidx_s)
         titles = [
             "Ground Truth (no_app)",
             f"100% (80v) [{p100:.2f} dB]",
@@ -1352,9 +1352,9 @@ def update_head_to_head_and_visuals() -> None:
         draw = ImageDraw.Draw(im)
         # Clear only top 46 px header strip (panels start at y=50)
         draw.rectangle([0, 0, W, 46], fill=(255, 255, 255))
-        p100 = _lookup_frame_psnr(PF_DIR / "per_frame_metrics" / f"{obj}_orbit_100_{method}.json", 0)
-        p050 = _lookup_frame_psnr(PF_DIR / "per_frame_metrics" / f"{obj}_orbit_050_{method}.json", 0)
-        p025 = _lookup_frame_psnr(PF_DIR / "per_frame_metrics" / f"{obj}_orbit_025_{method}.json", 0)
+        p100 = _lookup_frame_psnr(RESULTS_DIR / "per_frame_metrics" / f"{obj}_orbit_100_{method}.json", 0)
+        p050 = _lookup_frame_psnr(RESULTS_DIR / "per_frame_metrics" / f"{obj}_orbit_050_{method}.json", 0)
+        p025 = _lookup_frame_psnr(RESULTS_DIR / "per_frame_metrics" / f"{obj}_orbit_025_{method}.json", 0)
         suffix = " (SfM offset)" if obj == "shoe_1" else ""
         titles = [
             f"Ground Truth{suffix}",

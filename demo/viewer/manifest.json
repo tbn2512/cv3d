@@ -17,10 +17,10 @@
         {
           "frame_idx": 0,
           "label": "f00",
-          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0000_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0000_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0000_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0000_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0000_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0000_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0000_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0000_pred_raw.png",
           "fg_psnr": 21.1193,
           "ssim": 0.7507,
           "lpips": 0.0854
@@ -28,10 +28,10 @@
         {
           "frame_idx": 5,
           "label": "f05",
-          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0005_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0005_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0005_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0005_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0005_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0005_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0005_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0005_pred_raw.png",
           "fg_psnr": 22.1455,
           "ssim": 0.8093,
           "lpips": 0.0974
@@ -39,10 +39,10 @@
         {
           "frame_idx": 10,
           "label": "f10",
-          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0010_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0010_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0010_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0010_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0010_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0010_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0010_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0010_pred_raw.png",
           "fg_psnr": 19.1576,
           "ssim": 0.829,
           "lpips": 0.1063
@@ -50,10 +50,10 @@
         {
           "frame_idx": 15,
           "label": "f15",
-          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0015_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0015_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0015_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0015_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0015_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0015_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0015_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0015_pred_raw.png",
           "fg_psnr": 18.0992,
           "ssim": 0.7329,
           "lpips": 0.07
@@ -61,10 +61,10 @@
         {
           "frame_idx": 20,
           "label": "f20",
-          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0020_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0020_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0020_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0020_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0020_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0020_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0020_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0020_pred_raw.png",
           "fg_psnr": 17.1682,
           "ssim": 0.8017,
           "lpips": 0.0901
@@ -72,10 +72,10 @@
         {
           "frame_idx": 25,
           "label": "f25",
-          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0025_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0025_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0025_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0025_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0025_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0025_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0025_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0025_pred_raw.png",
           "fg_psnr": 22.4033,
           "ssim": 0.7615,
           "lpips": 0.084
@@ -98,10 +98,10 @@
         {
           "frame_idx": 0,
           "label": "f00",
-          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0000_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0000_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0000_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0000_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0000_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0000_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0000_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0000_pred_raw.png",
           "fg_psnr": 21.1287,
           "ssim": 0.7592,
           "lpips": 0.0727
@@ -109,10 +109,10 @@
         {
           "frame_idx": 5,
           "label": "f05",
-          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0005_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0005_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0005_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0005_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0005_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0005_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0005_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0005_pred_raw.png",
           "fg_psnr": 21.8575,
           "ssim": 0.8188,
           "lpips": 0.0922
@@ -120,10 +120,10 @@
         {
           "frame_idx": 10,
           "label": "f10",
-          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0010_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0010_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0010_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0010_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0010_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0010_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0010_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0010_pred_raw.png",
           "fg_psnr": 19.0491,
           "ssim": 0.813,
           "lpips": 0.1166
@@ -131,10 +131,10 @@
         {
           "frame_idx": 15,
           "label": "f15",
-          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0015_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0015_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0015_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0015_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0015_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0015_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0015_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0015_pred_raw.png",
           "fg_psnr": 20.0198,
           "ssim": 0.7752,
           "lpips": 0.061
@@ -142,10 +142,10 @@
         {
           "frame_idx": 20,
           "label": "f20",
-          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0020_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0020_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0020_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0020_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0020_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0020_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0020_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0020_pred_raw.png",
           "fg_psnr": 17.2024,
           "ssim": 0.7868,
           "lpips": 0.1016
@@ -153,10 +153,10 @@
         {
           "frame_idx": 25,
           "label": "f25",
-          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0025_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0025_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0025_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0025_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0025_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0025_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0025_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0025_pred_raw.png",
           "fg_psnr": 21.9632,
           "ssim": 0.7543,
           "lpips": 0.0884
@@ -179,10 +179,10 @@
         {
           "frame_idx": 0,
           "label": "f00",
-          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0000_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0000_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0000_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0000_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0000_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0000_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0000_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0000_pred_raw.png",
           "fg_psnr": 10.586,
           "ssim": 0.5392,
           "lpips": 0.197
@@ -190,10 +190,10 @@
         {
           "frame_idx": 5,
           "label": "f05",
-          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0005_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0005_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0005_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0005_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0005_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0005_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0005_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0005_pred_raw.png",
           "fg_psnr": 11.7785,
           "ssim": 0.5853,
           "lpips": 0.2298
@@ -201,10 +201,10 @@
         {
           "frame_idx": 10,
           "label": "f10",
-          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0010_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0010_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0010_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0010_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0010_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0010_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0010_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0010_pred_raw.png",
           "fg_psnr": 7.9123,
           "ssim": 0.5156,
           "lpips": 0.2687
@@ -212,10 +212,10 @@
         {
           "frame_idx": 15,
           "label": "f15",
-          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0015_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0015_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0015_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0015_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0015_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0015_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0015_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0015_pred_raw.png",
           "fg_psnr": 9.8837,
           "ssim": 0.4002,
           "lpips": 0.2081
@@ -223,10 +223,10 @@
         {
           "frame_idx": 20,
           "label": "f20",
-          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0020_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0020_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0020_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0020_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0020_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0020_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0020_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0020_pred_raw.png",
           "fg_psnr": 8.5005,
           "ssim": 0.5166,
           "lpips": 0.2291
@@ -234,10 +234,10 @@
         {
           "frame_idx": 25,
           "label": "f25",
-          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0025_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0025_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0025_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0025_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0025_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0025_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0025_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0025_pred_raw.png",
           "fg_psnr": 10.8343,
           "ssim": 0.5682,
           "lpips": 0.1847
@@ -260,10 +260,10 @@
         {
           "frame_idx": 0,
           "label": "f00",
-          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0000_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0000_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0000_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0000_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0000_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0000_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0000_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0000_pred_raw.png",
           "fg_psnr": 11.5277,
           "ssim": 0.5643,
           "lpips": 0.2159
@@ -271,10 +271,10 @@
         {
           "frame_idx": 5,
           "label": "f05",
-          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0005_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0005_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0005_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0005_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0005_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0005_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0005_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0005_pred_raw.png",
           "fg_psnr": 12.5593,
           "ssim": 0.5979,
           "lpips": 0.2281
@@ -282,10 +282,10 @@
         {
           "frame_idx": 10,
           "label": "f10",
-          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0010_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0010_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0010_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0010_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0010_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0010_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0010_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0010_pred_raw.png",
           "fg_psnr": 11.3034,
           "ssim": 0.6006,
           "lpips": 0.217
@@ -293,10 +293,10 @@
         {
           "frame_idx": 15,
           "label": "f15",
-          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0015_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0015_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0015_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0015_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0015_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0015_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0015_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0015_pred_raw.png",
           "fg_psnr": 9.9978,
           "ssim": 0.3755,
           "lpips": 0.2153
@@ -304,10 +304,10 @@
         {
           "frame_idx": 20,
           "label": "f20",
-          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0020_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0020_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0020_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0020_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0020_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0020_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0020_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0020_pred_raw.png",
           "fg_psnr": 9.4967,
           "ssim": 0.5579,
           "lpips": 0.2119
@@ -315,10 +315,10 @@
         {
           "frame_idx": 25,
           "label": "f25",
-          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0025_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0025_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0025_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0025_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0025_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0025_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0025_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0025_pred_raw.png",
           "fg_psnr": 10.7511,
           "ssim": 0.5523,
           "lpips": 0.1917
@@ -341,10 +341,10 @@
         {
           "frame_idx": 0,
           "label": "f00",
-          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0000_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0000_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0000_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0000_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0000_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0000_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0000_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0000_pred_raw.png",
           "fg_psnr": 20.8048,
           "ssim": 0.7413,
           "lpips": 0.0554
@@ -352,10 +352,10 @@
         {
           "frame_idx": 5,
           "label": "f05",
-          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0005_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0005_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0005_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0005_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0005_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0005_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0005_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0005_pred_raw.png",
           "fg_psnr": 19.5591,
           "ssim": 0.787,
           "lpips": 0.0906
@@ -363,10 +363,10 @@
         {
           "frame_idx": 10,
           "label": "f10",
-          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0010_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0010_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0010_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0010_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0010_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0010_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0010_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0010_pred_raw.png",
           "fg_psnr": 19.598,
           "ssim": 0.8203,
           "lpips": 0.0961
@@ -374,10 +374,10 @@
         {
           "frame_idx": 15,
           "label": "f15",
-          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0015_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0015_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0015_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0015_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0015_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0015_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0015_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0015_pred_raw.png",
           "fg_psnr": 19.3917,
           "ssim": 0.7673,
           "lpips": 0.0435
@@ -385,10 +385,10 @@
         {
           "frame_idx": 20,
           "label": "f20",
-          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0020_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0020_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0020_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0020_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0020_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0020_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0020_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0020_pred_raw.png",
           "fg_psnr": 16.388,
           "ssim": 0.7887,
           "lpips": 0.0938
@@ -396,10 +396,10 @@
         {
           "frame_idx": 25,
           "label": "f25",
-          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0025_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0025_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0025_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0025_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0025_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0025_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0025_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0025_pred_raw.png",
           "fg_psnr": 19.54,
           "ssim": 0.7693,
           "lpips": 0.064
@@ -422,10 +422,10 @@
         {
           "frame_idx": 0,
           "label": "f00",
-          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0000_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0000_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0000_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0000_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0000_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0000_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0000_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0000_pred_raw.png",
           "fg_psnr": 20.4203,
           "ssim": 0.7501,
           "lpips": 0.0674
@@ -433,10 +433,10 @@
         {
           "frame_idx": 5,
           "label": "f05",
-          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0005_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0005_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0005_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0005_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0005_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0005_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0005_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0005_pred_raw.png",
           "fg_psnr": 17.2575,
           "ssim": 0.7471,
           "lpips": 0.1363
@@ -444,10 +444,10 @@
         {
           "frame_idx": 10,
           "label": "f10",
-          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0010_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0010_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0010_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0010_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0010_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0010_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0010_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0010_pred_raw.png",
           "fg_psnr": 19.9493,
           "ssim": 0.8454,
           "lpips": 0.0803
@@ -455,10 +455,10 @@
         {
           "frame_idx": 15,
           "label": "f15",
-          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0015_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0015_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0015_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0015_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0015_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0015_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0015_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0015_pred_raw.png",
           "fg_psnr": 23.4773,
           "ssim": 0.8717,
           "lpips": 0.0275
@@ -466,10 +466,10 @@
         {
           "frame_idx": 20,
           "label": "f20",
-          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0020_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0020_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0020_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0020_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0020_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0020_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0020_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0020_pred_raw.png",
           "fg_psnr": 19.6926,
           "ssim": 0.8075,
           "lpips": 0.0726
@@ -477,10 +477,10 @@
         {
           "frame_idx": 25,
           "label": "f25",
-          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0025_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0025_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0025_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0025_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0025_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0025_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0025_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0025_pred_raw.png",
           "fg_psnr": 20.6531,
           "ssim": 0.7431,
           "lpips": 0.0684
@@ -503,10 +503,10 @@
         {
           "frame_idx": 0,
           "label": "f00",
-          "gt_raw": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0000_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0000_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0000_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0000_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0000_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0000_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0000_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0000_pred_raw.png",
           "fg_psnr": 19.7348,
           "ssim": 0.4577,
           "lpips": 0.2048
@@ -514,10 +514,10 @@
         {
           "frame_idx": 5,
           "label": "f05",
-          "gt_raw": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0005_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0005_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0005_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0005_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0005_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0005_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0005_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0005_pred_raw.png",
           "fg_psnr": 20.039,
           "ssim": 0.838,
           "lpips": 0.06
@@ -525,10 +525,10 @@
         {
           "frame_idx": 10,
           "label": "f10",
-          "gt_raw": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0010_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0010_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0010_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0010_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0010_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0010_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0010_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0010_pred_raw.png",
           "fg_psnr": 21.4786,
           "ssim": 0.7731,
           "lpips": 0.1118
@@ -536,10 +536,10 @@
         {
           "frame_idx": 15,
           "label": "f15",
-          "gt_raw": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0015_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0015_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0015_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0015_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0015_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0015_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0015_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0015_pred_raw.png",
           "fg_psnr": 18.2065,
           "ssim": 0.4863,
           "lpips": 0.1127
@@ -547,10 +547,10 @@
         {
           "frame_idx": 20,
           "label": "f20",
-          "gt_raw": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0020_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0020_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0020_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0020_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0020_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0020_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0020_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0020_pred_raw.png",
           "fg_psnr": 18.1414,
           "ssim": 0.3531,
           "lpips": 0.1213
@@ -558,10 +558,10 @@
         {
           "frame_idx": 25,
           "label": "f25",
-          "gt_raw": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0025_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0025_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0025_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0025_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0025_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0025_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0025_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0025_pred_raw.png",
           "fg_psnr": 13.3057,
           "ssim": 0.54,
           "lpips": 0.1985
@@ -584,10 +584,10 @@
         {
           "frame_idx": 0,
           "label": "f00",
-          "gt_raw": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0000_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0000_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0000_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0000_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0000_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0000_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0000_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0000_pred_raw.png",
           "fg_psnr": 20.4952,
           "ssim": 0.5384,
           "lpips": 0.1609
@@ -595,10 +595,10 @@
         {
           "frame_idx": 5,
           "label": "f05",
-          "gt_raw": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0005_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0005_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0005_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0005_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0005_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0005_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0005_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0005_pred_raw.png",
           "fg_psnr": 26.1537,
           "ssim": 0.7444,
           "lpips": 0.0513
@@ -606,10 +606,10 @@
         {
           "frame_idx": 10,
           "label": "f10",
-          "gt_raw": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0010_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0010_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0010_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0010_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0010_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0010_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0010_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0010_pred_raw.png",
           "fg_psnr": 27.2093,
           "ssim": 0.8229,
           "lpips": 0.0649
@@ -617,10 +617,10 @@
         {
           "frame_idx": 15,
           "label": "f15",
-          "gt_raw": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0015_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0015_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0015_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0015_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0015_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0015_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0015_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0015_pred_raw.png",
           "fg_psnr": 13.328,
           "ssim": 0.4793,
           "lpips": 0.1251
@@ -628,10 +628,10 @@
         {
           "frame_idx": 20,
           "label": "f20",
-          "gt_raw": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0020_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0020_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0020_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0020_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0020_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0020_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0020_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0020_pred_raw.png",
           "fg_psnr": 16.3904,
           "ssim": 0.3511,
           "lpips": 0.1212
@@ -639,10 +639,10 @@
         {
           "frame_idx": 25,
           "label": "f25",
-          "gt_raw": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0025_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0025_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0025_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0025_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0025_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0025_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0025_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0025_pred_raw.png",
           "fg_psnr": 22.4285,
           "ssim": 0.6349,
           "lpips": 0.1273
@@ -665,10 +665,10 @@
         {
           "frame_idx": 0,
           "label": "f00",
-          "gt_raw": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0000_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0000_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0000_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0000_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/box_1/orbit_025_nerfacto/frame_0000_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/box_1/orbit_025_nerfacto/frame_0000_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/box_1/orbit_025_nerfacto/frame_0000_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/box_1/orbit_025_nerfacto/frame_0000_pred_raw.png",
           "fg_psnr": 12.5668,
           "ssim": 0.3111,
           "lpips": 0.1833
@@ -676,10 +676,10 @@
         {
           "frame_idx": 5,
           "label": "f05",
-          "gt_raw": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0005_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0005_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0005_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0005_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/box_1/orbit_025_nerfacto/frame_0005_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/box_1/orbit_025_nerfacto/frame_0005_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/box_1/orbit_025_nerfacto/frame_0005_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/box_1/orbit_025_nerfacto/frame_0005_pred_raw.png",
           "fg_psnr": 9.6962,
           "ssim": 0.555,
           "lpips": 0.1339
@@ -687,10 +687,10 @@
         {
           "frame_idx": 10,
           "label": "f10",
-          "gt_raw": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0010_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0010_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0010_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0010_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/box_1/orbit_025_nerfacto/frame_0010_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/box_1/orbit_025_nerfacto/frame_0010_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/box_1/orbit_025_nerfacto/frame_0010_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/box_1/orbit_025_nerfacto/frame_0010_pred_raw.png",
           "fg_psnr": 13.6176,
           "ssim": 0.5952,
           "lpips": 0.1338
@@ -698,10 +698,10 @@
         {
           "frame_idx": 15,
           "label": "f15",
-          "gt_raw": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0015_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0015_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0015_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0015_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/box_1/orbit_025_nerfacto/frame_0015_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/box_1/orbit_025_nerfacto/frame_0015_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/box_1/orbit_025_nerfacto/frame_0015_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/box_1/orbit_025_nerfacto/frame_0015_pred_raw.png",
           "fg_psnr": 12.6711,
           "ssim": 0.4204,
           "lpips": 0.1464
@@ -709,10 +709,10 @@
         {
           "frame_idx": 20,
           "label": "f20",
-          "gt_raw": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0020_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0020_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0020_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0020_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/box_1/orbit_025_nerfacto/frame_0020_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/box_1/orbit_025_nerfacto/frame_0020_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/box_1/orbit_025_nerfacto/frame_0020_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/box_1/orbit_025_nerfacto/frame_0020_pred_raw.png",
           "fg_psnr": 9.6766,
           "ssim": 0.2894,
           "lpips": 0.1353
@@ -720,10 +720,10 @@
         {
           "frame_idx": 25,
           "label": "f25",
-          "gt_raw": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0025_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0025_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0025_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0025_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/box_1/orbit_025_nerfacto/frame_0025_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/box_1/orbit_025_nerfacto/frame_0025_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/box_1/orbit_025_nerfacto/frame_0025_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/box_1/orbit_025_nerfacto/frame_0025_pred_raw.png",
           "fg_psnr": 12.3882,
           "ssim": 0.4135,
           "lpips": 0.1901
@@ -746,10 +746,10 @@
         {
           "frame_idx": 0,
           "label": "f00",
-          "gt_raw": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0000_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0000_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0000_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0000_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/box_1/orbit_050_nerfacto/frame_0000_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/box_1/orbit_050_nerfacto/frame_0000_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/box_1/orbit_050_nerfacto/frame_0000_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/box_1/orbit_050_nerfacto/frame_0000_pred_raw.png",
           "fg_psnr": 11.7719,
           "ssim": 0.334,
           "lpips": 0.2595
@@ -757,10 +757,10 @@
         {
           "frame_idx": 5,
           "label": "f05",
-          "gt_raw": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0005_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0005_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0005_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0005_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/box_1/orbit_050_nerfacto/frame_0005_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/box_1/orbit_050_nerfacto/frame_0005_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/box_1/orbit_050_nerfacto/frame_0005_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/box_1/orbit_050_nerfacto/frame_0005_pred_raw.png",
           "fg_psnr": 9.8687,
           "ssim": 0.5547,
           "lpips": 0.1445
@@ -768,10 +768,10 @@
         {
           "frame_idx": 10,
           "label": "f10",
-          "gt_raw": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0010_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0010_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0010_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0010_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/box_1/orbit_050_nerfacto/frame_0010_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/box_1/orbit_050_nerfacto/frame_0010_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/box_1/orbit_050_nerfacto/frame_0010_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/box_1/orbit_050_nerfacto/frame_0010_pred_raw.png",
           "fg_psnr": 14.2862,
           "ssim": 0.6115,
           "lpips": 0.149
@@ -779,10 +779,10 @@
         {
           "frame_idx": 15,
           "label": "f15",
-          "gt_raw": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0015_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0015_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0015_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0015_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/box_1/orbit_050_nerfacto/frame_0015_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/box_1/orbit_050_nerfacto/frame_0015_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/box_1/orbit_050_nerfacto/frame_0015_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/box_1/orbit_050_nerfacto/frame_0015_pred_raw.png",
           "fg_psnr": 12.3995,
           "ssim": 0.4244,
           "lpips": 0.1437
@@ -790,10 +790,10 @@
         {
           "frame_idx": 20,
           "label": "f20",
-          "gt_raw": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0020_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0020_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0020_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0020_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/box_1/orbit_050_nerfacto/frame_0020_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/box_1/orbit_050_nerfacto/frame_0020_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/box_1/orbit_050_nerfacto/frame_0020_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/box_1/orbit_050_nerfacto/frame_0020_pred_raw.png",
           "fg_psnr": 8.717,
           "ssim": 0.2842,
           "lpips": 0.1478
@@ -801,10 +801,10 @@
         {
           "frame_idx": 25,
           "label": "f25",
-          "gt_raw": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0025_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0025_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0025_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0025_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/box_1/orbit_050_nerfacto/frame_0025_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/box_1/orbit_050_nerfacto/frame_0025_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/box_1/orbit_050_nerfacto/frame_0025_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/box_1/orbit_050_nerfacto/frame_0025_pred_raw.png",
           "fg_psnr": 15.0586,
           "ssim": 0.4528,
           "lpips": 0.2021
@@ -827,10 +827,10 @@
         {
           "frame_idx": 0,
           "label": "f00",
-          "gt_raw": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0000_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0000_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0000_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0000_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/box_1/orbit_100_nerfacto/frame_0000_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/box_1/orbit_100_nerfacto/frame_0000_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/box_1/orbit_100_nerfacto/frame_0000_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/box_1/orbit_100_nerfacto/frame_0000_pred_raw.png",
           "fg_psnr": 20.3335,
           "ssim": 0.6261,
           "lpips": 0.1139
@@ -838,10 +838,10 @@
         {
           "frame_idx": 5,
           "label": "f05",
-          "gt_raw": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0005_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0005_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0005_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0005_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/box_1/orbit_100_nerfacto/frame_0005_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/box_1/orbit_100_nerfacto/frame_0005_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/box_1/orbit_100_nerfacto/frame_0005_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/box_1/orbit_100_nerfacto/frame_0005_pred_raw.png",
           "fg_psnr": 24.299,
           "ssim": 0.8017,
           "lpips": 0.0516
@@ -849,10 +849,10 @@
         {
           "frame_idx": 10,
           "label": "f10",
-          "gt_raw": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0010_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0010_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0010_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0010_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/box_1/orbit_100_nerfacto/frame_0010_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/box_1/orbit_100_nerfacto/frame_0010_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/box_1/orbit_100_nerfacto/frame_0010_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/box_1/orbit_100_nerfacto/frame_0010_pred_raw.png",
           "fg_psnr": 22.1249,
           "ssim": 0.8183,
           "lpips": 0.0792
@@ -860,10 +860,10 @@
         {
           "frame_idx": 15,
           "label": "f15",
-          "gt_raw": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0015_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0015_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0015_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0015_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/box_1/orbit_100_nerfacto/frame_0015_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/box_1/orbit_100_nerfacto/frame_0015_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/box_1/orbit_100_nerfacto/frame_0015_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/box_1/orbit_100_nerfacto/frame_0015_pred_raw.png",
           "fg_psnr": 17.2288,
           "ssim": 0.4854,
           "lpips": 0.1163
@@ -871,10 +871,10 @@
         {
           "frame_idx": 20,
           "label": "f20",
-          "gt_raw": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0020_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0020_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0020_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0020_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/box_1/orbit_100_nerfacto/frame_0020_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/box_1/orbit_100_nerfacto/frame_0020_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/box_1/orbit_100_nerfacto/frame_0020_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/box_1/orbit_100_nerfacto/frame_0020_pred_raw.png",
           "fg_psnr": 10.2996,
           "ssim": 0.3156,
           "lpips": 0.1459
@@ -882,10 +882,10 @@
         {
           "frame_idx": 25,
           "label": "f25",
-          "gt_raw": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0025_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0025_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0025_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0025_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/box_1/orbit_100_nerfacto/frame_0025_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/box_1/orbit_100_nerfacto/frame_0025_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/box_1/orbit_100_nerfacto/frame_0025_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/box_1/orbit_100_nerfacto/frame_0025_pred_raw.png",
           "fg_psnr": 22.0566,
           "ssim": 0.665,
           "lpips": 0.1108
@@ -908,10 +908,10 @@
         {
           "frame_idx": 0,
           "label": "f00",
-          "gt_raw": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0000_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0000_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0000_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0000_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/box_1/spiral_100_nerfacto/frame_0000_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/box_1/spiral_100_nerfacto/frame_0000_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/box_1/spiral_100_nerfacto/frame_0000_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/box_1/spiral_100_nerfacto/frame_0000_pred_raw.png",
           "fg_psnr": 15.1304,
           "ssim": 0.4235,
           "lpips": 0.2227
@@ -919,10 +919,10 @@
         {
           "frame_idx": 5,
           "label": "f05",
-          "gt_raw": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0005_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0005_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0005_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0005_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/box_1/spiral_100_nerfacto/frame_0005_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/box_1/spiral_100_nerfacto/frame_0005_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/box_1/spiral_100_nerfacto/frame_0005_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/box_1/spiral_100_nerfacto/frame_0005_pred_raw.png",
           "fg_psnr": 19.4723,
           "ssim": 0.7132,
           "lpips": 0.062
@@ -930,10 +930,10 @@
         {
           "frame_idx": 10,
           "label": "f10",
-          "gt_raw": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0010_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0010_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0010_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0010_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/box_1/spiral_100_nerfacto/frame_0010_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/box_1/spiral_100_nerfacto/frame_0010_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/box_1/spiral_100_nerfacto/frame_0010_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/box_1/spiral_100_nerfacto/frame_0010_pred_raw.png",
           "fg_psnr": 23.7925,
           "ssim": 0.7273,
           "lpips": 0.0683
@@ -941,10 +941,10 @@
         {
           "frame_idx": 15,
           "label": "f15",
-          "gt_raw": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0015_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0015_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0015_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0015_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/box_1/spiral_100_nerfacto/frame_0015_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/box_1/spiral_100_nerfacto/frame_0015_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/box_1/spiral_100_nerfacto/frame_0015_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/box_1/spiral_100_nerfacto/frame_0015_pred_raw.png",
           "fg_psnr": 17.7596,
           "ssim": 0.537,
           "lpips": 0.0952
@@ -952,10 +952,10 @@
         {
           "frame_idx": 20,
           "label": "f20",
-          "gt_raw": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0020_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0020_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0020_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0020_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/box_1/spiral_100_nerfacto/frame_0020_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/box_1/spiral_100_nerfacto/frame_0020_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/box_1/spiral_100_nerfacto/frame_0020_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/box_1/spiral_100_nerfacto/frame_0020_pred_raw.png",
           "fg_psnr": 19.731,
           "ssim": 0.4538,
           "lpips": 0.0731
@@ -963,10 +963,10 @@
         {
           "frame_idx": 25,
           "label": "f25",
-          "gt_raw": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0025_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0025_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0025_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0025_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/box_1/spiral_100_nerfacto/frame_0025_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/box_1/spiral_100_nerfacto/frame_0025_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/box_1/spiral_100_nerfacto/frame_0025_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/box_1/spiral_100_nerfacto/frame_0025_pred_raw.png",
           "fg_psnr": 14.76,
           "ssim": 0.5356,
           "lpips": 0.1926
@@ -989,10 +989,10 @@
         {
           "frame_idx": 0,
           "label": "f00",
-          "gt_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0000_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0000_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0000_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0000_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0000_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0000_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0000_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0000_pred_raw.png",
           "fg_psnr": 13.7492,
           "ssim": 0.7603,
           "lpips": 0.1536
@@ -1000,10 +1000,10 @@
         {
           "frame_idx": 5,
           "label": "f05",
-          "gt_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0005_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0005_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0005_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0005_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0005_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0005_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0005_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0005_pred_raw.png",
           "fg_psnr": 20.166,
           "ssim": 0.8053,
           "lpips": 0.0955
@@ -1011,10 +1011,10 @@
         {
           "frame_idx": 10,
           "label": "f10",
-          "gt_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0010_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0010_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0010_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0010_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0010_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0010_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0010_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0010_pred_raw.png",
           "fg_psnr": 17.0882,
           "ssim": 0.7375,
           "lpips": 0.1719
@@ -1022,10 +1022,10 @@
         {
           "frame_idx": 15,
           "label": "f15",
-          "gt_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0015_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0015_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0015_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0015_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0015_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0015_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0015_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0015_pred_raw.png",
           "fg_psnr": 13.7973,
           "ssim": 0.8111,
           "lpips": 0.1234
@@ -1033,10 +1033,10 @@
         {
           "frame_idx": 20,
           "label": "f20",
-          "gt_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0020_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0020_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0020_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0020_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0020_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0020_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0020_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0020_pred_raw.png",
           "fg_psnr": 15.0075,
           "ssim": 0.7173,
           "lpips": 0.1976
@@ -1044,10 +1044,10 @@
         {
           "frame_idx": 25,
           "label": "f25",
-          "gt_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0025_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0025_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0025_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0025_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0025_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0025_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0025_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0025_pred_raw.png",
           "fg_psnr": 17.1244,
           "ssim": 0.7606,
           "lpips": 0.1486
@@ -1070,10 +1070,10 @@
         {
           "frame_idx": 0,
           "label": "f00",
-          "gt_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0000_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0000_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0000_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0000_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0000_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0000_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0000_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0000_pred_raw.png",
           "fg_psnr": 13.773,
           "ssim": 0.7374,
           "lpips": 0.1612
@@ -1081,10 +1081,10 @@
         {
           "frame_idx": 5,
           "label": "f05",
-          "gt_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0005_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0005_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0005_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0005_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0005_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0005_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0005_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0005_pred_raw.png",
           "fg_psnr": 21.1055,
           "ssim": 0.8382,
           "lpips": 0.0767
@@ -1092,10 +1092,10 @@
         {
           "frame_idx": 10,
           "label": "f10",
-          "gt_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0010_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0010_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0010_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0010_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0010_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0010_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0010_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0010_pred_raw.png",
           "fg_psnr": 15.1396,
           "ssim": 0.6914,
           "lpips": 0.1819
@@ -1103,10 +1103,10 @@
         {
           "frame_idx": 15,
           "label": "f15",
-          "gt_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0015_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0015_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0015_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0015_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0015_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0015_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0015_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0015_pred_raw.png",
           "fg_psnr": 17.548,
           "ssim": 0.8598,
           "lpips": 0.0859
@@ -1114,10 +1114,10 @@
         {
           "frame_idx": 20,
           "label": "f20",
-          "gt_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0020_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0020_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0020_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0020_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0020_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0020_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0020_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0020_pred_raw.png",
           "fg_psnr": 16.934,
           "ssim": 0.752,
           "lpips": 0.156
@@ -1125,10 +1125,10 @@
         {
           "frame_idx": 25,
           "label": "f25",
-          "gt_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0025_gt_raw.png",
-          "gt_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0025_gt_masked.png",
-          "pred_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0025_pred_masked.png",
-          "pred_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0025_pred_raw.png",
+          "gt_raw": "../../results/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0025_gt_raw.png",
+          "gt_masked": "../../results/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0025_gt_masked.png",
+          "pred_masked": "../../results/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0025_pred_masked.png",
+          "pred_raw": "../../results/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0025_pred_raw.png",
           "fg_psnr": 14.9244,
           "ssim": 0.7573,
           "lpips": 0.1486
@@ -1202,39 +1202,39 @@
   "figures": [
     {
       "title": "Nerfacto Billboard Trap (rejection_sample_mask=True)",
-      "url": "../../professor_feedback/ieee_bundle/fig_nerfacto_rejection_mask_trap.png"
+      "url": "../../results/ieee_bundle/fig_nerfacto_rejection_mask_trap.png"
     },
     {
       "title": "Rejection-Mask Ablation Recovery (box_1)",
-      "url": "../../professor_feedback/ieee_bundle/fig_rejection_mask_ablation_box_1.png"
+      "url": "../../results/ieee_bundle/fig_rejection_mask_ablation_box_1.png"
     },
     {
       "title": "shoe_1 Static-Desk Physical Rotation Proof",
-      "url": "../../professor_feedback/ieee_bundle/fig_shoe_1_physical_rotation_proof.png"
+      "url": "../../results/ieee_bundle/fig_shoe_1_physical_rotation_proof.png"
     },
     {
       "title": "Head-to-Head: box_1 (f00)",
-      "url": "../../professor_feedback/ieee_bundle/fig_head_to_head_box_1_f00.png"
+      "url": "../../results/ieee_bundle/fig_head_to_head_box_1_f00.png"
     },
     {
       "title": "Head-to-Head: book_stack_1 (f10)",
-      "url": "../../professor_feedback/ieee_bundle/fig_head_to_head_book_stack_1_f10.png"
+      "url": "../../results/ieee_bundle/fig_head_to_head_book_stack_1_f10.png"
     },
     {
       "title": "Sparsity Curves (80 -> 40 -> 20 Views)",
-      "url": "../../professor_feedback/ieee_bundle/fig_view_sparsity_curves.png"
+      "url": "../../results/ieee_bundle/fig_view_sparsity_curves.png"
     },
     {
       "title": "Efficiency Pareto Frontier (L4 GPU)",
-      "url": "../../professor_feedback/ieee_bundle/fig_efficiency_pareto.png"
+      "url": "../../results/ieee_bundle/fig_efficiency_pareto.png"
     },
     {
       "title": "Trajectory & Motion Blur Sensitivity",
-      "url": "../../professor_feedback/ieee_bundle/fig_trajectory_blur_comparison.png"
+      "url": "../../results/ieee_bundle/fig_trajectory_blur_comparison.png"
     },
     {
       "title": "Splatfacto Sparsity Strip: box_1",
-      "url": "../../professor_feedback/ieee_bundle/fig_sparsity_strip_box_1_splatfacto.png"
+      "url": "../../results/ieee_bundle/fig_sparsity_strip_box_1_splatfacto.png"
     }
   ],
   "master_benchmark": [

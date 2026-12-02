@@ -1,8 +1,8 @@
-# Roadmap 2 Ingested GPU Results & Demo Summary
+# Controlled GPU Ablations & Demo Summary
 
 Ready-to-paste metrics for updating `CVD3_report.docx` and verifying `demo/viewer/index.html`.
 
-### Priority #1: `rejection_sample_mask=True` Ablation (`rejection_mask_ablation.csv`)
+### Ablation 1: `rejection_sample_mask=True` Recovery (`rejection_mask_ablation.csv`)
 
 | object_id | experiment | mask_training_mode | wall_clock_sec | fg_psnr | masked_psnr | ssim | lpips_full | lpips_cropped | fg_area_fraction | render_fps |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -10,13 +10,13 @@ Ready-to-paste metrics for updating `CVD3_report.docx` and verifying `demo/viewe
 | box_1 | orbit_050 | composited_black_bg | 512.56 | 19.26 | 25.86 | 0.6128 | 0.1167 | 0.3903 | 0.2244 | 0.22 |
 | box_1 | orbit_100 | full_scene_bg | 498.46 | 24.24 | 30.83 | 0.6715 | 0.0865 | 0.2735 | 0.2244 | 0.22 |
 
-### Priority #2A: Train-Only COLMAP (`nerfacto no_app`) (`train_only_colmap_no_app.csv`)
+### Ablation 2: Train-Only COLMAP Control (`nerfacto no_app`) (`train_only_colmap_no_app.csv`)
 
 | object_id | protocol | method | wall_clock_sec | fg_psnr | ssim | lpips_full | lpips_cropped | render_fps |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | box_1 | train_only_colmap | nerfacto_no_app | 582.92 | 16.5 | 0.59 | 0.1216 | 0.4031 | 0.21 |
 
-### Priority #2B: Full vs. Bbox-Cropped AlexNet LPIPS Backfill (`cropped_lpips_all.csv`)
+### Metric Audit: Full vs. Bbox-Cropped AlexNet LPIPS Backfill (`cropped_lpips_all.csv`)
 
 | object_id | experiment | method | num_frames | fg_psnr_mean | masked_psnr_mean | ssim_mean | full_lpips_mean | cropped_lpips_mean | lpips_dilution_ratio | fg_area_fraction_mean | bg_area_fraction_mean | bg_nonblack_fraction_mean | source_suite |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -38,4 +38,4 @@ Ready-to-paste metrics for updating `CVD3_report.docx` and verifying `demo/viewe
 ## Ingested Media & 3D Assets
 - **Videos (`demo/videos/`):** turntable_box_1_orbit_050_unmasked.gif, turntable_box_1_orbit_050_unmasked.mp4, turntable_box_1_orbit_100_unmasked.gif, turntable_box_1_orbit_100_unmasked.mp4
 - **3D Assets (`demo/assets/`):** book_stack_1_orbit_100_splatfacto.ply, book_stack_1_orbit_100_splatfacto.splat, box_1_orbit_100_splatfacto.ply, box_1_orbit_100_splatfacto.splat
-- **Figures (`professor_feedback/ieee_bundle/`):** None in bundle
+- **Figures (`results/ieee_bundle/`):** None in bundle

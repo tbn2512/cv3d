@@ -11,10 +11,10 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-PF_DIR = REPO_ROOT / "professor_feedback"
-BUNDLE_DIR = PF_DIR / "ieee_bundle"
-IEEE_OUT_DIR = PF_DIR / "ieee_figures_and_tables"
-ZIP_PATH = PF_DIR / "ieee_figures_and_tables.zip"
+RESULTS_DIR = REPO_ROOT / "results"
+BUNDLE_DIR = RESULTS_DIR / "ieee_bundle"
+IEEE_OUT_DIR = RESULTS_DIR / "ieee_figures_and_tables"
+ZIP_PATH = RESULTS_DIR / "ieee_figures_and_tables.zip"
 
 
 def _font(size: int, bold: bool = False) -> ImageFont.ImageFont:

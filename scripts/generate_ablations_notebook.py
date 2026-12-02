@@ -1,18 +1,18 @@
-"""Generate notebooks/cv3d_roadmap2_experiments_and_demo.ipynb with all embedded Roadmap 2 scripts.
+"""Generate notebooks/cv3d_controlled_ablations_and_demo.ipynb with all embedded ablation scripts.
 
-Produces a turnkey Google Colab Pro (NVIDIA L4) notebook executing the highest-value
-Roadmap 2 GPU experiments and 3D demo exports on top of existing Drive checkpoints/data:
-  - Cell 3 (Priority #1): rejection_sample_mask=True trap ablation (box_1 orbit_050 & orbit_100,
+Produces a turnkey Google Colab Pro (NVIDIA L4) notebook executing the controlled
+GPU ablations and 3D demo exports on top of existing Drive checkpoints/data:
+  - Cell 3 (Ablation 1): rejection_sample_mask=True trap ablation (box_1 orbit_050 & orbit_100,
     optional book_stack_1 orbit_050) comparing masked rejection vs. full-scene BG vs. composited
     black-BG training (foreground mask applied strictly at evaluation time).
-  - Cell 4 (Priority #2A): Calibrated nerfacto (cam_opt=off, no_app) controls for Train-Only
+  - Cell 4 (Ablation 2): Calibrated nerfacto (cam_opt=off, no_app) controls for Train-Only
     COLMAP (10k) and 30,000-iteration convergence sanity check on box_1 orbit_100.
-  - Cell 5 (Priority #2B): Full-dataset tight-bbox cropped AlexNet LPIPS backfill across saved
+  - Cell 5 (Metric Audit): Full-dataset tight-bbox cropped AlexNet LPIPS backfill across saved
     checkpoints/renders (quantifying 71-77% black-background LPIPS dilution).
-  - Cell 6 (Priority #3): 360-degree side-by-side unmasked turntable MP4/GIF comparison videos
+  - Cell 6 (Demo Export): 360-degree side-by-side unmasked turntable MP4/GIF comparison videos
     (Nerfacto no_app | Splatfacto) and 3DGS .ply + compact .splat asset exports.
-  - Cell 7: Package all outputs into roadmap2_results_bundle.zip on Google Drive for 1-command
-    local ingestion via scripts/ingest_roadmap2_results.py.
+  - Cell 7: Package all outputs into ablation_results_bundle.zip on Google Drive for 1-command
+    local ingestion via scripts/ingest_ablation_results.py.
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = REPO_ROOT / "scripts"
-OUT_NB = REPO_ROOT / "notebooks" / "cv3d_roadmap2_experiments_and_demo.ipynb"
+OUT_NB = REPO_ROOT / "notebooks" / "cv3d_controlled_ablations_and_demo.ipynb"
 
 EMBED_NAMES = [
     "colmap_binary_utils.py",
@@ -46,17 +46,17 @@ def build_notebook() -> dict:
             "cell_type": "markdown",
             "metadata": {},
             "source": _src_lines(
-                """# CV3D Roadmap 2 — High-Value GPU Ablations & 3D Visual Demo Suite
+                """# CV3D Controlled GPU Ablations & 3D Visual Demo Suite
 **Project:** From Photos to 3D: An Empirical Benchmark of Nerfacto and 3D Gaussian Splatting Under Casual Smartphone Capture  
 **Target Hardware:** Google Colab Pro (NVIDIA L4, 24 GB VRAM) with Google Drive `CV3D_Final_Project`
 
 ### Execution Map (Balanced ~55–60 Min L4 Preset — Completes Strictly Under 1.5 Hours End-to-End)
 - **Cell 2 — Environment & Cached `tinycudann` Wheel (~3 min):** Restores pre-built `sm_89` wheel from Drive and installs embedded scripts.
-- **Cell 3 — Priority #1 (`rejection_sample_mask=True` Trap Verification, ~29 min):** Trains `nerfacto (cam_opt=off, use_appearance_embedding=False)` on `box_1 orbit_050` (40v) under `full_scene_bg` & `composited_black_bg`, plus `box_1 orbit_100` (80v) under `full_scene_bg` (3 runs × ~9.5 min; toggle `INCLUDE_ORBIT_100_BLACK_BG = True` for +10 min). Foreground masks are applied **only** at evaluation time via `profile_and_render.py`.
-- **Cell 4 — Priority #2A (Calibrated `no_app` Controls, ~13 min default / +29 min optional 30k):** Runs `nerfacto (cam_opt=off, use_appearance_embedding=False)` on `box_1` Train-Only COLMAP (`10k`, ~13 min). `RUN_30K_NO_APP` defaults to `False` to stay safely under 1.5 hours including download/ingestion (toggle `True` for +29 min, ~85 min total).
-- **Cell 5 — Priority #2B (Bbox-Cropped LPIPS Backfill, ~4–6 min):** Computes full-frame vs. `±10 px` foreground bbox-cropped AlexNet LPIPS and dilution ratios across all saved Drive render directories.
-- **Cell 6 — Priority #3 (Native-Res 60-Frame Turntables & `.ply`/`.splat` Exports, ~5 min):** Renders synchronized unmasked 360° side-by-side turntable `.mp4`/`.gif` comparisons (`box_1 orbit_100`, `box_1 orbit_050`, `book_stack_1 orbit_100`; 60 frames @ 20 fps, native `540 px` panel rescaling) and exports `.ply` + compact `.splat` assets via path-patched `config.yml`.
-- **Cell 7 — Bundle Export (~2 min):** Packs all CSVs, videos, and `.ply`/`.splat` files into `roadmap2_results_bundle.zip` on Drive for 1-command local ingestion via `python scripts/ingest_roadmap2_results.py --bundle roadmap2_results_bundle.zip`."""
+- **Cell 3 — Ablation 1 (`rejection_sample_mask=True` Trap Verification, ~29 min):** Trains `nerfacto (cam_opt=off, use_appearance_embedding=False)` on `box_1 orbit_050` (40v) under `full_scene_bg` & `composited_black_bg`, plus `box_1 orbit_100` (80v) under `full_scene_bg` (3 runs × ~9.5 min; toggle `INCLUDE_ORBIT_100_BLACK_BG = True` for +10 min). Foreground masks are applied **only** at evaluation time via `profile_and_render.py`.
+- **Cell 4 — Ablation 2 (Calibrated `no_app` Controls, ~13 min default / +29 min optional 30k):** Runs `nerfacto (cam_opt=off, use_appearance_embedding=False)` on `box_1` Train-Only COLMAP (`10k`, ~13 min). `RUN_30K_NO_APP` defaults to `False` to stay safely under 1.5 hours including download/ingestion (toggle `True` for +29 min, ~85 min total).
+- **Cell 5 — Metric Audit (Bbox-Cropped LPIPS Backfill, ~4–6 min):** Computes full-frame vs. `±10 px` foreground bbox-cropped AlexNet LPIPS and dilution ratios across all saved Drive render directories.
+- **Cell 6 — Demo Export (Native-Res 60-Frame Turntables & `.ply`/`.splat` Exports, ~5 min):** Renders synchronized unmasked 360° side-by-side turntable `.mp4`/`.gif` comparisons (`box_1 orbit_100`, `box_1 orbit_050`, `book_stack_1 orbit_100`; 60 frames @ 20 fps, native `540 px` panel rescaling) and exports `.ply` + compact `.splat` assets via path-patched `config.yml`.
+- **Cell 7 — Bundle Export (~2 min):** Packs all CSVs, videos, and `.ply`/`.splat` files into `ablation_results_bundle.zip` on Drive for 1-command local ingestion via `python scripts/ingest_ablation_results.py --bundle ablation_results_bundle.zip`."""
             ),
         },
         {
@@ -65,7 +65,7 @@ def build_notebook() -> dict:
             "metadata": {},
             "outputs": [],
             "source": _src_lines(
-                """#@title 1. Roadmap 2 Run Configuration
+                """#@title 1. Controlled Ablation & Demo Run Configuration
 DRIVE_PROJECT_FOLDER = "CV3D_Final_Project"  #@param {type:"string"}
 DOWNSCALE_FACTOR = 2  #@param [1, 2, 4]
 BASELINE_ITERS = 10000  #@param {type:"integer"}
@@ -81,7 +81,7 @@ TURNTABLE_FRAMES = 60  #@param {type:"integer"}
 TURNTABLE_FPS = 20  #@param {type:"integer"}
 MAX_WEB_SPLATS = 150000  #@param {type:"integer"}
 
-print("Roadmap 2 Config (Balanced ~55-60 min L4 preset):", {
+print("Controlled Ablations Config (Balanced ~55-60 min L4 preset):", {
     "drive": DRIVE_PROJECT_FOLDER,
     "rejection_mask_ablation": RUN_REJECTION_MASK_ABLATION,
     "orbit_100_black_bg": INCLUDE_ORBIT_100_BLACK_BG,
@@ -129,10 +129,10 @@ from google.colab import drive
 drive.mount("/content/drive")
 
 DRIVE = Path(f"/content/drive/MyDrive/{DRIVE_PROJECT_FOLDER}")
-WORK = Path("/content/project_r2")
+WORK = Path("/content/project_ablations")
 SCRIPTS_DIR = WORK / "scripts"
-LOCAL_OUT = WORK / "roadmap2_outputs"
-DRIVE_OUT = DRIVE / "07_final_results" / "roadmap2_outputs"
+LOCAL_OUT = WORK / "ablation_outputs"
+DRIVE_OUT = DRIVE / "07_final_results" / "ablation_outputs"
 for d in (SCRIPTS_DIR, LOCAL_OUT, DRIVE_OUT):
     d.mkdir(parents=True, exist_ok=True)
 
@@ -519,19 +519,19 @@ if RUN_30K_NO_APP:
             "metadata": {},
             "outputs": [],
             "source": _src_lines(
-                """#@title 5. [Priority #2B] Full vs. Bbox-Cropped AlexNet LPIPS Backfill Across Saved Renders
+                """#@title 5. [Metric Audit] Full vs. Bbox-Cropped AlexNet LPIPS Backfill Across Saved Renders
 import shutil, sys
 from pathlib import Path
 import pandas as pd
 
 if not RUN_CROPPED_LPIPS_BACKFILL:
-    print("Skipped Priority #2B (RUN_CROPPED_LPIPS_BACKFILL=False)")
+    print("Skipped Metric Audit (RUN_CROPPED_LPIPS_BACKFILL=False)")
 else:
-    pf_drive = DRIVE / "07_final_results" / "professor_feedback"
+    results_drive = DRIVE / "07_final_results" / "verification_outputs"
     dfs = []
     for tag, rroot in (
-        ("nerfacto_no_app", pf_drive / "renders_no_app"),
-        ("baseline_all", pf_drive / "renders"),
+        ("nerfacto_no_app", results_drive / "renders_no_app"),
+        ("baseline_all", results_drive / "renders"),
     ):
         if rroot.is_dir():
             out_csv = LOCAL_OUT / f"cropped_lpips_{tag}.csv"
@@ -552,7 +552,7 @@ else:
         shutil.copy2(out_all, DRIVE_OUT / out_all.name)
         print("Saved cropped LPIPS backfill ->", DRIVE_OUT / out_all.name)
     else:
-        print("No saved render directories found on Drive under", pf_drive)"""
+        print("No saved render directories found on Drive under", results_drive)"""
             ),
         },
         {
@@ -631,11 +631,11 @@ else:
             "metadata": {},
             "outputs": [],
             "source": _src_lines(
-                """#@title 7. Package roadmap2_results_bundle.zip onto Google Drive
+                """#@title 7. Package ablation_results_bundle.zip onto Google Drive
 import shutil, zipfile
 from pathlib import Path
 
-bundle_zip = DRIVE_OUT / "roadmap2_results_bundle.zip"
+bundle_zip = DRIVE_OUT / "ablation_results_bundle.zip"
 count = 0
 with zipfile.ZipFile(bundle_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
     for p in sorted(LOCAL_OUT.rglob("*")):
@@ -646,7 +646,7 @@ with zipfile.ZipFile(bundle_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         zf.write(p, p.relative_to(LOCAL_OUT))
         count += 1
 print(f"Bundled {count} files -> {bundle_zip} ({bundle_zip.stat().st_size / (1024*1024):.1f} MB)")
-print("Next (on Windows workstation): python scripts/ingest_roadmap2_results.py --bundle roadmap2_results_bundle.zip")"""
+print("Next (on Windows workstation): python scripts/ingest_ablation_results.py --bundle ablation_results_bundle.zip")"""
             ),
         },
     ]

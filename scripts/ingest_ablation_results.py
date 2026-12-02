@@ -1,11 +1,11 @@
-"""Ingest Roadmap 2 Colab L4 results bundle (CSVs, turntable videos, .ply/.splat) into the local repository.
+"""Ingest Colab L4 ablation and demo results bundle (CSVs, turntable videos, .ply/.splat) into the local repository.
 
-After executing ``notebooks/cv3d_roadmap2_experiments_and_demo.ipynb`` on Google Colab Pro L4,
-download ``roadmap2_results_bundle.zip`` (or point to the extracted folder) and run:
+After executing ``notebooks/cv3d_controlled_ablations_and_demo.ipynb`` on Google Colab Pro L4,
+download ``ablation_results_bundle.zip`` (or point to the extracted folder) and run:
 
-    python scripts/ingest_roadmap2_results.py --bundle path/to/roadmap2_results_bundle.zip
+    python scripts/ingest_ablation_results.py --bundle path/to/ablation_results_bundle.zip
 
-This script copies verified CSVs into ``professor_feedback/``, turntable MP4/GIF videos
+This script copies verified CSVs into ``results/``, turntable MP4/GIF videos
 into ``demo/videos/``, 3D ``.splat``/``.ply`` exports into ``demo/assets/``, and rebuilds
 the interactive demo manifest (``demo/viewer/manifest.json``).
 """
@@ -44,46 +44,46 @@ def _csv_to_markdown(csv_path: Path, heading: str, max_rows: int = 40) -> str:
     return "\n".join(lines)
 
 
-def build_roadmap2_summary_md(pf_dir: Path, copied: Dict[str, List[str]]) -> str:
-    """Build a ready-to-paste Markdown summary of ingested Roadmap 2 GPU metrics and demo assets."""
+def build_ablations_summary_md(results_dir: Path, copied: Dict[str, List[str]]) -> str:
+    """Build a ready-to-paste Markdown summary of ingested GPU ablation metrics and demo assets."""
     sections = [
-        "# Roadmap 2 Ingested GPU Results & Demo Summary",
+        "# Controlled GPU Ablations & Demo Summary",
         "",
         "Ready-to-paste metrics for updating `CVD3_report.docx` and verifying `demo/viewer/index.html`.",
         "",
     ]
     csv_specs = [
-        ("rejection_mask_ablation.csv", "Priority #1: `rejection_sample_mask=True` Ablation"),
-        ("train_only_colmap_no_app.csv", "Priority #2A: Train-Only COLMAP (`nerfacto no_app`)"),
-        ("convergence_30k_no_app.csv", "Priority #2A: 30,000-Iteration Check (`nerfacto no_app`)"),
-        ("cropped_lpips_all.csv", "Priority #2B: Full vs. Bbox-Cropped AlexNet LPIPS Backfill"),
+        ("rejection_mask_ablation.csv", "Ablation 1: `rejection_sample_mask=True` Recovery"),
+        ("train_only_colmap_no_app.csv", "Ablation 2: Train-Only COLMAP Control (`nerfacto no_app`)"),
+        ("convergence_30k_no_app.csv", "Ablation 3: 30,000-Iteration Convergence Check (`nerfacto no_app`)"),
+        ("cropped_lpips_all.csv", "Metric Audit: Full vs. Bbox-Cropped AlexNet LPIPS Backfill"),
     ]
     any_csv = False
     for fname, heading in csv_specs:
-        md = _csv_to_markdown(pf_dir / fname, heading)
+        md = _csv_to_markdown(results_dir / fname, heading)
         if md:
             any_csv = True
             sections.append(md)
     if not any_csv:
-        sections.append("_No Roadmap 2 metric CSVs found in this bundle._\n")
+        sections.append("_No ablation metric CSVs found in this bundle._\n")
 
     sections.append("## Ingested Media & 3D Assets")
     sections.append(f"- **Videos (`demo/videos/`):** {', '.join(copied['videos']) if copied['videos'] else 'None in bundle'}")
     sections.append(f"- **3D Assets (`demo/assets/`):** {', '.join(copied['assets_3d']) if copied['assets_3d'] else 'None in bundle'}")
-    sections.append(f"- **Figures (`professor_feedback/ieee_bundle/`):** {', '.join(copied['figures']) if copied['figures'] else 'None in bundle'}")
+    sections.append(f"- **Figures (`results/ieee_bundle/`):** {', '.join(copied['figures']) if copied['figures'] else 'None in bundle'}")
     sections.append("")
     return "\n".join(sections)
 
 
 def ingest_bundle(bundle_path: Path, repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
-    """Extract/sync Roadmap 2 outputs from a zip archive or folder into the repository."""
+    """Extract/sync GPU ablation and demo outputs from a zip archive or folder into the repository."""
     if not bundle_path.exists():
         raise FileNotFoundError(f"Bundle not found: {bundle_path}")
 
-    pf_dir = repo_root / "professor_feedback"
+    results_dir = repo_root / "results"
     vid_dir = repo_root / "demo" / "videos"
     asset_dir = repo_root / "demo" / "assets"
-    pf_dir.mkdir(parents=True, exist_ok=True)
+    results_dir.mkdir(parents=True, exist_ok=True)
     vid_dir.mkdir(parents=True, exist_ok=True)
     asset_dir.mkdir(parents=True, exist_ok=True)
 
@@ -104,7 +104,7 @@ def ingest_bundle(bundle_path: Path, repo_root: Path = REPO_ROOT) -> Dict[str, A
             ext = p.suffix.lower()
             rel_parts = p.relative_to(src_root).parts
             if ext in {".csv", ".json"} and p.name != "manifest.json":
-                dst = pf_dir / p.name
+                dst = results_dir / p.name
                 shutil.copy2(p, dst)
                 copied["csv_json"].append(p.name)
             elif ext in {".mp4", ".gif"}:
@@ -118,19 +118,19 @@ def ingest_bundle(bundle_path: Path, repo_root: Path = REPO_ROOT) -> Dict[str, A
                 shutil.copy2(p, dst)
                 copied["assets_3d"].append(p.name)
             elif ext == ".png" and p.name.startswith("fig_"):
-                for folder in (pf_dir / "ieee_bundle", pf_dir / "ieee_figures_and_tables"):
+                for folder in (results_dir / "ieee_bundle", results_dir / "ieee_figures_and_tables"):
                     if folder.is_dir():
                         shutil.copy2(p, folder / p.name)
                 copied["figures"].append(p.name)
             elif ext == ".png" and "renders_rejection_mask" in rel_parts:
                 idx = rel_parts.index("renders_rejection_mask")
-                dst = pf_dir.joinpath(*rel_parts[idx:])
+                dst = results_dir.joinpath(*rel_parts[idx:])
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(p, dst)
                 copied["renders"].append(Path(*rel_parts[idx:]).as_posix())
 
     if bundle_path.is_file() and bundle_path.suffix.lower() == ".zip":
-        with tempfile.TemporaryDirectory(prefix="cv3d_r2_") as tmp:
+        with tempfile.TemporaryDirectory(prefix="cv3d_abl_") as tmp:
             with zipfile.ZipFile(bundle_path, "r") as zf:
                 zf.extractall(tmp)
             _sync_from_dir(Path(tmp))
@@ -147,8 +147,8 @@ def ingest_bundle(bundle_path: Path, repo_root: Path = REPO_ROOT) -> Dict[str, A
 
     build_demo_manifest.build_manifest(repo_root)
 
-    summary_md_path = pf_dir / "roadmap2_summary.md"
-    summary_text = build_roadmap2_summary_md(pf_dir, copied)
+    summary_md_path = results_dir / "ablations_summary.md"
+    summary_text = build_ablations_summary_md(results_dir, copied)
     summary_md_path.write_text(summary_text, encoding="utf-8")
     copied["summary_md"] = [str(summary_md_path)]
 
@@ -156,8 +156,8 @@ def ingest_bundle(bundle_path: Path, repo_root: Path = REPO_ROOT) -> Dict[str, A
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Ingest Roadmap 2 Colab results bundle into the repo.")
-    parser.add_argument("--bundle", type=Path, required=True, help="Path to roadmap2_results_bundle.zip or directory")
+    parser = argparse.ArgumentParser(description="Ingest Colab ablation and demo results bundle into the repository.")
+    parser.add_argument("--bundle", type=Path, required=True, help="Path to ablation_results_bundle.zip or directory")
     args = parser.parse_args()
     summary = ingest_bundle(args.bundle)
     print(json.dumps(summary, indent=2))

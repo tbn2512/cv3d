@@ -4,14 +4,14 @@ Drop exported 3D Gaussian Splatting `.splat` or binary little-endian `.ply` asse
 
 ## Generating Real Assets from Google Drive Checkpoints (Colab Pro L4)
 
-1. Open [`notebooks/cv3d_roadmap2_experiments_and_demo.ipynb`](../../notebooks/cv3d_roadmap2_experiments_and_demo.ipynb) on Google Colab Pro (NVIDIA L4) with `RUN_DEMO_TURNTABLE_AND_SPLAT_EXPORT = True`.
+1. Open [`notebooks/cv3d_controlled_ablations_and_demo.ipynb`](../../notebooks/cv3d_controlled_ablations_and_demo.ipynb) on Google Colab Pro (NVIDIA L4) with `RUN_DEMO_TURNTABLE_AND_SPLAT_EXPORT = True`.
 2. **Cell 6** exports dense `orbit_100` `splatfacto` checkpoints via `scripts/export_splat_assets.py` (`export_gaussian_splat_ply`, which patches flattened Drive `nerfstudio_models/` and `data` paths before calling `ns-export gaussian-splat`), then packs each `.ply` into a web-friendly 32-byte `.splat` capped at `MAX_WEB_SPLATS` (default `150,000` Gaussians sorted by scale volume × opacity):
    - `box_1_orbit_100_splatfacto.ply` / `box_1_orbit_100_splatfacto.splat`
    - `book_stack_1_orbit_100_splatfacto.ply` / `book_stack_1_orbit_100_splatfacto.splat`
-3. Download `roadmap2_results_bundle.zip` from `CV3D_Final_Project/07_final_results/roadmap2_outputs/` and ingest locally:
+3. Download `ablation_results_bundle.zip` from `CV3D_Final_Project/07_final_results/ablation_outputs/` and ingest locally:
 
 ```powershell
-.\cv-3d-prj\Scripts\python.exe scripts\ingest_roadmap2_results.py --bundle roadmap2_results_bundle.zip
+.\cv-3d-prj\Scripts\python.exe scripts\ingest_ablation_results.py --bundle ablation_results_bundle.zip
 ```
 
 ## Converting a Local `.ply` Manually

@@ -2,7 +2,7 @@
 
 A reproducible RGB-only computer vision benchmark comparing implicit **Neural Radiance Fields (`nerfacto`)** and explicit **3D Gaussian Splatting (`splatfacto`)** under casual handheld smartphone capture conditions (camera trajectory, motion blur, view sparsity, and multi-session SfM).
 
-- **True Conference Report:** [`CVD3_report.docx`](CVD3_report.docx) *(Note: `report/main.tex` is an earlier draft; `CVD3_report.docx` is the canonical report.)*
+- **True Conference Report:** [`CVD3_report.docx`](CVD3_report.docx)
 - **Capture Hardware:** iPhone 16 Pro Max (iOS 27.2, Blackmagic Camera v3.5, 1× 24 mm f/1.78, Apple ProRes 422 HQ, 25 fps, locked WB/focus, constant ~314 lux diffuse indoor illumination)
 - **Split Local–Cloud Compute:** Local Windows 11 workstation (RTX 3060 Laptop 6 GB) for deterministic preprocessing, forensics, demo generation, and verification + Google Colab Pro (NVIDIA L4 24 GB) for COLMAP SfM, 10k-iteration Nerfstudio training, and CUDA-synced profiling.
 
@@ -19,14 +19,14 @@ A reproducible RGB-only computer vision benchmark comparing implicit **Neural Ra
 | `book_stack_1` (2.07 MP, 1080×1920) | `orbit_100` | 11.69 dB | 20.02 dB | **22.12 dB** | +2.10 dB | 0.819 / 0.059 |
 | `shoe_1` (0.66 MP, 1080×607) | `blur_moderate_100` | 10.07 dB | 18.27 dB | **23.14 dB** | +4.87 dB | 0.828 / 0.104 |
 
-### Roadmap 2 Controlled GPU Ablations & Cropped-LPIPS Backfill (NVIDIA L4)
+### Controlled GPU Ablations & Cropped-LPIPS Backfill (NVIDIA L4)
 
 | Experiment / Scope | Protocol / Mode | FG-PSNR | Masked Full PSNR | SSIM | Full LPIPS | ±10 px Cropped LPIPS | Source |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| `box_1 orbit_050` (40v, `no_app`) | Unmasked train, eval-only mask (`full_scene_bg`) | **24.02 dB** (+12.98 dB vs. masked) | 30.62 dB | 0.6637 | 0.0879 | 0.2749 | [`rejection_mask_ablation.csv`](professor_feedback/rejection_mask_ablation.csv) |
-| `box_1 orbit_100` (80v, `no_app`) | Unmasked train, eval-only mask (`full_scene_bg`) | **24.24 dB** (+5.63 dB vs. masked) | 30.83 dB | 0.6715 | 0.0865 | 0.2735 | [`rejection_mask_ablation.csv`](professor_feedback/rejection_mask_ablation.csv) |
-| `box_1` Train-Only COLMAP (`no_app`) | Masked training (`cam_opt=off`, 10k iters) | **16.50 dB** (−2.11 dB vs. Joint) | — | 0.5900 | 0.1216 | 0.4031 | [`train_only_colmap_no_app.csv`](professor_feedback/train_only_colmap_no_app.csv) |
-| Cropped AlexNet LPIPS (14 `no_app` runs) | Tight FG bbox (`±10 px`, `71.0%–77.2%` BG) | — | — | — | **1.84×–3.32× dilution** | `0.1658–0.5358` | [`cropped_lpips_all.csv`](professor_feedback/cropped_lpips_all.csv) |
+| `box_1 orbit_050` (40v, `no_app`) | Unmasked train, eval-only mask (`full_scene_bg`) | **24.02 dB** (+12.98 dB vs. masked) | 30.62 dB | 0.6637 | 0.0879 | 0.2749 | [`rejection_mask_ablation.csv`](results/rejection_mask_ablation.csv) |
+| `box_1 orbit_100` (80v, `no_app`) | Unmasked train, eval-only mask (`full_scene_bg`) | **24.24 dB** (+5.63 dB vs. masked) | 30.83 dB | 0.6715 | 0.0865 | 0.2735 | [`rejection_mask_ablation.csv`](results/rejection_mask_ablation.csv) |
+| `box_1` Train-Only COLMAP (`no_app`) | Masked training (`cam_opt=off`, 10k iters) | **16.50 dB** (−2.11 dB vs. Joint) | — | 0.5900 | 0.1216 | 0.4031 | [`train_only_colmap_no_app.csv`](results/train_only_colmap_no_app.csv) |
+| Cropped AlexNet LPIPS (14 `no_app` runs) | Tight FG bbox (`±10 px`, `71.0%–77.2%` BG) | — | — | — | **1.84×–3.32× dilution** | `0.1658–0.5358` | [`cropped_lpips_all.csv`](results/cropped_lpips_all.csv) |
 
 *(Note: an intermediate `composited_black_bg` run at `19.26 dB` is excluded from report tables because Nerfstudio's `--downscale-factor 2` parser resolved back to unmasked `images_2/` when `images_fg_black` was placed as a sibling directory; [`scripts/prepare_nomask_transforms.py`](scripts/prepare_nomask_transforms.py) now isolates composited runs into a standalone `<comp_root>/images{,_2,_4}` hierarchy.)*
 
@@ -59,7 +59,7 @@ This opens `http://127.0.0.1:8080/demo/viewer/index.html` featuring:
   - [`demo/videos/turntable_box_1_orbit_050_unmasked.mp4`](demo/videos/turntable_box_1_orbit_050_unmasked.mp4) (+ `.gif`) — side-by-side 360° `Nerfacto (no_app)` vs. `Splatfacto`
   - [`demo/videos/turntable_box_1_orbit_100_unmasked.mp4`](demo/videos/turntable_box_1_orbit_100_unmasked.mp4) (+ `.gif`) — side-by-side 360° `Nerfacto (no_app)` vs. `Splatfacto`
 - **Offline WebGL2 `.splat` / `.ply` 3D Viewer (`demo/assets/`):** Auto-loads compact `.splat` exports ([`box_1_orbit_100_splatfacto.splat`](demo/assets/box_1_orbit_100_splatfacto.splat), [`book_stack_1_orbit_100_splatfacto.splat`](demo/assets/book_stack_1_orbit_100_splatfacto.splat)) plus full `.ply` point clouds.
-- **9 Report-Grade Figures & Interactive Master Benchmark Table:** Filterable metrics synced directly to `professor_feedback/ieee_bundle/table_1_master_benchmark.csv`, including the `box_1` ablation recovery figure (`fig_rejection_mask_ablation_box_1.png`).
+- **9 Report-Grade Figures & Interactive Master Benchmark Table:** Filterable metrics synced directly to `results/ieee_bundle/table_1_master_benchmark.csv`, including the `box_1` ablation recovery figure (`fig_rejection_mask_ablation_box_1.png`).
 
 ---
 
@@ -69,7 +69,7 @@ This opens `http://127.0.0.1:8080/demo/viewer/index.html` featuring:
 cv3d/
 ├── CVD3_report.docx                         # Canonical IEEE conference report (polished & verified)
 ├── README.md                                # Project documentation & reproduction guide
-├── PROFESSOR_FEEDBACK_RESULTS_INTERPRETATION.md
+├── RESULTS_ANALYSIS.md                        # Detailed forensic & experimental results analysis
 ├── colab_pipeline_runner.ipynb              # Root-level compatibility mirror (byte-identical to notebooks/cv3d_colab_pipeline.ipynb)
 ├── requirements-local.txt                   # Full frozen local Windows Python 3.12 environment
 ├── requirements-preprocess.txt              # Minimal local preprocessing & analytics dependencies
@@ -88,9 +88,9 @@ cv3d/
 │   └── assets/                              # Dropzone / ingested 3DGS .ply & .splat exports (see demo/assets/README.md)
 ├── notebooks/
 │   ├── cv3d_colab_pipeline.ipynb            # Primary Colab L4 SfM + 36-run training pipeline (canonical; mirrored at colab_pipeline_runner.ipynb)
-│   ├── cv3d_professor_feedback_verification.ipynb  # Verification, profiling & 14-run no_app rerun suite
-│   └── cv3d_roadmap2_experiments_and_demo.ipynb    # Roadmap 2: rejection_sample_mask ablation, no_app controls, cropped LPIPS, 360° turntables & .splat exports
-├── professor_feedback/                      # Verified CSVs, per-frame JSONs, 420 no_app renders, and 300-DPI IEEE bundles
+│   ├── cv3d_verification_and_profiling.ipynb      # Verification, profiling & 14-run no_app rerun suite
+│   └── cv3d_controlled_ablations_and_demo.ipynb   # Controlled ablations: rejection_sample_mask, no_app controls, cropped LPIPS, 360° turntables & .splat exports
+├── results/                                       # Verified CSVs, per-frame JSONs, 420 no_app renders, and 300-DPI IEEE bundles
 │   ├── ieee_bundle/                         # Canonical tables & 300-DPI figures (synced to ieee_figures_and_tables/)
 │   ├── per_frame_metrics/                   # 36 baseline per-frame evaluation JSONs
 │   ├── per_frame_metrics_no_app/            # 14 calibrated nerfacto per-frame JSONs
@@ -127,25 +127,25 @@ Verify the full local test suite:
 
 # Audit saved renders for FG area fraction, FG-PSNR, cropped SSIM (and cropped LPIPS when lpips is installed)
 .\cv-3d-prj\Scripts\python.exe scripts\compute_cropped_lpips.py `
-  --renders-root professor_feedback\renders_no_app `
-  --output-csv professor_feedback\fg_area_and_cropped_audit_no_app.csv --allow-no-lpips
+  --renders-root results\renders_no_app `
+  --output-csv results\fg_area_and_cropped_audit_no_app.csv --allow-no-lpips
 
 # Rebuild local showcase MP4/GIF videos and interactive viewer manifest
 .\cv-3d-prj\Scripts\python.exe scripts\export_turntable_demo.py --mode local-showcase --output-dir demo\videos
 .\cv-3d-prj\Scripts\python.exe scripts\build_demo_manifest.py
 ```
 
-### 3. Run GPU Roadmap 2 Ablations & 3D Exports on Google Colab Pro (NVIDIA L4, ~55–60 Min Preset)
+### 3. Run Controlled GPU Ablations & 3D Exports on Google Colab Pro (NVIDIA L4, ~55–60 Min Preset)
 
-1. Open [`notebooks/cv3d_roadmap2_experiments_and_demo.ipynb`](notebooks/cv3d_roadmap2_experiments_and_demo.ipynb) in Google Colab Pro (select **NVIDIA L4** GPU runtime, mounted to Google Drive folder `CV3D_Final_Project`).
+1. Open [`notebooks/cv3d_controlled_ablations_and_demo.ipynb`](notebooks/cv3d_controlled_ablations_and_demo.ipynb) in Google Colab Pro (select **NVIDIA L4** GPU runtime, mounted to Google Drive folder `CV3D_Final_Project`).
 2. The default **Balanced ~55–60 min L4 preset** finishes well inside a 1.5-hour window (including Drive download and local ingestion):
    - **Cell 2 — Setup (~3 min):** Restores cached `sm_89` `tinycudann` wheel and embedded scripts.
-   - **Cell 3 — Priority #1 (`rejection_sample_mask=True` Trap, ~29 min):** Trains calibrated `nerfacto (cam_opt=off, no_app)` on `box_1 orbit_050` (`full_scene_bg` & `composited_black_bg`) and `orbit_100` (`full_scene_bg`; set `INCLUDE_ORBIT_100_BLACK_BG = True` for +10 min), evaluating against the original foreground masks via `scripts/profile_and_render.py`.
-   - **Cell 4 — Priority #2A (~13 min default):** Runs calibrated `no_app` control for `box_1` Train-Only COLMAP (`10k`). Toggle `RUN_30K_NO_APP = True` (+29 min, ~85 min total) if you also want the `30k` `no_app` convergence check.
-   - **Cell 5 — Priority #2B (~4–6 min):** Backfills tight `±10 px` bbox-cropped AlexNet LPIPS across all saved Drive render directories (`cropped_lpips_all.csv`).
-   - **Cell 6 — Priority #3 (~5 min):** Renders 60-frame, 20 fps native-res (`540 px` panel width, 4× faster via `rescale_output_resolution`) 360° unmasked side-by-side turntable `.mp4`/`.gif` comparisons (`Nerfacto (no_app) | Splatfacto`) and exports `.ply` + compact 32-byte `.splat` assets via path-patched `config.yml`.
-3. Download `roadmap2_results_bundle.zip` from Drive and ingest everything (plus auto-generate `professor_feedback/roadmap2_summary.md` with ready-to-paste tables) in one command:
+   - **Cell 3 — Ablation 1 (`rejection_sample_mask=True` Trap, ~29 min):** Trains calibrated `nerfacto (cam_opt=off, no_app)` on `box_1 orbit_050` (`full_scene_bg` & `composited_black_bg`) and `orbit_100` (`full_scene_bg`; set `INCLUDE_ORBIT_100_BLACK_BG = True` for +10 min), evaluating against the original foreground masks via `scripts/profile_and_render.py`.
+   - **Cell 4 — Ablation 2 (~13 min default):** Runs calibrated `no_app` control for `box_1` Train-Only COLMAP (`10k`). Toggle `RUN_30K_NO_APP = True` (+29 min, ~85 min total) if you also want the `30k` `no_app` convergence check.
+   - **Cell 5 — Metric Audit (~4–6 min):** Backfills tight `±10 px` bbox-cropped AlexNet LPIPS across all saved Drive render directories (`cropped_lpips_all.csv`).
+   - **Cell 6 — Demo Export (~5 min):** Renders 60-frame, 20 fps native-res (`540 px` panel width, 4× faster via `rescale_output_resolution`) 360° unmasked side-by-side turntable `.mp4`/`.gif` comparisons (`Nerfacto (no_app) | Splatfacto`) and exports `.ply` + compact 32-byte `.splat` assets via path-patched `config.yml`.
+3. Download `ablation_results_bundle.zip` from Drive and ingest everything (plus auto-generate `results/ablations_summary.md` with ready-to-paste tables) in one command:
 
 ```powershell
-.\cv-3d-prj\Scripts\python.exe scripts\ingest_roadmap2_results.py --bundle roadmap2_results_bundle.zip
+.\cv-3d-prj\Scripts\python.exe scripts\ingest_ablation_results.py --bundle ablation_results_bundle.zip
 ```

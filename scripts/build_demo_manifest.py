@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any, Dict, List
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-PF_DIR = REPO_ROOT / "professor_feedback"
+RESULTS_DIR = REPO_ROOT / "results"
 DEMO_DIR = REPO_ROOT / "demo"
 
 
@@ -19,10 +19,10 @@ def _read_csv(path: Path) -> List[Dict[str, str]]:
 
 
 def build_manifest(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
-    pf_dir = repo_root / "professor_feedback"
+    results_dir = repo_root / "results"
     demo_dir = repo_root / "demo"
-    renders_root = pf_dir / "renders_no_app"
-    pf_metrics_no_app = pf_dir / "per_frame_metrics_no_app"
+    renders_root = results_dir / "renders_no_app"
+    pf_metrics_no_app = results_dir / "per_frame_metrics_no_app"
     vid_dir = demo_dir / "videos"
     asset_dir = demo_dir / "assets"
 
@@ -41,7 +41,7 @@ def build_manifest(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
                     tag = f"frame_{fidx:04d}"
                     if not (run_dir / f"{tag}_pred_raw.png").is_file():
                         continue
-                    rel_base = f"../../professor_feedback/renders_no_app/{obj}/{run_dir.name}/{tag}"
+                    rel_base = f"../../results/renders_no_app/{obj}/{run_dir.name}/{tag}"
                     fr_m = pf_map.get(fidx, {})
                     frames.append(
                         {
@@ -112,18 +112,18 @@ def build_manifest(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
     ]
     figures = []
     for title, fname in fig_specs:
-        if (pf_dir / "ieee_bundle" / fname).is_file():
-            figures.append({"title": title, "url": f"../../professor_feedback/ieee_bundle/{fname}"})
+        if (results_dir / "ieee_bundle" / fname).is_file():
+            figures.append({"title": title, "url": f"../../results/ieee_bundle/{fname}"})
 
     # 5. Master benchmark & forensics tables
-    master_table = _read_csv(pf_dir / "ieee_bundle" / "table_1_master_benchmark.csv")
-    shoe_forensics_p = pf_dir / "shoe_1_physical_rotation_forensics.json"
+    master_table = _read_csv(results_dir / "ieee_bundle" / "table_1_master_benchmark.csv")
+    shoe_forensics_p = results_dir / "shoe_1_physical_rotation_forensics.json"
     shoe_forensics = (
         json.loads(shoe_forensics_p.read_text(encoding="utf-8")).get("summary_by_condition", {})
         if shoe_forensics_p.is_file()
         else {}
     )
-    mask_forensics = _read_csv(pf_dir / "rejection_mask_trap_forensics.csv")
+    mask_forensics = _read_csv(results_dir / "rejection_mask_trap_forensics.csv")
 
     manifest = {
         "project": "From Photos to 3D: An Empirical Benchmark of Nerfacto and 3D Gaussian Splatting Under Casual Smartphone Capture",

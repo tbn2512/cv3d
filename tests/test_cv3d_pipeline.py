@@ -34,10 +34,10 @@ if str(REPO_ROOT / "demo") not in sys.path:
 import compute_cropped_lpips  # noqa: E402
 import export_splat_assets  # noqa: E402
 import export_turntable_demo  # noqa: E402
-import ingest_roadmap2_results  # noqa: E402
+import ingest_ablation_results  # noqa: E402
 import launch_demo  # noqa: E402
 import measure_shoe_physical_rotation  # noqa: E402
-import polish_report_docx  # noqa: E402
+import audit_report_docx  # noqa: E402
 import prepare_nomask_transforms  # noqa: E402
 import profile_and_render  # noqa: E402
 
@@ -346,7 +346,7 @@ class TestShoeStaticDeskHomography(unittest.TestCase):
         self.assertLess(res["centroid_shift_cm"], 0.4)
 
     def test_real_shoe_forensics_outputs_exist_and_agree(self) -> None:
-        jpath = REPO_ROOT / "professor_feedback" / "shoe_1_physical_rotation_forensics.json"
+        jpath = REPO_ROOT / "results" / "shoe_1_physical_rotation_forensics.json"
         self.assertTrue(jpath.is_file())
         data = json.loads(jpath.read_text(encoding="utf-8"))
         summ = data["summary_by_condition"]
@@ -360,7 +360,7 @@ class TestShoeStaticDeskHomography(unittest.TestCase):
 
 
 class TestTurntableAndIngest(unittest.TestCase):
-    """Test camera orbit synthesis and Roadmap 2 bundle ingestion."""
+    """Test camera orbit synthesis and ablation bundle ingestion."""
 
     def test_orbit_c2w_orthonormality_and_radius(self) -> None:
         center = np.array([0.2, -0.3, 0.1])
@@ -373,12 +373,12 @@ class TestTurntableAndIngest(unittest.TestCase):
             dist = float(np.linalg.norm(poses[i, :3, 3] - center))
             self.assertAlmostEqual(dist, 1.5, places=4)
 
-    def test_ingest_roadmap2_bundle_zip_preserves_gif_url_and_manifest_schema(self) -> None:
+    def test_ingest_ablation_bundle_zip_preserves_gif_url_and_manifest_schema(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "demo" / "viewer").mkdir(parents=True)
-            (root / "professor_feedback" / "ieee_bundle").mkdir(parents=True)
-            (root / "professor_feedback" / "ieee_bundle" / "table_1_master_benchmark.csv").write_text(
+            (root / "results" / "ieee_bundle").mkdir(parents=True)
+            (root / "results" / "ieee_bundle" / "table_1_master_benchmark.csv").write_text(
                 "object_id,experiment,aligned_for_accuracy\nbox_1,orbit_100,True\n", encoding="utf-8"
             )
             zpath = root / "bundle.zip"
@@ -390,7 +390,7 @@ class TestTurntableAndIngest(unittest.TestCase):
                 zf.writestr("videos/turntable_box_1.mp4", b"fake_mp4")
                 zf.writestr("videos/turntable_box_1.gif", b"GIF89a")
 
-            copied = ingest_roadmap2_results.ingest_bundle(zpath, repo_root=root)
+            copied = ingest_ablation_results.ingest_bundle(zpath, repo_root=root)
             self.assertIn("rejection_mask_ablation.csv", copied["csv_json"])
             self.assertIn("box_1.splat", copied["assets_3d"])
             self.assertIn("box_1_orbit_100_splatfacto.ply", copied["assets_3d"])
@@ -415,7 +415,7 @@ class TestTurntableAndIngest(unittest.TestCase):
             ):
                 self.assertIn(key, manifest)
             self.assertEqual(len(manifest["master_benchmark"]), 1)
-            summary_md = root / "professor_feedback" / "roadmap2_summary.md"
+            summary_md = root / "results" / "ablations_summary.md"
             self.assertTrue(summary_md.is_file())
             summary_txt = summary_md.read_text(encoding="utf-8")
             self.assertIn("rejection_mask_ablation.csv", summary_txt)
@@ -448,19 +448,19 @@ class TestTurntableAndIngest(unittest.TestCase):
 
 
 class TestProjectArtifactsAndDemoServer(unittest.TestCase):
-    """Verify report DOCX integrity, YAML configs, Roadmap 2 notebook, videos, and live demo HTTP server."""
+    """Verify report DOCX integrity, YAML configs, ablation/verification notebooks, videos, and live demo HTTP server."""
 
     def test_docx_xml_integrity_and_exact_csv_consistency(self) -> None:
         docx_p = REPO_ROOT / "CVD3_report.docx"
         readme_p = REPO_ROOT / "README.md"
-        interp_p = REPO_ROOT / "PROFESSOR_FEEDBACK_RESULTS_INTERPRETATION.md"
-        shoe_csv = REPO_ROOT / "professor_feedback" / "shoe_1_physical_rotation_forensics.csv"
+        interp_p = REPO_ROOT / "RESULTS_ANALYSIS.md"
+        shoe_csv = REPO_ROOT / "results" / "shoe_1_physical_rotation_forensics.csv"
         self.assertTrue(docx_p.is_file())
         self.assertTrue(shoe_csv.is_file())
 
-        # Audit via polish_report_docx --audit-only CLI
+        # Audit via audit_report_docx --audit-only CLI
         cli_res = subprocess.run(
-            [sys.executable, str(SCRIPTS_DIR / "polish_report_docx.py"), "--audit-only"],
+            [sys.executable, str(SCRIPTS_DIR / "audit_report_docx.py"), "--audit-only"],
             capture_output=True,
             text=True,
             check=False,
@@ -470,7 +470,7 @@ class TestProjectArtifactsAndDemoServer(unittest.TestCase):
         self.assertTrue(audit_payload["passed"])
         self.assertEqual(audit_payload["media_count"], 10)
         self.assertEqual(audit_payload["issues"], [])
-        self.assertFalse(hasattr(polish_report_docx, "_apply_exact_replacements"))
+        self.assertFalse(hasattr(audit_report_docx, "_apply_exact_replacements"))
 
         with zipfile.ZipFile(docx_p, "r") as z:
             root = ET.fromstring(z.read("word/document.xml"))
@@ -498,8 +498,8 @@ class TestProjectArtifactsAndDemoServer(unittest.TestCase):
         for expected_tok in (top_inl, all_inl, rmse_rng, early_iou, blur_iou):
             self.assertIn(expected_tok, full_txt, f"CSV token {expected_tok!r} missing from CVD3_report.docx")
             self.assertIn(expected_tok, readme_txt, f"CSV token {expected_tok!r} missing from README.md")
-        for r2_tok in ("24.02 dB", "24.24 dB", "16.50 dB", "1.84×–3.32×", "scripts/compute_cropped_lpips.py"):
-            self.assertIn(r2_tok, full_txt, f"Roadmap 2 metric/script {r2_tok!r} missing from CVD3_report.docx")
+        for abl_tok in ("24.02 dB", "24.24 dB", "16.50 dB", "1.84×–3.32×", "scripts/compute_cropped_lpips.py"):
+            self.assertIn(abl_tok, full_txt, f"Ablation metric/script {abl_tok!r} missing from CVD3_report.docx")
         for stale in ("452–1,422", "452-1,422", "19.26 dB", "audit_cropped_lpips.py"):
             self.assertNotIn(stale, full_txt)
         for stale in ("452–1,422", "452-1,422"):
@@ -516,15 +516,15 @@ class TestProjectArtifactsAndDemoServer(unittest.TestCase):
         )
         self.assertTrue((REPO_ROOT / "demo" / "assets" / "README.md").is_file())
 
-    def test_polish_report_docx_idempotent_and_audit_detects_corruption(self) -> None:
+    def test_audit_report_docx_idempotent_and_audit_detects_corruption(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_docx = Path(tmp) / "copy.docx"
             shutil.copy2(REPO_ROOT / "CVD3_report.docx", tmp_docx)
             with zipfile.ZipFile(tmp_docx, "r") as z:
                 before_xml = z.read("word/document.xml")
 
-            r1 = polish_report_docx.polish_docx(tmp_docx)
-            r2 = polish_report_docx.polish_docx(tmp_docx)
+            r1 = audit_report_docx.polish_docx(tmp_docx)
+            r2 = audit_report_docx.polish_docx(tmp_docx)
             self.assertEqual(r1["status"], "already_polished")
             self.assertEqual(r1["replacements_applied"], 0)
             self.assertEqual(r2["replacements_applied"], 0)
@@ -540,7 +540,7 @@ class TestProjectArtifactsAndDemoServer(unittest.TestCase):
                         data = data.decode("utf-8").replace("636–1,422", "452–1,422").encode("utf-8")
                     zout.writestr(info, data, compress_type=info.compress_type)
             bad_res = subprocess.run(
-                [sys.executable, str(SCRIPTS_DIR / "polish_report_docx.py"), "--docx", str(bad_docx), "--audit-only"],
+                [sys.executable, str(SCRIPTS_DIR / "audit_report_docx.py"), "--docx", str(bad_docx), "--audit-only"],
                 capture_output=True,
                 text=True,
                 check=False,
@@ -558,15 +558,15 @@ class TestProjectArtifactsAndDemoServer(unittest.TestCase):
                 self.assertIn(cap["iso"], (64, 100))
 
     def test_notebooks_valid_json_python_syntax_and_defaults(self) -> None:
-        # 1. Roadmap 2 notebook: valid syntax + Cell 6 uses patched export_gaussian_splat_ply helper
-        nb_p = REPO_ROOT / "notebooks" / "cv3d_roadmap2_experiments_and_demo.ipynb"
+        # 1. Controlled ablations & demo notebook: valid syntax + Cell 6 uses patched export_gaussian_splat_ply helper
+        nb_p = REPO_ROOT / "notebooks" / "cv3d_controlled_ablations_and_demo.ipynb"
         self.assertTrue(nb_p.is_file())
         nb = json.loads(nb_p.read_text(encoding="utf-8"))
         self.assertEqual(len(nb["cells"]), 8)
         for idx, cell in enumerate(nb["cells"]):
             if cell["cell_type"] == "code":
                 lines = [("" if l.lstrip().startswith("!") else l) for l in cell["source"]]
-                compile("".join(lines), f"roadmap2_cell_{idx}", "exec")
+                compile("".join(lines), f"ablation_cell_{idx}", "exec")
         cell1_r2 = "".join(nb["cells"][1]["source"])
         self.assertIn("TURNTABLE_FRAMES = 60", cell1_r2)
         self.assertIn("TURNTABLE_FPS = 20", cell1_r2)
@@ -581,7 +581,7 @@ class TestProjectArtifactsAndDemoServer(unittest.TestCase):
         self.assertNotIn('"ns-export", "gaussian-splat"', cell6_src)
 
         # 2. Verification notebook: default TRAIN_ONLY_OBJECT is "box_1" and all code cells compile
-        vnb_p = REPO_ROOT / "notebooks" / "cv3d_professor_feedback_verification.ipynb"
+        vnb_p = REPO_ROOT / "notebooks" / "cv3d_verification_and_profiling.ipynb"
         self.assertTrue(vnb_p.is_file())
         vnb = json.loads(vnb_p.read_text(encoding="utf-8"))
         cell1_src = "".join(vnb["cells"][1]["source"])
@@ -624,7 +624,7 @@ class TestProjectArtifactsAndDemoServer(unittest.TestCase):
         self.assertEqual(len(m["assets_3d"]), 4)
         formats = [a["format"] for a in m["assets_3d"]]
         self.assertEqual(formats, ["splat", "splat", "ply", "ply"])
-        ablation_fig_rel = "../../professor_feedback/ieee_bundle/fig_rejection_mask_ablation_box_1.png"
+        ablation_fig_rel = "../../results/ieee_bundle/fig_rejection_mask_ablation_box_1.png"
         self.assertIn(ablation_fig_rel, [f["url"] for f in m["figures"]])
         self.assertTrue((viewer_dir / ablation_fig_rel).resolve().is_file())
 

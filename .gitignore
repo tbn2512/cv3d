@@ -7,6 +7,7 @@ outputs/
 *.mov
 *.MOV
 *.mp4
+!demo/videos/*.mp4
 *.zip
 .env
 99_archives/
@@ -19,3 +20,5 @@ colab_pipeline_runner.ipynb
 *.pt
 *.ckpt
 checkpoints/
+.ipynb_checkpoints/
+.pytest_cache/

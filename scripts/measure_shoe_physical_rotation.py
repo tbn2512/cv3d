@@ -24,9 +24,9 @@ from PIL import Image, ImageDraw, ImageFont
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_IMG_DIR = REPO_ROOT / "data" / "colmap_input" / "shoe_1" / "images"
 DEFAULT_MSK_DIR = REPO_ROOT / "data" / "masks" / "shoe_1"
-DEFAULT_OUT_CSV = REPO_ROOT / "professor_feedback" / "shoe_1_physical_rotation_forensics.csv"
-DEFAULT_OUT_JSON = REPO_ROOT / "professor_feedback" / "shoe_1_physical_rotation_forensics.json"
-DEFAULT_OUT_FIG = REPO_ROOT / "professor_feedback" / "ieee_bundle" / "fig_shoe_1_physical_rotation_proof.png"
+DEFAULT_OUT_CSV = REPO_ROOT / "results" / "shoe_1_physical_rotation_forensics.csv"
+DEFAULT_OUT_JSON = REPO_ROOT / "results" / "shoe_1_physical_rotation_forensics.json"
+DEFAULT_OUT_FIG = REPO_ROOT / "results" / "ieee_bundle" / "fig_shoe_1_physical_rotation_proof.png"
 
 
 def _font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:

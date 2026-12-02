@@ -1,6 +1,6 @@
 # Google Colab Pro (Ubuntu 24.04, NVIDIA L4 sm_89, CUDA 13.0) training & evaluation dependencies
 # System packages installed via apt: colmap, ffmpeg, xvfb, build-essential, ninja-build, cmake
-# Note: tiny-cuda-nn wheel for sm_89 is built/cached automatically by notebooks/cv3d_roadmap2_experiments_and_demo.ipynb
+# Note: tiny-cuda-nn wheel for sm_89 is built/cached automatically by notebooks/cv3d_controlled_ablations_and_demo.ipynb
 nerfstudio>=1.1.5
 gsplat>=1.4.0
 lpips>=0.1.4

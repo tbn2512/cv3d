@@ -1,7 +1,7 @@
 """Analyze nerfacto's rejection_sample_mask=True near-camera billboard trap & build 300-DPI diagnostic figure.
 
 Inspects saved raw (unmasked) vs. foreground-masked holdout renders across 100% (80v),
-50% (40v), and 25% (20v) orbit views in ``professor_feedback/renders_no_app/``, quantifies
+50% (40v), and 25% (20v) orbit views in ``results/renders_no_app/``, quantifies
 foreground mask area fractions (black-background LPIPS dilution) and unsupervised
 background hallucination energy, and exports ``fig_nerfacto_rejection_mask_trap.png``.
 """
@@ -18,13 +18,13 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-PF_DIR = REPO_ROOT / "professor_feedback"
-RENDERS_NO_APP = PF_DIR / "renders_no_app"
-PER_FRAME_NO_APP = PF_DIR / "per_frame_metrics_no_app"
-DEFAULT_OUT_CSV = PF_DIR / "rejection_mask_trap_forensics.csv"
-DEFAULT_OUT_FIG = PF_DIR / "ieee_bundle" / "fig_nerfacto_rejection_mask_trap.png"
-DEFAULT_ABLATION_DIR = PF_DIR / "renders_rejection_mask"
-DEFAULT_ABLATION_FIG = PF_DIR / "ieee_bundle" / "fig_rejection_mask_ablation_box_1.png"
+RESULTS_DIR = REPO_ROOT / "results"
+RENDERS_NO_APP = RESULTS_DIR / "renders_no_app"
+PER_FRAME_NO_APP = RESULTS_DIR / "per_frame_metrics_no_app"
+DEFAULT_OUT_CSV = RESULTS_DIR / "rejection_mask_trap_forensics.csv"
+DEFAULT_OUT_FIG = RESULTS_DIR / "ieee_bundle" / "fig_nerfacto_rejection_mask_trap.png"
+DEFAULT_ABLATION_DIR = RESULTS_DIR / "renders_rejection_mask"
+DEFAULT_ABLATION_FIG = RESULTS_DIR / "ieee_bundle" / "fig_rejection_mask_ablation_box_1.png"
 
 
 def _font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
@@ -220,7 +220,7 @@ def build_ablation_recovery_figure(
     renders_root: Path,
     ablation_root: Path,
     out_fig: Path,
-    pf_dir: Path = PF_DIR,
+    results_dir: Path = RESULTS_DIR,
 ) -> None:
     """Create 300-DPI figure proving recovery when training without rejection_sample_mask=True."""
     specs = [
@@ -296,7 +296,7 @@ def build_ablation_recovery_figure(
                 badge_col = (185, 28, 28)
             else:
                 img_p = ablation_root / f"{obj}_orbit_050_no_app_{key}" / f"frame_{fidx:04d}_pred_raw.png"
-                eval_j = pf_dir / f"eval_{obj}_orbit_050_no_app_{key}.json"
+                eval_j = results_dir / f"eval_{obj}_orbit_050_no_app_{key}.json"
                 f_psnr, m_psnr = _lookup_eval_json_psnr(eval_j, fidx)
                 sub_tag = f"f{fidx:02d}: {f_psnr:.2f} dB | 27v: {m_psnr:.2f} dB"
                 badge_col = (22, 101, 52) if key == "full_scene_bg" else (30, 64, 175)
@@ -311,8 +311,8 @@ def build_ablation_recovery_figure(
                 draw.text((x0 + panel_w // 2, y0 + 14), col_title, fill=(15, 23, 42), font=f_hdr, anchor="mm")
             draw.text((x0 + panel_w // 2, y0 + 36), sub_tag, fill=badge_col, font=f_badge, anchor="mm")
 
-    _, m_80_full = _lookup_eval_json_psnr(pf_dir / "eval_box_1_orbit_100_no_app_full_scene_bg.json", 0)
-    _, m_40_full = _lookup_eval_json_psnr(pf_dir / "eval_box_1_orbit_050_no_app_full_scene_bg.json", 0)
+    _, m_80_full = _lookup_eval_json_psnr(results_dir / "eval_box_1_orbit_100_no_app_full_scene_bg.json", 0)
+    _, m_40_full = _lookup_eval_json_psnr(results_dir / "eval_box_1_orbit_050_no_app_full_scene_bg.json", 0)
     _, m_40_masked = _lookup_frame_psnr("box_1", "orbit_050", 0)
     draw.text(
         (W // 2, H - 22),
@@ -347,7 +347,7 @@ def main() -> None:
 
     if (args.ablation_root / "box_1_orbit_050_no_app_full_scene_bg").is_dir():
         build_ablation_recovery_figure(args.renders_root, args.ablation_root, args.output_ablation_fig)
-        sync_copy = PF_DIR / "ieee_figures_and_tables" / args.output_ablation_fig.name
+        sync_copy = RESULTS_DIR / "ieee_figures_and_tables" / args.output_ablation_fig.name
         if sync_copy.parent.is_dir():
             import shutil
 
