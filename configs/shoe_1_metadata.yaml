@@ -13,7 +13,7 @@ camera_app: Blackmagic Cam 3.5.300023
 lens: main_1x (24mm, f/1.78)
 resolution: 2160x1214 (16:9 widescreen landscape)
 frame_rate_fps: 25
-iso: 100 (clean & holdout)
+iso: 100 (clean & holdout) / 64 (blur conditions)
 white_balance_kelvin: 5500
 white_balance_tint: 47
 focus: locked
@@ -28,8 +28,13 @@ camera_to_object_distance_cm: 45-55
 operator_speed: controlled
 notes: >
   Controlled research protocol: clean conditions (orbit, spiral, holdout) captured at 1/50 s shutter,
-  ISO 100. Blur conditions captured at 1/25 s shutter with controlled operator walking speed
-  (blur_moderate normal speed, blur_heavy faster speed). 362 curated frames across all 5 conditions.
+  ISO 100. Blur conditions captured at 1/25 s shutter, ISO 64 (verified via ffprobe Blackmagic Camera
+  QuickTime tags), with controlled operator walking speed (blur_moderate 136.6 s, blur_heavy 89.6 s).
+  362 curated frames across all 5 conditions. Forensic static-desk SIFT homography
+  (scripts/measure_shoe_physical_rotation.py) confirms the shoe physically rotated (~18.5 deg in-plane
+  3D table-plane yaw; ~12-27 deg oblique image projection) on the stationary wooden desk between early
+  (orbit_clean, spiral_clean) and late (holdout, blur_heavy, blur_moderate) takes, while unmasked Joint
+  COLMAP accurately locked onto the stationary desk/room background.
 
 captures:
   orbit_clean:
@@ -37,30 +42,37 @@ captures:
     iso: 100
     trajectory: orbit_3_rings
     raw_file: A001_11061742_C003.mov
+    duration_s: 259.7
     curated_frames: 80
   spiral_clean:
     shutter: "1/50"
     iso: 100
     trajectory: spiral_helix
     raw_file: A001_11061747_C004.mov
+    duration_s: 183.1
     curated_frames: 80
   blur_moderate:
     shutter: "1/25"
+    iso: 64
     walking_cadence: moderate_speed
     trajectory: orbit_3_rings
     raw_file: A001_11061757_C007.mov
+    duration_s: 136.6
     curated_frames: 80
   blur_heavy:
     shutter: "1/25"
+    iso: 64
     walking_cadence: fast_speed
     trajectory: orbit_3_rings
     raw_file: A001_11061755_C006.mov
+    duration_s: 89.6
     curated_frames: 80
   holdout:
     shutter: "1/50"
     iso: 100
     trajectory: holdout_reference
     raw_file: A001_11061751_C005.mov
+    duration_s: 178.1
     curated_frames: 42
 
 raw_files_sha256_manifest: manifests/raw_sha256.csv

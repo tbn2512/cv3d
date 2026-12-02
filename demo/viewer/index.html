@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CV3D Interactive Demo — Nerfacto vs. 3D Gaussian Splatting</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --panel: #111827;
+    --card: #1e293b;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --good: #4ade80;
+    --warn: #fbbf24;
+    --bad: #f87171;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5;
+  }
+  header {
+    padding: 20px 28px; border-bottom: 1px solid var(--border);
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  }
+  header h1 { margin: 0 0 6px; font-size: 1.35rem; color: #f8fafc; }
+  header p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+  .tabs {
+    display: flex; gap: 8px; padding: 12px 28px; background: var(--panel);
+    border-bottom: 1px solid var(--border); flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: var(--card); color: var(--text); border: 1px solid var(--border);
+    padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.88rem;
+  }
+  .tab-btn.active { background: var(--accent); color: #0b1120; border-color: var(--accent); }
+  main { padding: 22px 28px; max-width: 1440px; margin: 0 auto; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .controls {
+    display: flex; gap: 14px; flex-wrap: wrap; align-items: end;
+    background: var(--panel); padding: 14px 18px; border-radius: 10px;
+    border: 1px solid var(--border); margin-bottom: 18px;
+  }
+  .ctrl-group { display: flex; flex-direction: column; gap: 4px; }
+  .ctrl-group label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  select, input[type="range"], input[type="file"], button.action {
+    background: var(--card); color: var(--text); border: 1px solid var(--border);
+    padding: 7px 11px; border-radius: 6px; font-size: 0.88rem;
+  }
+  button.action { cursor: pointer; font-weight: 600; }
+  button.action:hover { border-color: var(--accent); color: var(--accent); }
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .kpi {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px 16px;
+  }
+  .kpi .k { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; }
+  .kpi .v { font-size: 1.35rem; font-weight: 700; margin-top: 2px; color: var(--accent); }
+  .split-wrap {
+    position: relative; max-width: 560px; margin: 0 auto; background: #020617;
+    border: 1px solid var(--border); border-radius: 10px; overflow: hidden; user-select: none;
+  }
+  .split-wrap img { display: block; width: 100%; height: auto; pointer-events: none; }
+  .split-overlay {
+    position: absolute; top: 0; left: 0; bottom: 0; width: 50%; overflow: hidden;
+    border-right: 3px solid var(--accent);
+  }
+  .split-overlay img { width: auto; max-width: none; height: 100%; }
+  .split-badge {
+    position: absolute; top: 10px; padding: 4px 10px; border-radius: 6px;
+    background: rgba(11, 17, 32, 0.85); color: #f8fafc; font-size: 0.78rem; font-weight: 600;
+  }
+  .split-badge.left { left: 10px; border: 1px solid var(--accent); }
+  .split-badge.right { right: 10px; border: 1px solid var(--warn); }
+  .slider-bar { max-width: 560px; margin: 12px auto 0; display: flex; align-items: center; gap: 10px; }
+  .slider-bar input { flex: 1; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 18px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px; overflow: hidden;
+  }
+  .card h3 { margin: 0 0 10px; font-size: 1rem; color: #f8fafc; }
+  .card video, .card img { width: 100%; border-radius: 8px; background: #020617; display: block; }
+  .card .meta { margin-top: 8px; font-size: 0.82rem; color: var(--muted); }
+  #glCanvas {
+    width: 100%; height: 540px; display: block; background: #020617;
+    border-radius: 10px; border: 1px solid var(--border); cursor: grab;
+  }
+  #glCanvas:active { cursor: grabbing; }
+  .dropzone {
+    border: 2px dashed var(--border); border-radius: 10px; padding: 14px 18px;
+    margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px; background: rgba(30, 41, 59, 0.5);
+  }
+  .dropzone.dragover { border-color: var(--accent); background: rgba(56, 189, 248, 0.12); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: right; }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+  th { background: var(--card); color: var(--accent); position: sticky; top: 0; }
+  tr:hover { background: rgba(56, 189, 248, 0.08); }
+  .table-scroll { max-height: 540px; overflow: auto; border: 1px solid var(--border); border-radius: 10px; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+  .pill.good { background: rgba(74, 222, 128, 0.16); color: var(--good); }
+  .pill.bad { background: rgba(248, 113, 113, 0.16); color: var(--bad); }
+</style>
+</head>
+<body>
+<header>
+  <h1>From Photos to 3D — Interactive Benchmark Demo &amp; 3DGS WebGL2 Viewer</h1>
+  <p>Nerfacto (Implicit NeRF) vs. Splatfacto (Explicit 3D Gaussian Splatting) under Casual Smartphone Capture (iPhone 16 Pro Max, NVIDIA L4)</p>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="compare">1. Split-Slider Comparator</button>
+  <button class="tab-btn" data-tab="videos">2. Videos &amp; Forensic Figures</button>
+  <button class="tab-btn" data-tab="viewer3d">3. 3D .splat / .ply WebGL2 Viewer</button>
+  <button class="tab-btn" data-tab="metrics">4. Quantitative Benchmark Explorer</button>
+</nav>
+
+<main>
+  <!-- TAB 1: SPLIT-SLIDER COMPARATOR -->
+  <section id="tab-compare" class="tab-panel active">
+    <div class="controls">
+      <div class="ctrl-group">
+        <label>Object</label>
+        <select id="selObj"></select>
+      </div>
+      <div class="ctrl-group">
+        <label>Capture Condition</label>
+        <select id="selExp"></select>
+      </div>
+      <div class="ctrl-group">
+        <label>Holdout View</label>
+        <select id="selFrame"></select>
+      </div>
+      <div class="ctrl-group">
+        <label>Left Layer</label>
+        <select id="selLeft">
+          <option value="gt_raw">Ground Truth (Raw)</option>
+          <option value="gt_masked">Ground Truth (Masked)</option>
+          <option value="pred_masked" selected>Nerfacto no_app (Masked)</option>
+          <option value="pred_raw">Nerfacto no_app (Unmasked Raw)</option>
+        </select>
+      </div>
+      <div class="ctrl-group">
+        <label>Right Layer</label>
+        <select id="selRight">
+          <option value="gt_raw">Ground Truth (Raw)</option>
+          <option value="gt_masked">Ground Truth (Masked)</option>
+          <option value="pred_masked">Nerfacto no_app (Masked)</option>
+          <option value="pred_raw" selected>Nerfacto no_app (Unmasked Raw)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="kpi-row" id="compareKpis"></div>
+
+    <div class="split-wrap" id="splitWrap">
+      <img id="imgRight" alt="Right comparison view" />
+      <div class="split-overlay" id="splitOverlay">
+        <img id="imgLeft" alt="Left comparison view" />
+      </div>
+      <div class="split-badge left" id="badgeLeft">Left</div>
+      <div class="split-badge right" id="badgeRight">Right</div>
+    </div>
+    <div class="slider-bar">
+      <span style="font-size:0.82rem;color:var(--muted)">Left</span>
+      <input type="range" id="splitSlider" min="0" max="100" value="50" />
+      <span style="font-size:0.82rem;color:var(--muted)">Right</span>
+    </div>
+  </section>
+
+  <!-- TAB 2: VIDEOS & FORENSIC FIGURES -->
+  <section id="tab-videos" class="tab-panel">
+    <h2 style="margin-top:0;font-size:1.1rem">Comparison &amp; Failure-Mode Videos (.mp4)</h2>
+    <div class="grid-2" id="videoGrid"></div>
+    <h2 style="margin-top:26px;font-size:1.1rem">High-Resolution Forensic &amp; IEEE Figures</h2>
+    <div class="grid-2" id="figGrid"></div>
+  </section>
+
+  <!-- TAB 3: WEBGL2 3D .SPLAT / .PLY VIEWER -->
+  <section id="tab-viewer3d" class="tab-panel">
+    <div class="dropzone" id="dropzone">
+      <div>
+        <strong>Load a 3D Gaussian Splatting <code>.splat</code> or binary <code>.ply</code> asset</strong>
+        <div style="font-size:0.82rem;color:var(--muted)">
+          Drag &amp; drop a file here, pick an exported asset from <code>demo/assets/</code>, or preview the built-in 3-ring orbit vs. spiral capture geometry.
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <select id="selAsset3d"></select>
+        <input type="file" id="fileInput3d" accept=".splat,.ply" />
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="ctrl-group">
+        <label>Splat / Point Size (<span id="lblPtSize">4.0</span> px)</label>
+        <input type="range" id="rngPtSize" min="1" max="14" step="0.5" value="4.0" />
+      </div>
+      <div class="ctrl-group">
+        <label>Opacity (<span id="lblAlpha">0.90</span>)</label>
+        <input type="range" id="rngAlpha" min="0.1" max="1.0" step="0.05" value="0.90" />
+      </div>
+      <button class="action" id="btnAutoSpin">Toggle Auto-Turntable: ON</button>
+      <button class="action" id="btnResetCam">Reset Camera</button>
+      <span id="viewerStatus" style="font-size:0.84rem;color:var(--accent);margin-left:auto">Initializing WebGL2...</span>
+    </div>
+
+    <canvas id="glCanvas"></canvas>
+    <p style="font-size:0.82rem;color:var(--muted);margin-top:8px">
+      Controls: Left-drag to orbit • Scroll to zoom • Export real <code>.ply</code>/<code>.splat</code> checkpoints in Colab via
+      <code>notebooks/cv3d_roadmap2_experiments_and_demo.ipynb</code> (Cell 6) and ingest with <code>python scripts/ingest_roadmap2_results.py</code>.
+    </p>
+  </section>
+
+  <!-- TAB 4: QUANTITATIVE BENCHMARK EXPLORER -->
+  <section id="tab-metrics" class="tab-panel">
+    <div class="controls">
+      <div class="ctrl-group">
+        <label>Filter Object</label>
+        <select id="fltObj"><option value="all">All Objects &amp; Pooled Means</option></select>
+      </div>
+      <span style="font-size:0.84rem;color:var(--muted)">Source: <code>professor_feedback/ieee_bundle/table_1_master_benchmark.csv</code></span>
+    </div>
+    <div class="table-scroll">
+      <table id="benchTable">
+        <thead>
+          <tr>
+            <th>Object</th><th>Condition</th><th>Aligned</th>
+            <th>Nerf (Def) PSNR</th><th>Nerf (no_app) PSNR</th><th>Splat PSNR</th>
+            <th>Calib. Lift</th><th>Splat Adv.</th>
+            <th>no_app SSIM/LPIPS</th><th>Splat SSIM/LPIPS</th><th>Splat FPS</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>
+let MANIFEST = null;
+
+// --- Tab navigation ---
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+    if (btn.dataset.tab === "viewer3d") resizeCanvas();
+  });
+});
+
+// --- Tab 1: Split-Slider Comparator ---
+const selObj = document.getElementById("selObj");
+const selExp = document.getElementById("selExp");
+const selFrame = document.getElementById("selFrame");
+const selLeft = document.getElementById("selLeft");
+const selRight = document.getElementById("selRight");
+const splitSlider = document.getElementById("splitSlider");
+const splitOverlay = document.getElementById("splitOverlay");
+const imgLeft = document.getElementById("imgLeft");
+const imgRight = document.getElementById("imgRight");
+
+function syncSplitWidth() {
+  const pct = Number(splitSlider.value);
+  splitOverlay.style.width = pct + "%";
+  imgLeft.style.width = imgRight.clientWidth + "px";
+}
+splitSlider.addEventListener("input", syncSplitWidth);
+window.addEventListener("resize", syncSplitWidth);
+imgRight.addEventListener("load", syncSplitWidth);
+
+function populateCompareControls() {
+  const objs = [...new Set(MANIFEST.comparisons.map(c => c.object_id))];
+  selObj.innerHTML = objs.map(o => `<option value="${o}">${o}</option>`).join("");
+  selObj.addEventListener("change", () => {
+    const exps = MANIFEST.comparisons.filter(c => c.object_id === selObj.value);
+    selExp.innerHTML = exps.map(e => `<option value="${e.experiment}">${e.experiment}</option>`).join("");
+    if (exps.some(e => e.experiment === "orbit_025")) selExp.value = "orbit_025";
+    updateFrames();
+  });
+  selExp.addEventListener("change", updateFrames);
+  [selFrame, selLeft, selRight].forEach(el => el.addEventListener("change", renderCompareView));
+  selObj.dispatchEvent(new Event("change"));
+}
+
+function updateFrames() {
+  const rec = MANIFEST.comparisons.find(c => c.object_id === selObj.value && c.experiment === selExp.value);
+  if (!rec) return;
+  selFrame.innerHTML = rec.frames.map((f, i) => `<option value="${i}">${f.label} (FG-PSNR ${f.fg_psnr ?? "—"} dB)</option>`).join("");
+  renderCompareView();
+}
+
+function renderCompareView() {
+  const rec = MANIFEST.comparisons.find(c => c.object_id === selObj.value && c.experiment === selExp.value);
+  if (!rec) return;
+  const fr = rec.frames[Number(selFrame.value)] || rec.frames[0];
+  imgLeft.src = fr[selLeft.value];
+  imgRight.src = fr[selRight.value];
+  document.getElementById("badgeLeft").textContent = selLeft.options[selLeft.selectedIndex].text;
+  document.getElementById("badgeRight").textContent = selRight.options[selRight.selectedIndex].text;
+
+  const s = rec.summary || {};
+  document.getElementById("compareKpis").innerHTML = [
+    ["27-View FG-PSNR", `${s.foreground_only_psnr_mean ?? "—"} dB`],
+    ["Selected View FG-PSNR", `${fr.fg_psnr ?? "—"} dB`],
+    ["Cropped SSIM", `${s.ssim_mean ?? "—"}`],
+    ["Full-Frame LPIPS", `${s.lpips_mean ?? "—"}`],
+    ["Render Speed (L4)", `${s.render_fps ?? "—"} FPS`],
+  ].map(([k, v]) => `<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+}
+
+// --- Tab 2: Videos & Figures ---
+function populateMedia() {
+  const vGrid = document.getElementById("videoGrid");
+  vGrid.innerHTML = MANIFEST.videos.map(v => `
+    <div class="card">
+      <h3>${v.name}</h3>
+      <video controls loop muted playsinline preload="metadata" src="${v.url}"></video>
+      <div class="meta">${v.filename} (${v.size_mb} MB)${v.gif_url ? ` • <a href="${v.gif_url}" target="_blank" style="color:var(--accent)">Open GIF</a>` : ""}</div>
+    </div>
+  `).join("") || "<p>No videos found in demo/videos/.</p>";
+
+  const fGrid = document.getElementById("figGrid");
+  fGrid.innerHTML = MANIFEST.figures.map(f => `
+    <div class="card">
+      <h3>${f.title}</h3>
+      <a href="${f.url}" target="_blank"><img src="${f.url}" alt="${f.title}" loading="lazy" /></a>
+    </div>
+  `).join("");
+}
+
+function formatSignedDb(val) {
+  if (val === null || val === undefined || String(val).trim() === "") return "—";
+  const s = String(val).trim();
+  const n = Number(s);
+  if (!Number.isFinite(n)) return s;
+  if (n >= 0 && !s.startsWith("+") && !s.startsWith("-")) return "+" + s;
+  return s;
+}
+
+// --- Tab 4: Benchmark Table ---
+function populateTable() {
+  const flt = document.getElementById("fltObj");
+  const objs = [...new Set(MANIFEST.master_benchmark.map(r => r.object_id))];
+  objs.forEach(o => { const opt = document.createElement("option"); opt.value = o; opt.textContent = o; flt.appendChild(opt); });
+  const renderRows = () => {
+    const val = flt.value;
+    const rows = MANIFEST.master_benchmark.filter(r => val === "all" || r.object_id === val);
+    document.querySelector("#benchTable tbody").innerHTML = rows.map(r => {
+      const ok = String(r.aligned_for_accuracy).toLowerCase() === "true";
+      return `<tr>
+        <td><strong>${r.object_id}</strong></td>
+        <td>${r.experiment}</td>
+        <td><span class="pill ${ok ? "good" : "bad"}">${ok ? "Aligned" : "Rotated"}</span></td>
+        <td>${r.nerf_def_fg_psnr || "—"}</td>
+        <td>${r.nerf_noapp_fg_psnr || "—"}</td>
+        <td><strong>${r.splat_fg_psnr || "—"}</strong></td>
+        <td>${formatSignedDb(r.delta_noapp_vs_def_db)}</td>
+        <td>${formatSignedDb(r.delta_splat_vs_noapp_db)}</td>
+        <td>${r.nerf_noapp_ssim ? `${r.nerf_noapp_ssim} / ${r.nerf_noapp_lpips}` : "—"}</td>
+        <td>${r.splat_ssim ? `${r.splat_ssim} / ${r.splat_lpips}` : "—"}</td>
+        <td>${r.splat_fps || "—"}</td>
+      </tr>`;
+    }).join("");
+  };
+  flt.addEventListener("change", renderRows);
+  renderRows();
+}
+
+// --- Tab 3: Self-Contained WebGL2 .splat / .ply Viewer ---
+const canvas = document.getElementById("glCanvas");
+const gl = canvas.getContext("webgl2", { antialias: true });
+let prog = null, vao = null, posBuf = null, colBuf = null, numPts = 0;
+let camYaw = 0.65, camPitch = 0.42, camDist = 2.6, autoSpin = true;
+let pointSize = 4.0, alphaScale = 0.9;
+let dragging = false, lastX = 0, lastY = 0;
+
+function initGL() {
+  if (!gl) { document.getElementById("viewerStatus").textContent = "WebGL2 unavailable in this browser."; return; }
+  const vsSrc = `#version 300 es
+    in vec3 aPos; in vec4 aCol;
+    uniform mat4 uMVP; uniform float uPtSize; uniform float uAlpha;
+    out vec4 vCol;
+    void main() {
+      gl_Position = uMVP * vec4(aPos, 1.0);
+      gl_PointSize = clamp(uPtSize * (2.5 / max(0.35, gl_Position.w)), 1.5, 22.0);
+      vCol = vec4(aCol.rgb, aCol.a * uAlpha);
+    }`;
+  const fsSrc = `#version 300 es
+    precision mediump float;
+    in vec4 vCol; out vec4 outCol;
+    void main() {
+      vec2 d = gl_PointCoord - vec2(0.5);
+      float r2 = dot(d, d);
+      if (r2 > 0.25) discard;
+      float w = exp(-r2 * 10.0);
+      outCol = vec4(vCol.rgb, vCol.a * w);
+    }`;
+  const compile = (type, src) => {
+    const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s;
+  };
+  prog = gl.createProgram();
+  gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSrc));
+  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSrc));
+  gl.linkProgram(prog);
+  gl.enable(gl.DEPTH_TEST);
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  resizeCanvas();
+  requestAnimationFrame(drawLoop);
+}
+
+function resizeCanvas() {
+  if (!gl) return;
+  const r = canvas.getBoundingClientRect();
+  if (r.width > 0 && r.height > 0) {
+    canvas.width = Math.round(r.width * devicePixelRatio);
+    canvas.height = Math.round(r.height * devicePixelRatio);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+}
+window.addEventListener("resize", resizeCanvas);
+
+function uploadPoints(positions, colors, statusMsg) {
+  if (!gl || !prog) return;
+  // Release previous WebGL VAO and VBOs to prevent GPU memory leaks on asset switches
+  if (vao) { gl.deleteVertexArray(vao); vao = null; }
+  if (posBuf) { gl.deleteBuffer(posBuf); posBuf = null; }
+  if (colBuf) { gl.deleteBuffer(colBuf); colBuf = null; }
+
+  // Normalize bounding cloud to unit radius centered at origin
+  const n = positions.length / 3;
+  let cx = 0, cy = 0, cz = 0;
+  for (let i = 0; i < n; i++) { cx += positions[i*3]; cy += positions[i*3+1]; cz += positions[i*3+2]; }
+  cx /= Math.max(1, n); cy /= Math.max(1, n); cz /= Math.max(1, n);
+  let r2sum = 0;
+  const normPos = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    const x = positions[i*3] - cx, y = positions[i*3+1] - cy, z = positions[i*3+2] - cz;
+    normPos[i*3] = x; normPos[i*3+1] = y; normPos[i*3+2] = z;
+    r2sum += x*x + y*y + z*z;
+  }
+  const scale = 1.0 / Math.max(1e-4, Math.sqrt(r2sum / Math.max(1, n)));
+  for (let i = 0; i < normPos.length; i++) normPos[i] *= scale;
+
+  vao = gl.createVertexArray();
+  gl.bindVertexArray(vao);
+  posBuf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, normPos, gl.STATIC_DRAW);
+  const locP = gl.getAttribLocation(prog, "aPos");
+  gl.enableVertexAttribArray(locP);
+  gl.vertexAttribPointer(locP, 3, gl.FLOAT, false, 0, 0);
+
+  colBuf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, colBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, colors, gl.STATIC_DRAW);
+  const locC = gl.getAttribLocation(prog, "aCol");
+  gl.enableVertexAttribArray(locC);
+  gl.vertexAttribPointer(locC, 4, gl.FLOAT, false, 0, 0);
+  gl.bindVertexArray(null);
+  gl.bindBuffer(gl.ARRAY_BUFFER, null);
+  numPts = n;
+  document.getElementById("viewerStatus").textContent = statusMsg;
+}
+
+function buildReferenceCaptureGeometry() {
+  // Interactive 3D reference scene illustrating the 3-ring orbit + helical spiral + holdout camera rings around a 12x12x10 cm box
+  const pos = [], col = [];
+  const push = (x, y, z, r, g, b, a) => { pos.push(x, y, z); col.push(r, g, b, a); };
+  // Textured burlap box wireframe/surface points
+  for (let u = -0.3; u <= 0.3; u += 0.025) {
+    for (let v = -0.3; v <= 0.3; v += 0.025) {
+      const n = 0.06 * Math.sin(u * 40) * Math.cos(v * 40);
+      push(u, 0.25, v, 0.72 + n, 0.56 + n, 0.35 + n, 0.95);
+      push(u, v * 0.83, 0.3, 0.68 + n, 0.52 + n, 0.32 + n, 0.95);
+      push(u, v * 0.83, -0.3, 0.64 + n, 0.48 + n, 0.29 + n, 0.95);
+      push(0.3, v * 0.83, u, 0.66 + n, 0.50 + n, 0.31 + n, 0.95);
+      push(-0.3, v * 0.83, u, 0.66 + n, 0.50 + n, 0.31 + n, 0.95);
+    }
+  }
+  // 3-ring orbit cameras (blue)
+  [18, 42, 66].forEach(elDeg => {
+    const el = elDeg * Math.PI / 180;
+    for (let k = 0; k < 27; k++) {
+      const az = (k / 27) * Math.PI * 2;
+      push(1.25 * Math.cos(el) * Math.cos(az), 1.25 * Math.sin(el), 1.25 * Math.cos(el) * Math.sin(az), 0.22, 0.74, 0.97, 0.95);
+    }
+  });
+  // Helical spiral cameras (green)
+  for (let k = 0; k < 80; k++) {
+    const t = k / 80;
+    const az = t * Math.PI * 6;
+    const el = (12 + 56 * t) * Math.PI / 180;
+    push(1.32 * Math.cos(el) * Math.cos(az), 1.32 * Math.sin(el), 1.32 * Math.cos(el) * Math.sin(az), 0.29, 0.87, 0.50, 0.95);
+  }
+  // Independent holdout cameras (amber/red)
+  for (let k = 0; k < 27; k++) {
+    const az = (k / 27) * Math.PI * 2 + 0.12;
+    const el = (31 + 6 * Math.sin(k * 1.7)) * Math.PI / 180;
+    push(1.18 * Math.cos(el) * Math.cos(az), 1.18 * Math.sin(el), 1.18 * Math.cos(el) * Math.sin(az), 0.97, 0.44, 0.44, 0.98);
+  }
+  uploadPoints(new Float32Array(pos), new Float32Array(col), "Reference Capture Protocol Preview (Blue=Orbit, Green=Spiral, Red=Holdout) — Drop .splat/.ply to inspect 3DGS");
+}
+
+function parseSplatBuffer(buf, name) {
+  const n = Math.floor(buf.byteLength / 32);
+  if (n <= 0) throw new Error("Empty .splat file");
+  const dv = new DataView(buf);
+  const pos = new Float32Array(n * 3);
+  const col = new Float32Array(n * 4);
+  for (let i = 0; i < n; i++) {
+    const off = i * 32;
+    pos[i*3] = dv.getFloat32(off, true);
+    pos[i*3+1] = -dv.getFloat32(off + 4, true);
+    pos[i*3+2] = -dv.getFloat32(off + 8, true);
+    col[i*4] = dv.getUint8(off + 24) / 255.0;
+    col[i*4+1] = dv.getUint8(off + 25) / 255.0;
+    col[i*4+2] = dv.getUint8(off + 26) / 255.0;
+    col[i*4+3] = dv.getUint8(off + 27) / 255.0;
+  }
+  uploadPoints(pos, col, `Loaded ${name} (${n.toLocaleString()} Gaussians)`);
+}
+
+function findPlyHeaderEnd(bytes) {
+  const markers = [
+    new TextEncoder().encode("end_header\r\n"),
+    new TextEncoder().encode("end_header\n"),
+  ];
+  const limit = Math.min(bytes.length, 65536);
+  for (let i = 0; i < limit; i++) {
+    if (i > 0 && bytes[i - 1] !== 10) continue;
+    for (const marker of markers) {
+      if (i + marker.length > bytes.length) continue;
+      let ok = true;
+      for (let j = 0; j < marker.length; j++) {
+        if (bytes[i + j] !== marker[j]) { ok = false; break; }
+      }
+      if (ok) return i + marker.length;
+    }
+  }
+  return -1;
+}
+
+function parseBinaryPlyBuffer(buf, name) {
+  const bytes = new Uint8Array(buf);
+  const headerEnd = findPlyHeaderEnd(bytes);
+  if (headerEnd < 0) throw new Error("Invalid PLY header");
+  const header = new TextDecoder().decode(bytes.slice(0, headerEnd));
+  const lines = header.split(/\r?\n/);
+  let vCount = 0, inVert = false;
+  const props = [];
+  const sizes = { char: 1, uchar: 1, int8: 1, uint8: 1, short: 2, ushort: 2, int: 4, uint: 4, float: 4, float32: 4, double: 8 };
+  for (const l of lines) {
+    const t = l.trim().split(/\s+/);
+    if (t[0] === "element") { inVert = t[1] === "vertex"; if (inVert) vCount = parseInt(t[2], 10); }
+    else if (t[0] === "property" && inVert) props.push({ type: t[1], name: t[2], size: sizes[t[1]] || 4 });
+  }
+  let stride = 0; const offsets = {};
+  for (const p of props) { offsets[p.name] = { off: stride, type: p.type }; stride += p.size; }
+  const dv = new DataView(buf, headerEnd);
+  const step = Math.max(1, Math.floor(vCount / 250000));
+  const outN = Math.ceil(vCount / step);
+  const pos = new Float32Array(outN * 3), col = new Float32Array(outN * 4);
+  const C0 = 0.28209479177387814;
+  let k = 0;
+  for (let i = 0; i < vCount; i += step) {
+    const base = i * stride;
+    pos[k*3] = dv.getFloat32(base + offsets.x.off, true);
+    pos[k*3+1] = -dv.getFloat32(base + offsets.y.off, true);
+    pos[k*3+2] = -dv.getFloat32(base + offsets.z.off, true);
+    if (offsets.f_dc_0) {
+      col[k*4] = Math.min(1, Math.max(0, 0.5 + C0 * dv.getFloat32(base + offsets.f_dc_0.off, true)));
+      col[k*4+1] = Math.min(1, Math.max(0, 0.5 + C0 * dv.getFloat32(base + offsets.f_dc_1.off, true)));
+      col[k*4+2] = Math.min(1, Math.max(0, 0.5 + C0 * dv.getFloat32(base + offsets.f_dc_2.off, true)));
+    } else if (offsets.red) {
+      col[k*4] = dv.getUint8(base + offsets.red.off) / 255;
+      col[k*4+1] = dv.getUint8(base + offsets.green.off) / 255;
+      col[k*4+2] = dv.getUint8(base + offsets.blue.off) / 255;
+    } else { col[k*4] = 0.8; col[k*4+1] = 0.8; col[k*4+2] = 0.8; }
+    col[k*4+3] = offsets.opacity ? 1 / (1 + Math.exp(-dv.getFloat32(base + offsets.opacity.off, true))) : 0.95;
+    k++;
+  }
+  uploadPoints(pos, col, `Loaded ${name} (${outN.toLocaleString()} / ${vCount.toLocaleString()} Gaussians)`);
+}
+
+function loadBufferAsset(buf, name) {
+  try {
+    if (name.toLowerCase().endsWith(".splat")) parseSplatBuffer(buf, name);
+    else parseBinaryPlyBuffer(buf, name);
+  } catch (err) {
+    document.getElementById("viewerStatus").textContent = "Load error: " + err.message;
+  }
+}
+
+function mat4Mul(a, b) {
+  const o = new Float32Array(16);
+  for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++)
+    o[c*4+r] = a[r]*b[c*4] + a[4+r]*b[c*4+1] + a[8+r]*b[c*4+2] + a[12+r]*b[c*4+3];
+  return o;
+}
+function perspective(fov, aspect, near, far) {
+  const f = 1 / Math.tan(fov / 2), o = new Float32Array(16);
+  o[0] = f / aspect; o[5] = f; o[10] = (far + near) / (near - far); o[11] = -1; o[14] = (2 * far * near) / (near - far);
+  return o;
+}
+function lookAt(eye, target, up) {
+  const norm = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); };
+  const cross = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+  const dot = (a, b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const z = norm([eye[0]-target[0], eye[1]-target[1], eye[2]-target[2]]);
+  const x = norm(cross(up, z));
+  const y = cross(z, x);
+  return new Float32Array([
+    x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0,
+    -dot(x, eye), -dot(y, eye), -dot(z, eye), 1
+  ]);
+}
+
+function drawLoop() {
+  if (gl && prog && vao && numPts > 0) {
+    if (autoSpin && !dragging) camYaw += 0.006;
+    gl.clearColor(0.01, 0.024, 0.09, 1.0);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.useProgram(prog);
+    const eye = [
+      camDist * Math.cos(camPitch) * Math.cos(camYaw),
+      camDist * Math.sin(camPitch),
+      camDist * Math.cos(camPitch) * Math.sin(camYaw),
+    ];
+    const mvp = mat4Mul(perspective(0.85, canvas.width / Math.max(1, canvas.height), 0.05, 50.0), lookAt(eye, [0, 0, 0], [0, 1, 0]));
+    gl.uniformMatrix4fv(gl.getUniformLocation(prog, "uMVP"), false, mvp);
+    gl.uniform1f(gl.getUniformLocation(prog, "uPtSize"), pointSize * devicePixelRatio);
+    gl.uniform1f(gl.getUniformLocation(prog, "uAlpha"), alphaScale);
+    gl.bindVertexArray(vao);
+    gl.drawArrays(gl.POINTS, 0, numPts);
+  }
+  requestAnimationFrame(drawLoop);
+}
+
+canvas.addEventListener("mousedown", e => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
+window.addEventListener("mouseup", () => { dragging = false; });
+window.addEventListener("mousemove", e => {
+  if (!dragging) return;
+  camYaw += (e.clientX - lastX) * 0.008;
+  camPitch = Math.max(-1.45, Math.min(1.45, camPitch + (e.clientY - lastY) * 0.008));
+  lastX = e.clientX; lastY = e.clientY;
+});
+canvas.addEventListener("wheel", e => { e.preventDefault(); camDist = Math.max(0.6, Math.min(8.0, camDist + e.deltaY * 0.002)); }, { passive: false });
+document.getElementById("rngPtSize").addEventListener("input", e => { pointSize = Number(e.target.value); document.getElementById("lblPtSize").textContent = pointSize.toFixed(1); });
+document.getElementById("rngAlpha").addEventListener("input", e => { alphaScale = Number(e.target.value); document.getElementById("lblAlpha").textContent = alphaScale.toFixed(2); });
+document.getElementById("btnAutoSpin").addEventListener("click", e => { autoSpin = !autoSpin; e.target.textContent = `Toggle Auto-Turntable: ${autoSpin ? "ON" : "OFF"}`; });
+document.getElementById("btnResetCam").addEventListener("click", () => { camYaw = 0.65; camPitch = 0.42; camDist = 2.6; });
+
+const dz = document.getElementById("dropzone");
+dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("dragover"); });
+dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+dz.addEventListener("drop", async e => {
+  e.preventDefault(); dz.classList.remove("dragover");
+  const f = e.dataTransfer.files[0];
+  if (f) loadBufferAsset(await f.arrayBuffer(), f.name);
+});
+document.getElementById("fileInput3d").addEventListener("change", async e => {
+  const f = e.target.files[0];
+  if (f) loadBufferAsset(await f.arrayBuffer(), f.name);
+});
+
+function populateAssets3d() {
+  const sel = document.getElementById("selAsset3d");
+  const opts = [`<option value="__preview__">Built-in Capture Protocol 3D Preview</option>`]
+    .concat((MANIFEST.assets_3d || []).map(a => `<option value="${a.url}">${a.name} (${a.size_mb} MB)</option>`));
+  sel.innerHTML = opts.join("");
+  sel.addEventListener("change", async () => {
+    if (sel.value === "__preview__") { buildReferenceCaptureGeometry(); return; }
+    document.getElementById("viewerStatus").textContent = "Fetching " + sel.value + "...";
+    const res = await fetch(sel.value);
+    loadBufferAsset(await res.arrayBuffer(), sel.value.split("/").pop());
+  });
+  if ((MANIFEST.assets_3d || []).length > 0) {
+    sel.value = MANIFEST.assets_3d[0].url;
+    sel.dispatchEvent(new Event("change"));
+  } else {
+    buildReferenceCaptureGeometry();
+  }
+}
+
+// --- Bootstrap ---
+(async function boot() {
+  initGL();
+  const res = await fetch("./manifest.json");
+  MANIFEST = await res.json();
+  populateCompareControls();
+  populateMedia();
+  populateTable();
+  populateAssets3d();
+})();
+</script>
+</body>
+</html>

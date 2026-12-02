@@ -4,7 +4,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-SCRIPTS_DIR = Path("scripts")
+REPO_ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = REPO_ROOT / "scripts"
 EMBED_NAMES = [
     "colmap_binary_utils.py",
     "audit_sfm_leakage.py",
@@ -859,8 +860,8 @@ cells = [
             "    img_ids = [int(r[0]) for r in img_rows]\n",
             "\n",
             "    def _session_of(name: str) -> str:\n",
-            "        # Session 1 (Nov 06 warm lamps): orbit, blur_moderate, blur_heavy\n",
-            "        # Session 2 (Nov 11 cool daylight): spiral, holdout\n",
+            "        # Session 1 (Nov 06 evening, locked 5500 K WB): orbit, blur_moderate, blur_heavy\n",
+            "        # Session 2 (Nov 11 afternoon, locked 5500 K WB): spiral, holdout\n",
             "        return \"S2\" if (name.startswith(\"spiral_\") or name.startswith(\"holdout_\")) else \"S1\"\n",
             "\n",
             "    def _cond_of(name: str) -> str:\n",
@@ -1747,7 +1748,7 @@ nb = {
     "nbformat_minor": 0,
 }
 
-out_path = Path("notebooks/cv3d_professor_feedback_verification.ipynb")
+out_path = REPO_ROOT / "notebooks" / "cv3d_professor_feedback_verification.ipynb"
 out_path.parent.mkdir(parents=True, exist_ok=True)
 out_path.write_text(json.dumps(nb, indent=2), encoding="utf-8")
 print(f"Generated {out_path.resolve()} ({len(cells)} cells)")

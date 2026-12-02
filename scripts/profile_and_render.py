@@ -1,4 +1,10 @@
-"""Profile Nerfstudio checkpoints (VRAM, FPS, parameter/Gaussian counts) and export aligned renders."""
+"""Profile Nerfstudio checkpoints (VRAM, FPS, parameter/Gaussian counts) and export aligned renders.
+
+Computes foreground-only PSNR, masked full-frame PSNR, unmasked raw PSNR, tight
+bounding-box cropped SSIM (+/-10 px), full-frame masked AlexNet LPIPS, AND tight
+bounding-box cropped AlexNet LPIPS (plus foreground area fraction) so full-frame
+black-background LPIPS dilution is explicitly quantified.
+"""
 from __future__ import annotations
 
 import os
@@ -9,24 +15,22 @@ import argparse
 import json
 import time
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Tuple
 
 import cv2
 import numpy as np
 import torch
 import yaml
 
-_orig_torch_load = torch.load
+if not getattr(torch.load, "_cv3d_patched", False):
+    _orig_torch_load = torch.load
 
+    def _safe_torch_load(*args, **kwargs):
+        kwargs.setdefault("weights_only", False)
+        return _orig_torch_load(*args, **kwargs)
 
-def _safe_torch_load(*args, **kwargs):
-    kwargs.setdefault("weights_only", False)
-    return _orig_torch_load(*args, **kwargs)
-
-
-torch.load = _safe_torch_load
-
-from nerfstudio.utils.eval_utils import eval_setup  # noqa: E402
+    _safe_torch_load._cv3d_patched = True  # type: ignore[attr-defined]
+    torch.load = _safe_torch_load
 
 
 def calculate_psnr(img1: torch.Tensor, img2: torch.Tensor, mask: torch.Tensor | None = None) -> float:
@@ -47,7 +51,66 @@ def calculate_ssim(img1: np.ndarray, img2: np.ndarray) -> float:
     """Compute RGB SSIM on uint8 [0, 255] arrays."""
     from skimage.metrics import structural_similarity as ssim
 
-    return float(ssim(img1, img2, channel_axis=2, data_range=255))
+    h, w = img1.shape[:2]
+    min_side = min(h, w)
+    win_size = 7 if min_side >= 7 else (min_side if min_side % 2 == 1 else max(3, min_side - 1))
+    return float(ssim(img1, img2, channel_axis=2, data_range=255, win_size=win_size))
+
+
+def compute_fg_bbox(mask_bool: np.ndarray, pad: int = 10, min_size: int = 0) -> Tuple[int, int, int, int]:
+    """Compute (y0, y1, x0, x1) foreground bounding box with +/-pad pixels and optional minimum side."""
+    h, w = mask_bool.shape[:2]
+    y_idx, x_idx = np.where(mask_bool)
+    if len(y_idx) == 0:
+        return 0, h, 0, w
+    y0 = max(0, int(y_idx.min()) - pad)
+    y1 = min(h, int(y_idx.max()) + 1 + pad)
+    x0 = max(0, int(x_idx.min()) - pad)
+    x1 = min(w, int(x_idx.max()) + 1 + pad)
+
+    if min_size > 0:
+        if (y1 - y0) < min_size and h >= min_size:
+            deficit = min_size - (y1 - y0)
+            y0 = max(0, y0 - deficit // 2)
+            y1 = min(h, y0 + min_size)
+            y0 = max(0, y1 - min_size)
+        if (x1 - x0) < min_size and w >= min_size:
+            deficit = min_size - (x1 - x0)
+            x0 = max(0, x0 - deficit // 2)
+            x1 = min(w, x0 + min_size)
+            x0 = max(0, x1 - min_size)
+    return y0, y1, x0, x1
+
+
+def _pad_to_min_side(tensor: torch.Tensor, min_side: int) -> torch.Tensor:
+    """Pad an [N, C, H, W] tensor on [-1, 1] with -1.0 (black) so H, W >= min_side."""
+    h, w = int(tensor.shape[2]), int(tensor.shape[3])
+    if h >= min_side and w >= min_side:
+        return tensor
+    return torch.nn.functional.pad(
+        tensor, (0, max(0, min_side - w), 0, max(0, min_side - h)), value=-1.0
+    )
+
+
+def compute_lpips_pair(
+    lpips_fn: Any,
+    pred_masked: torch.Tensor,
+    gt_masked: torch.Tensor,
+    bbox: Tuple[int, int, int, int],
+    min_alex_side: int = 64,
+) -> Tuple[float, float]:
+    """Compute (full_frame_lpips, bbox_cropped_lpips) from [H, W, 3] float tensors in [0, 1]."""
+    p_full = (pred_masked.clamp(0, 1).permute(2, 0, 1).unsqueeze(0) * 2.0) - 1.0
+    g_full = (gt_masked.clamp(0, 1).permute(2, 0, 1).unsqueeze(0) * 2.0) - 1.0
+    full_val = float(
+        lpips_fn(_pad_to_min_side(p_full, min_alex_side), _pad_to_min_side(g_full, min_alex_side)).item()
+    )
+
+    y0, y1, x0, x1 = bbox
+    p_crop = _pad_to_min_side(p_full[:, :, y0:y1, x0:x1], min_alex_side)
+    g_crop = _pad_to_min_side(g_full[:, :, y0:y1, x0:x1], min_alex_side)
+    crop_val = float(lpips_fn(p_crop, g_crop).item())
+    return full_val, crop_val
 
 
 def _extract_model_complexity(pipeline: Any) -> Dict[str, Any]:
@@ -126,6 +189,8 @@ def _build_config_patcher(
 
 
 def main() -> None:
+    from nerfstudio.utils.eval_utils import eval_setup
+
     parser = argparse.ArgumentParser(
         description="Profile Nerfstudio checkpoint (FPS, VRAM, params/Gaussians) and save aligned renders."
     )
@@ -193,7 +258,8 @@ def main() -> None:
     render_dir = args.render_dir or (args.config.parent / "profile_renders")
     render_dir.mkdir(parents=True, exist_ok=True)
 
-    fg_psnrs, masked_psnrs, unmasked_psnrs, ssims, lpips_vals, render_times = [], [], [], [], [], []
+    fg_psnrs, masked_psnrs, unmasked_psnrs, ssims = [], [], [], []
+    lpips_vals, cropped_lpips_vals, fg_area_fracs, render_times = [], [], [], []
     per_frame: List[Dict[str, Any]] = []
     eval_h, eval_w = None, None
 
@@ -261,22 +327,23 @@ def main() -> None:
 
             pred_np = (pred_masked.clamp(0, 1).cpu().numpy() * 255).astype(np.uint8)
             gt_np = (gt_masked.clamp(0, 1).cpu().numpy() * 255).astype(np.uint8)
-            mask_np = (mask_bool.squeeze().cpu().numpy().astype(np.uint8)) * 255
+            mask_bool_np = mask_bool.squeeze().cpu().numpy().astype(bool)
+            mask_np = mask_bool_np.astype(np.uint8) * 255
+            fg_area = float(mask_bool_np.mean())
+            fg_area_fracs.append(fg_area)
 
-            y_idx, x_idx = np.where(mask_np > 0)
-            if len(y_idx) > 0:
-                y0, y1 = max(0, int(y_idx.min()) - 10), min(mask_np.shape[0], int(y_idx.max()) + 10)
-                x0, x1 = max(0, int(x_idx.min()) - 10), min(mask_np.shape[1], int(x_idx.max()) + 10)
-                ssim_val = calculate_ssim(pred_np[y0:y1, x0:x1], gt_np[y0:y1, x0:x1])
-            else:
-                ssim_val = calculate_ssim(pred_np, gt_np)
+            y0, y1, x0, x1 = compute_fg_bbox(mask_bool_np, pad=10, min_size=0)
+            ssim_val = calculate_ssim(pred_np[y0:y1, x0:x1], gt_np[y0:y1, x0:x1])
 
             lpips_val = None
+            cropped_lpips_val = None
             if lpips_fn is not None:
-                p_t = (pred_masked.clamp(0, 1).permute(2, 0, 1).unsqueeze(0) * 2.0) - 1.0
-                g_t = (gt_masked.clamp(0, 1).permute(2, 0, 1).unsqueeze(0) * 2.0) - 1.0
-                lpips_val = float(lpips_fn(p_t, g_t).item())
+                lpips_bbox = compute_fg_bbox(mask_bool_np, pad=10, min_size=64)
+                lpips_val, cropped_lpips_val = compute_lpips_pair(
+                    lpips_fn, pred_masked, gt_masked, lpips_bbox
+                )
                 lpips_vals.append(lpips_val)
+                cropped_lpips_vals.append(cropped_lpips_val)
 
             fg_psnrs.append(fg_psnr)
             masked_psnrs.append(masked_full_psnr)
@@ -296,6 +363,8 @@ def main() -> None:
                     "unmasked_psnr": round(unmasked_psnr, 4),
                     "ssim": round(ssim_val, 4),
                     "lpips": round(lpips_val, 4) if lpips_val is not None else None,
+                    "cropped_lpips": round(cropped_lpips_val, 4) if cropped_lpips_val is not None else None,
+                    "fg_area_fraction": round(fg_area, 4),
                     "render_sec": round(dt, 5),
                 }
             )
@@ -329,6 +398,8 @@ def main() -> None:
             "unmasked_raw_psnr_mean": round(float(np.mean(unmasked_psnrs)), 2),
             "ssim_mean": round(float(np.mean(ssims)), 4),
             "lpips_mean": round(float(np.mean(lpips_vals)), 4) if lpips_vals else None,
+            "cropped_lpips_mean": round(float(np.mean(cropped_lpips_vals)), 4) if cropped_lpips_vals else None,
+            "fg_area_fraction_mean": round(float(np.mean(fg_area_fracs)), 4) if fg_area_fracs else None,
             "render_fps": fps,
             "ms_per_frame": round(mean_render_sec * 1000.0, 2),
         },
@@ -352,6 +423,7 @@ def main() -> None:
     out_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(
         f"FG PSNR={summary['metrics']['foreground_only_psnr_mean']} dB | "
+        f"LPIPS(full/crop)={summary['metrics']['lpips_mean']}/{summary['metrics']['cropped_lpips_mean']} | "
         f"FPS={fps} | Eval VRAM={peak_alloc_mb} MB | "
         f"Gaussians={complexity['num_gaussians']} | Params={complexity['num_parameters']:,}"
     )

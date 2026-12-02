@@ -1,0 +1,15 @@
+object_id,experiment,num_rendered_frames,fg_psnr_27v_mean,fg_area_pct,bg_area_pct,unmasked_bg_nonblack_pct,unmasked_bg_grad_mean,unmasked_bg_psnr_vs_gt
+book_stack_1,blur_heavy_100,6,19.27,28.99,71.01,99.46,43.29,12.8
+book_stack_1,blur_moderate_100,6,19.88,28.99,71.01,99.54,42.64,12.05
+book_stack_1,orbit_025,6,10.25,28.99,71.01,99.81,36.62,10.76
+book_stack_1,orbit_050,6,10.82,28.99,71.01,99.87,35.73,10.42
+book_stack_1,orbit_100,6,20.02,28.99,71.01,99.88,45.49,13.28
+book_stack_1,spiral_100,6,20.34,28.99,71.01,99.91,49.0,12.96
+box_1,blur_heavy_100,6,17.69,22.84,77.16,99.62,20.05,11.89
+box_1,blur_moderate_100,6,21.12,22.84,77.16,98.99,26.76,12.46
+box_1,orbit_025,6,11.75,22.84,77.16,99.35,45.78,10.85
+box_1,orbit_050,6,11.04,22.84,77.16,99.4,45.2,10.72
+box_1,orbit_100,6,18.61,22.84,77.16,99.84,31.78,11.67
+box_1,spiral_100,6,20.99,22.84,77.16,99.9,28.71,12.32
+shoe_1,blur_heavy_100,6,15.98,27.79,72.21,98.25,47.95,11.5
+shoe_1,blur_moderate_100,6,18.27,27.79,72.21,99.11,45.82,12.19

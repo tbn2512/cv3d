@@ -1,0 +1,2 @@
+object_id,protocol,method,wall_clock_sec,fg_psnr,ssim,lpips_full,lpips_cropped,render_fps
+box_1,train_only_colmap,nerfacto_no_app,582.92,16.5,0.59,0.1216,0.4031,0.21

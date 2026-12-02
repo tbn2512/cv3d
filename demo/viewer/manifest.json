@@ -1,0 +1,1884 @@
+{
+  "project": "From Photos to 3D: An Empirical Benchmark of Nerfacto and 3D Gaussian Splatting Under Casual Smartphone Capture",
+  "comparisons": [
+    {
+      "object_id": "book_stack_1",
+      "experiment": "blur_heavy_100",
+      "summary": {
+        "foreground_only_psnr_mean": 19.27,
+        "masked_full_psnr_mean": 24.68,
+        "unmasked_raw_psnr_mean": 13.82,
+        "ssim_mean": 0.7663,
+        "lpips_mean": 0.0968,
+        "render_fps": 0.22,
+        "ms_per_frame": 4604.45
+      },
+      "frames": [
+        {
+          "frame_idx": 0,
+          "label": "f00",
+          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0000_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0000_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0000_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0000_pred_raw.png",
+          "fg_psnr": 21.1193,
+          "ssim": 0.7507,
+          "lpips": 0.0854
+        },
+        {
+          "frame_idx": 5,
+          "label": "f05",
+          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0005_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0005_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0005_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0005_pred_raw.png",
+          "fg_psnr": 22.1455,
+          "ssim": 0.8093,
+          "lpips": 0.0974
+        },
+        {
+          "frame_idx": 10,
+          "label": "f10",
+          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0010_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0010_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0010_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0010_pred_raw.png",
+          "fg_psnr": 19.1576,
+          "ssim": 0.829,
+          "lpips": 0.1063
+        },
+        {
+          "frame_idx": 15,
+          "label": "f15",
+          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0015_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0015_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0015_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0015_pred_raw.png",
+          "fg_psnr": 18.0992,
+          "ssim": 0.7329,
+          "lpips": 0.07
+        },
+        {
+          "frame_idx": 20,
+          "label": "f20",
+          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0020_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0020_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0020_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0020_pred_raw.png",
+          "fg_psnr": 17.1682,
+          "ssim": 0.8017,
+          "lpips": 0.0901
+        },
+        {
+          "frame_idx": 25,
+          "label": "f25",
+          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0025_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0025_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0025_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_heavy_100_nerfacto/frame_0025_pred_raw.png",
+          "fg_psnr": 22.4033,
+          "ssim": 0.7615,
+          "lpips": 0.084
+        }
+      ]
+    },
+    {
+      "object_id": "book_stack_1",
+      "experiment": "blur_moderate_100",
+      "summary": {
+        "foreground_only_psnr_mean": 19.88,
+        "masked_full_psnr_mean": 25.29,
+        "unmasked_raw_psnr_mean": 13.26,
+        "ssim_mean": 0.7859,
+        "lpips_mean": 0.0906,
+        "render_fps": 0.22,
+        "ms_per_frame": 4608.8
+      },
+      "frames": [
+        {
+          "frame_idx": 0,
+          "label": "f00",
+          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0000_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0000_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0000_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0000_pred_raw.png",
+          "fg_psnr": 21.1287,
+          "ssim": 0.7592,
+          "lpips": 0.0727
+        },
+        {
+          "frame_idx": 5,
+          "label": "f05",
+          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0005_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0005_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0005_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0005_pred_raw.png",
+          "fg_psnr": 21.8575,
+          "ssim": 0.8188,
+          "lpips": 0.0922
+        },
+        {
+          "frame_idx": 10,
+          "label": "f10",
+          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0010_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0010_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0010_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0010_pred_raw.png",
+          "fg_psnr": 19.0491,
+          "ssim": 0.813,
+          "lpips": 0.1166
+        },
+        {
+          "frame_idx": 15,
+          "label": "f15",
+          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0015_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0015_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0015_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0015_pred_raw.png",
+          "fg_psnr": 20.0198,
+          "ssim": 0.7752,
+          "lpips": 0.061
+        },
+        {
+          "frame_idx": 20,
+          "label": "f20",
+          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0020_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0020_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0020_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0020_pred_raw.png",
+          "fg_psnr": 17.2024,
+          "ssim": 0.7868,
+          "lpips": 0.1016
+        },
+        {
+          "frame_idx": 25,
+          "label": "f25",
+          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0025_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0025_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0025_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/blur_moderate_100_nerfacto/frame_0025_pred_raw.png",
+          "fg_psnr": 21.9632,
+          "ssim": 0.7543,
+          "lpips": 0.0884
+        }
+      ]
+    },
+    {
+      "object_id": "book_stack_1",
+      "experiment": "orbit_025",
+      "summary": {
+        "foreground_only_psnr_mean": 10.25,
+        "masked_full_psnr_mean": 15.66,
+        "unmasked_raw_psnr_mean": 10.55,
+        "ssim_mean": 0.5216,
+        "lpips_mean": 0.2183,
+        "render_fps": 0.22,
+        "ms_per_frame": 4587.14
+      },
+      "frames": [
+        {
+          "frame_idx": 0,
+          "label": "f00",
+          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0000_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0000_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0000_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0000_pred_raw.png",
+          "fg_psnr": 10.586,
+          "ssim": 0.5392,
+          "lpips": 0.197
+        },
+        {
+          "frame_idx": 5,
+          "label": "f05",
+          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0005_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0005_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0005_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0005_pred_raw.png",
+          "fg_psnr": 11.7785,
+          "ssim": 0.5853,
+          "lpips": 0.2298
+        },
+        {
+          "frame_idx": 10,
+          "label": "f10",
+          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0010_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0010_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0010_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0010_pred_raw.png",
+          "fg_psnr": 7.9123,
+          "ssim": 0.5156,
+          "lpips": 0.2687
+        },
+        {
+          "frame_idx": 15,
+          "label": "f15",
+          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0015_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0015_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0015_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0015_pred_raw.png",
+          "fg_psnr": 9.8837,
+          "ssim": 0.4002,
+          "lpips": 0.2081
+        },
+        {
+          "frame_idx": 20,
+          "label": "f20",
+          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0020_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0020_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0020_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0020_pred_raw.png",
+          "fg_psnr": 8.5005,
+          "ssim": 0.5166,
+          "lpips": 0.2291
+        },
+        {
+          "frame_idx": 25,
+          "label": "f25",
+          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0025_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0025_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0025_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_025_nerfacto/frame_0025_pred_raw.png",
+          "fg_psnr": 10.8343,
+          "ssim": 0.5682,
+          "lpips": 0.1847
+        }
+      ]
+    },
+    {
+      "object_id": "book_stack_1",
+      "experiment": "orbit_050",
+      "summary": {
+        "foreground_only_psnr_mean": 10.82,
+        "masked_full_psnr_mean": 16.24,
+        "unmasked_raw_psnr_mean": 10.32,
+        "ssim_mean": 0.5351,
+        "lpips_mean": 0.2165,
+        "render_fps": 0.22,
+        "ms_per_frame": 4600.36
+      },
+      "frames": [
+        {
+          "frame_idx": 0,
+          "label": "f00",
+          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0000_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0000_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0000_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0000_pred_raw.png",
+          "fg_psnr": 11.5277,
+          "ssim": 0.5643,
+          "lpips": 0.2159
+        },
+        {
+          "frame_idx": 5,
+          "label": "f05",
+          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0005_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0005_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0005_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0005_pred_raw.png",
+          "fg_psnr": 12.5593,
+          "ssim": 0.5979,
+          "lpips": 0.2281
+        },
+        {
+          "frame_idx": 10,
+          "label": "f10",
+          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0010_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0010_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0010_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0010_pred_raw.png",
+          "fg_psnr": 11.3034,
+          "ssim": 0.6006,
+          "lpips": 0.217
+        },
+        {
+          "frame_idx": 15,
+          "label": "f15",
+          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0015_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0015_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0015_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0015_pred_raw.png",
+          "fg_psnr": 9.9978,
+          "ssim": 0.3755,
+          "lpips": 0.2153
+        },
+        {
+          "frame_idx": 20,
+          "label": "f20",
+          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0020_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0020_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0020_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0020_pred_raw.png",
+          "fg_psnr": 9.4967,
+          "ssim": 0.5579,
+          "lpips": 0.2119
+        },
+        {
+          "frame_idx": 25,
+          "label": "f25",
+          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0025_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0025_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0025_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_050_nerfacto/frame_0025_pred_raw.png",
+          "fg_psnr": 10.7511,
+          "ssim": 0.5523,
+          "lpips": 0.1917
+        }
+      ]
+    },
+    {
+      "object_id": "book_stack_1",
+      "experiment": "orbit_100",
+      "summary": {
+        "foreground_only_psnr_mean": 20.02,
+        "masked_full_psnr_mean": 25.43,
+        "unmasked_raw_psnr_mean": 14.18,
+        "ssim_mean": 0.7898,
+        "lpips_mean": 0.0669,
+        "render_fps": 0.22,
+        "ms_per_frame": 4616.49
+      },
+      "frames": [
+        {
+          "frame_idx": 0,
+          "label": "f00",
+          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0000_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0000_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0000_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0000_pred_raw.png",
+          "fg_psnr": 20.8048,
+          "ssim": 0.7413,
+          "lpips": 0.0554
+        },
+        {
+          "frame_idx": 5,
+          "label": "f05",
+          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0005_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0005_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0005_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0005_pred_raw.png",
+          "fg_psnr": 19.5591,
+          "ssim": 0.787,
+          "lpips": 0.0906
+        },
+        {
+          "frame_idx": 10,
+          "label": "f10",
+          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0010_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0010_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0010_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0010_pred_raw.png",
+          "fg_psnr": 19.598,
+          "ssim": 0.8203,
+          "lpips": 0.0961
+        },
+        {
+          "frame_idx": 15,
+          "label": "f15",
+          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0015_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0015_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0015_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0015_pred_raw.png",
+          "fg_psnr": 19.3917,
+          "ssim": 0.7673,
+          "lpips": 0.0435
+        },
+        {
+          "frame_idx": 20,
+          "label": "f20",
+          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0020_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0020_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0020_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0020_pred_raw.png",
+          "fg_psnr": 16.388,
+          "ssim": 0.7887,
+          "lpips": 0.0938
+        },
+        {
+          "frame_idx": 25,
+          "label": "f25",
+          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0025_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0025_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0025_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/orbit_100_nerfacto/frame_0025_pred_raw.png",
+          "fg_psnr": 19.54,
+          "ssim": 0.7693,
+          "lpips": 0.064
+        }
+      ]
+    },
+    {
+      "object_id": "book_stack_1",
+      "experiment": "spiral_100",
+      "summary": {
+        "foreground_only_psnr_mean": 20.34,
+        "masked_full_psnr_mean": 25.75,
+        "unmasked_raw_psnr_mean": 14.11,
+        "ssim_mean": 0.793,
+        "lpips_mean": 0.0757,
+        "render_fps": 0.22,
+        "ms_per_frame": 4612.86
+      },
+      "frames": [
+        {
+          "frame_idx": 0,
+          "label": "f00",
+          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0000_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0000_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0000_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0000_pred_raw.png",
+          "fg_psnr": 20.4203,
+          "ssim": 0.7501,
+          "lpips": 0.0674
+        },
+        {
+          "frame_idx": 5,
+          "label": "f05",
+          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0005_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0005_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0005_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0005_pred_raw.png",
+          "fg_psnr": 17.2575,
+          "ssim": 0.7471,
+          "lpips": 0.1363
+        },
+        {
+          "frame_idx": 10,
+          "label": "f10",
+          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0010_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0010_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0010_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0010_pred_raw.png",
+          "fg_psnr": 19.9493,
+          "ssim": 0.8454,
+          "lpips": 0.0803
+        },
+        {
+          "frame_idx": 15,
+          "label": "f15",
+          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0015_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0015_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0015_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0015_pred_raw.png",
+          "fg_psnr": 23.4773,
+          "ssim": 0.8717,
+          "lpips": 0.0275
+        },
+        {
+          "frame_idx": 20,
+          "label": "f20",
+          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0020_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0020_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0020_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0020_pred_raw.png",
+          "fg_psnr": 19.6926,
+          "ssim": 0.8075,
+          "lpips": 0.0726
+        },
+        {
+          "frame_idx": 25,
+          "label": "f25",
+          "gt_raw": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0025_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0025_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0025_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/book_stack_1/spiral_100_nerfacto/frame_0025_pred_raw.png",
+          "fg_psnr": 20.6531,
+          "ssim": 0.7431,
+          "lpips": 0.0684
+        }
+      ]
+    },
+    {
+      "object_id": "box_1",
+      "experiment": "blur_heavy_100",
+      "summary": {
+        "foreground_only_psnr_mean": 17.69,
+        "masked_full_psnr_mean": 24.29,
+        "unmasked_raw_psnr_mean": 12.48,
+        "ssim_mean": 0.601,
+        "lpips_mean": 0.1289,
+        "render_fps": 0.22,
+        "ms_per_frame": 4634.9
+      },
+      "frames": [
+        {
+          "frame_idx": 0,
+          "label": "f00",
+          "gt_raw": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0000_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0000_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0000_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0000_pred_raw.png",
+          "fg_psnr": 19.7348,
+          "ssim": 0.4577,
+          "lpips": 0.2048
+        },
+        {
+          "frame_idx": 5,
+          "label": "f05",
+          "gt_raw": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0005_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0005_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0005_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0005_pred_raw.png",
+          "fg_psnr": 20.039,
+          "ssim": 0.838,
+          "lpips": 0.06
+        },
+        {
+          "frame_idx": 10,
+          "label": "f10",
+          "gt_raw": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0010_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0010_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0010_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0010_pred_raw.png",
+          "fg_psnr": 21.4786,
+          "ssim": 0.7731,
+          "lpips": 0.1118
+        },
+        {
+          "frame_idx": 15,
+          "label": "f15",
+          "gt_raw": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0015_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0015_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0015_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0015_pred_raw.png",
+          "fg_psnr": 18.2065,
+          "ssim": 0.4863,
+          "lpips": 0.1127
+        },
+        {
+          "frame_idx": 20,
+          "label": "f20",
+          "gt_raw": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0020_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0020_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0020_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0020_pred_raw.png",
+          "fg_psnr": 18.1414,
+          "ssim": 0.3531,
+          "lpips": 0.1213
+        },
+        {
+          "frame_idx": 25,
+          "label": "f25",
+          "gt_raw": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0025_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0025_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0025_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/box_1/blur_heavy_100_nerfacto/frame_0025_pred_raw.png",
+          "fg_psnr": 13.3057,
+          "ssim": 0.54,
+          "lpips": 0.1985
+        }
+      ]
+    },
+    {
+      "object_id": "box_1",
+      "experiment": "blur_moderate_100",
+      "summary": {
+        "foreground_only_psnr_mean": 21.12,
+        "masked_full_psnr_mean": 27.71,
+        "unmasked_raw_psnr_mean": 13.02,
+        "ssim_mean": 0.6258,
+        "lpips_mean": 0.0992,
+        "render_fps": 0.22,
+        "ms_per_frame": 4624.87
+      },
+      "frames": [
+        {
+          "frame_idx": 0,
+          "label": "f00",
+          "gt_raw": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0000_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0000_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0000_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0000_pred_raw.png",
+          "fg_psnr": 20.4952,
+          "ssim": 0.5384,
+          "lpips": 0.1609
+        },
+        {
+          "frame_idx": 5,
+          "label": "f05",
+          "gt_raw": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0005_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0005_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0005_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0005_pred_raw.png",
+          "fg_psnr": 26.1537,
+          "ssim": 0.7444,
+          "lpips": 0.0513
+        },
+        {
+          "frame_idx": 10,
+          "label": "f10",
+          "gt_raw": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0010_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0010_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0010_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0010_pred_raw.png",
+          "fg_psnr": 27.2093,
+          "ssim": 0.8229,
+          "lpips": 0.0649
+        },
+        {
+          "frame_idx": 15,
+          "label": "f15",
+          "gt_raw": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0015_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0015_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0015_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0015_pred_raw.png",
+          "fg_psnr": 13.328,
+          "ssim": 0.4793,
+          "lpips": 0.1251
+        },
+        {
+          "frame_idx": 20,
+          "label": "f20",
+          "gt_raw": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0020_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0020_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0020_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0020_pred_raw.png",
+          "fg_psnr": 16.3904,
+          "ssim": 0.3511,
+          "lpips": 0.1212
+        },
+        {
+          "frame_idx": 25,
+          "label": "f25",
+          "gt_raw": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0025_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0025_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0025_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/box_1/blur_moderate_100_nerfacto/frame_0025_pred_raw.png",
+          "fg_psnr": 22.4285,
+          "ssim": 0.6349,
+          "lpips": 0.1273
+        }
+      ]
+    },
+    {
+      "object_id": "box_1",
+      "experiment": "orbit_025",
+      "summary": {
+        "foreground_only_psnr_mean": 11.75,
+        "masked_full_psnr_mean": 18.34,
+        "unmasked_raw_psnr_mean": 10.92,
+        "ssim_mean": 0.4382,
+        "lpips_mean": 0.1546,
+        "render_fps": 0.22,
+        "ms_per_frame": 4575.12
+      },
+      "frames": [
+        {
+          "frame_idx": 0,
+          "label": "f00",
+          "gt_raw": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0000_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0000_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0000_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0000_pred_raw.png",
+          "fg_psnr": 12.5668,
+          "ssim": 0.3111,
+          "lpips": 0.1833
+        },
+        {
+          "frame_idx": 5,
+          "label": "f05",
+          "gt_raw": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0005_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0005_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0005_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0005_pred_raw.png",
+          "fg_psnr": 9.6962,
+          "ssim": 0.555,
+          "lpips": 0.1339
+        },
+        {
+          "frame_idx": 10,
+          "label": "f10",
+          "gt_raw": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0010_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0010_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0010_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0010_pred_raw.png",
+          "fg_psnr": 13.6176,
+          "ssim": 0.5952,
+          "lpips": 0.1338
+        },
+        {
+          "frame_idx": 15,
+          "label": "f15",
+          "gt_raw": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0015_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0015_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0015_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0015_pred_raw.png",
+          "fg_psnr": 12.6711,
+          "ssim": 0.4204,
+          "lpips": 0.1464
+        },
+        {
+          "frame_idx": 20,
+          "label": "f20",
+          "gt_raw": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0020_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0020_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0020_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0020_pred_raw.png",
+          "fg_psnr": 9.6766,
+          "ssim": 0.2894,
+          "lpips": 0.1353
+        },
+        {
+          "frame_idx": 25,
+          "label": "f25",
+          "gt_raw": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0025_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0025_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0025_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/box_1/orbit_025_nerfacto/frame_0025_pred_raw.png",
+          "fg_psnr": 12.3882,
+          "ssim": 0.4135,
+          "lpips": 0.1901
+        }
+      ]
+    },
+    {
+      "object_id": "box_1",
+      "experiment": "orbit_050",
+      "summary": {
+        "foreground_only_psnr_mean": 11.04,
+        "masked_full_psnr_mean": 17.64,
+        "unmasked_raw_psnr_mean": 10.64,
+        "ssim_mean": 0.4448,
+        "lpips_mean": 0.1689,
+        "render_fps": 0.22,
+        "ms_per_frame": 4594.57
+      },
+      "frames": [
+        {
+          "frame_idx": 0,
+          "label": "f00",
+          "gt_raw": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0000_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0000_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0000_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0000_pred_raw.png",
+          "fg_psnr": 11.7719,
+          "ssim": 0.334,
+          "lpips": 0.2595
+        },
+        {
+          "frame_idx": 5,
+          "label": "f05",
+          "gt_raw": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0005_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0005_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0005_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0005_pred_raw.png",
+          "fg_psnr": 9.8687,
+          "ssim": 0.5547,
+          "lpips": 0.1445
+        },
+        {
+          "frame_idx": 10,
+          "label": "f10",
+          "gt_raw": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0010_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0010_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0010_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0010_pred_raw.png",
+          "fg_psnr": 14.2862,
+          "ssim": 0.6115,
+          "lpips": 0.149
+        },
+        {
+          "frame_idx": 15,
+          "label": "f15",
+          "gt_raw": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0015_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0015_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0015_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0015_pred_raw.png",
+          "fg_psnr": 12.3995,
+          "ssim": 0.4244,
+          "lpips": 0.1437
+        },
+        {
+          "frame_idx": 20,
+          "label": "f20",
+          "gt_raw": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0020_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0020_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0020_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0020_pred_raw.png",
+          "fg_psnr": 8.717,
+          "ssim": 0.2842,
+          "lpips": 0.1478
+        },
+        {
+          "frame_idx": 25,
+          "label": "f25",
+          "gt_raw": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0025_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0025_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0025_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/box_1/orbit_050_nerfacto/frame_0025_pred_raw.png",
+          "fg_psnr": 15.0586,
+          "ssim": 0.4528,
+          "lpips": 0.2021
+        }
+      ]
+    },
+    {
+      "object_id": "box_1",
+      "experiment": "orbit_100",
+      "summary": {
+        "foreground_only_psnr_mean": 18.61,
+        "masked_full_psnr_mean": 25.21,
+        "unmasked_raw_psnr_mean": 12.06,
+        "ssim_mean": 0.6218,
+        "lpips_mean": 0.1059,
+        "render_fps": 0.22,
+        "ms_per_frame": 4624.47
+      },
+      "frames": [
+        {
+          "frame_idx": 0,
+          "label": "f00",
+          "gt_raw": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0000_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0000_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0000_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0000_pred_raw.png",
+          "fg_psnr": 20.3335,
+          "ssim": 0.6261,
+          "lpips": 0.1139
+        },
+        {
+          "frame_idx": 5,
+          "label": "f05",
+          "gt_raw": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0005_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0005_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0005_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0005_pred_raw.png",
+          "fg_psnr": 24.299,
+          "ssim": 0.8017,
+          "lpips": 0.0516
+        },
+        {
+          "frame_idx": 10,
+          "label": "f10",
+          "gt_raw": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0010_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0010_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0010_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0010_pred_raw.png",
+          "fg_psnr": 22.1249,
+          "ssim": 0.8183,
+          "lpips": 0.0792
+        },
+        {
+          "frame_idx": 15,
+          "label": "f15",
+          "gt_raw": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0015_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0015_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0015_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0015_pred_raw.png",
+          "fg_psnr": 17.2288,
+          "ssim": 0.4854,
+          "lpips": 0.1163
+        },
+        {
+          "frame_idx": 20,
+          "label": "f20",
+          "gt_raw": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0020_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0020_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0020_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0020_pred_raw.png",
+          "fg_psnr": 10.2996,
+          "ssim": 0.3156,
+          "lpips": 0.1459
+        },
+        {
+          "frame_idx": 25,
+          "label": "f25",
+          "gt_raw": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0025_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0025_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0025_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/box_1/orbit_100_nerfacto/frame_0025_pred_raw.png",
+          "fg_psnr": 22.0566,
+          "ssim": 0.665,
+          "lpips": 0.1108
+        }
+      ]
+    },
+    {
+      "object_id": "box_1",
+      "experiment": "spiral_100",
+      "summary": {
+        "foreground_only_psnr_mean": 20.99,
+        "masked_full_psnr_mean": 27.58,
+        "unmasked_raw_psnr_mean": 12.9,
+        "ssim_mean": 0.6241,
+        "lpips_mean": 0.0896,
+        "render_fps": 0.22,
+        "ms_per_frame": 4618.57
+      },
+      "frames": [
+        {
+          "frame_idx": 0,
+          "label": "f00",
+          "gt_raw": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0000_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0000_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0000_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0000_pred_raw.png",
+          "fg_psnr": 15.1304,
+          "ssim": 0.4235,
+          "lpips": 0.2227
+        },
+        {
+          "frame_idx": 5,
+          "label": "f05",
+          "gt_raw": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0005_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0005_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0005_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0005_pred_raw.png",
+          "fg_psnr": 19.4723,
+          "ssim": 0.7132,
+          "lpips": 0.062
+        },
+        {
+          "frame_idx": 10,
+          "label": "f10",
+          "gt_raw": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0010_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0010_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0010_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0010_pred_raw.png",
+          "fg_psnr": 23.7925,
+          "ssim": 0.7273,
+          "lpips": 0.0683
+        },
+        {
+          "frame_idx": 15,
+          "label": "f15",
+          "gt_raw": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0015_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0015_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0015_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0015_pred_raw.png",
+          "fg_psnr": 17.7596,
+          "ssim": 0.537,
+          "lpips": 0.0952
+        },
+        {
+          "frame_idx": 20,
+          "label": "f20",
+          "gt_raw": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0020_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0020_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0020_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0020_pred_raw.png",
+          "fg_psnr": 19.731,
+          "ssim": 0.4538,
+          "lpips": 0.0731
+        },
+        {
+          "frame_idx": 25,
+          "label": "f25",
+          "gt_raw": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0025_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0025_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0025_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/box_1/spiral_100_nerfacto/frame_0025_pred_raw.png",
+          "fg_psnr": 14.76,
+          "ssim": 0.5356,
+          "lpips": 0.1926
+        }
+      ]
+    },
+    {
+      "object_id": "shoe_1",
+      "experiment": "blur_heavy_100",
+      "summary": {
+        "foreground_only_psnr_mean": 15.98,
+        "masked_full_psnr_mean": 21.62,
+        "unmasked_raw_psnr_mean": 12.42,
+        "ssim_mean": 0.7475,
+        "lpips_mean": 0.1461,
+        "render_fps": 0.71,
+        "ms_per_frame": 1404.93
+      },
+      "frames": [
+        {
+          "frame_idx": 0,
+          "label": "f00",
+          "gt_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0000_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0000_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0000_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0000_pred_raw.png",
+          "fg_psnr": 13.7492,
+          "ssim": 0.7603,
+          "lpips": 0.1536
+        },
+        {
+          "frame_idx": 5,
+          "label": "f05",
+          "gt_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0005_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0005_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0005_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0005_pred_raw.png",
+          "fg_psnr": 20.166,
+          "ssim": 0.8053,
+          "lpips": 0.0955
+        },
+        {
+          "frame_idx": 10,
+          "label": "f10",
+          "gt_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0010_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0010_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0010_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0010_pred_raw.png",
+          "fg_psnr": 17.0882,
+          "ssim": 0.7375,
+          "lpips": 0.1719
+        },
+        {
+          "frame_idx": 15,
+          "label": "f15",
+          "gt_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0015_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0015_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0015_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0015_pred_raw.png",
+          "fg_psnr": 13.7973,
+          "ssim": 0.8111,
+          "lpips": 0.1234
+        },
+        {
+          "frame_idx": 20,
+          "label": "f20",
+          "gt_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0020_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0020_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0020_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0020_pred_raw.png",
+          "fg_psnr": 15.0075,
+          "ssim": 0.7173,
+          "lpips": 0.1976
+        },
+        {
+          "frame_idx": 25,
+          "label": "f25",
+          "gt_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0025_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0025_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0025_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_heavy_100_nerfacto/frame_0025_pred_raw.png",
+          "fg_psnr": 17.1244,
+          "ssim": 0.7606,
+          "lpips": 0.1486
+        }
+      ]
+    },
+    {
+      "object_id": "shoe_1",
+      "experiment": "blur_moderate_100",
+      "summary": {
+        "foreground_only_psnr_mean": 18.27,
+        "masked_full_psnr_mean": 23.9,
+        "unmasked_raw_psnr_mean": 13.38,
+        "ssim_mean": 0.7833,
+        "lpips_mean": 0.1227,
+        "render_fps": 0.71,
+        "ms_per_frame": 1409.59
+      },
+      "frames": [
+        {
+          "frame_idx": 0,
+          "label": "f00",
+          "gt_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0000_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0000_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0000_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0000_pred_raw.png",
+          "fg_psnr": 13.773,
+          "ssim": 0.7374,
+          "lpips": 0.1612
+        },
+        {
+          "frame_idx": 5,
+          "label": "f05",
+          "gt_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0005_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0005_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0005_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0005_pred_raw.png",
+          "fg_psnr": 21.1055,
+          "ssim": 0.8382,
+          "lpips": 0.0767
+        },
+        {
+          "frame_idx": 10,
+          "label": "f10",
+          "gt_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0010_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0010_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0010_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0010_pred_raw.png",
+          "fg_psnr": 15.1396,
+          "ssim": 0.6914,
+          "lpips": 0.1819
+        },
+        {
+          "frame_idx": 15,
+          "label": "f15",
+          "gt_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0015_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0015_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0015_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0015_pred_raw.png",
+          "fg_psnr": 17.548,
+          "ssim": 0.8598,
+          "lpips": 0.0859
+        },
+        {
+          "frame_idx": 20,
+          "label": "f20",
+          "gt_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0020_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0020_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0020_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0020_pred_raw.png",
+          "fg_psnr": 16.934,
+          "ssim": 0.752,
+          "lpips": 0.156
+        },
+        {
+          "frame_idx": 25,
+          "label": "f25",
+          "gt_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0025_gt_raw.png",
+          "gt_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0025_gt_masked.png",
+          "pred_masked": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0025_pred_masked.png",
+          "pred_raw": "../../professor_feedback/renders_no_app/shoe_1/blur_moderate_100_nerfacto/frame_0025_pred_raw.png",
+          "fg_psnr": 14.9244,
+          "ssim": 0.7573,
+          "lpips": 0.1486
+        }
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "name": "Cv3D Benchmark Showcase",
+      "filename": "cv3d_benchmark_showcase.mp4",
+      "url": "../videos/cv3d_benchmark_showcase.mp4",
+      "gif_url": "../videos/cv3d_benchmark_showcase.gif",
+      "size_mb": 3.46
+    },
+    {
+      "name": "Nerfacto Billboard Trap Book Stack 1",
+      "filename": "nerfacto_billboard_trap_book_stack_1.mp4",
+      "url": "../videos/nerfacto_billboard_trap_book_stack_1.mp4",
+      "gif_url": "../videos/nerfacto_billboard_trap_book_stack_1.gif",
+      "size_mb": 4.36
+    },
+    {
+      "name": "Nerfacto Billboard Trap Box 1",
+      "filename": "nerfacto_billboard_trap_box_1.mp4",
+      "url": "../videos/nerfacto_billboard_trap_box_1.mp4",
+      "gif_url": "../videos/nerfacto_billboard_trap_box_1.gif",
+      "size_mb": 4.09
+    },
+    {
+      "name": "Turntable Box 1 Orbit 050 Unmasked",
+      "filename": "turntable_box_1_orbit_050_unmasked.mp4",
+      "url": "../videos/turntable_box_1_orbit_050_unmasked.mp4",
+      "gif_url": "../videos/turntable_box_1_orbit_050_unmasked.gif",
+      "size_mb": 8.32
+    },
+    {
+      "name": "Turntable Box 1 Orbit 100 Unmasked",
+      "filename": "turntable_box_1_orbit_100_unmasked.mp4",
+      "url": "../videos/turntable_box_1_orbit_100_unmasked.mp4",
+      "gif_url": "../videos/turntable_box_1_orbit_100_unmasked.gif",
+      "size_mb": 7.14
+    }
+  ],
+  "assets_3d": [
+    {
+      "name": "book_stack_1_orbit_100_splatfacto.splat",
+      "url": "../assets/book_stack_1_orbit_100_splatfacto.splat",
+      "format": "splat",
+      "size_mb": 2.9
+    },
+    {
+      "name": "box_1_orbit_100_splatfacto.splat",
+      "url": "../assets/box_1_orbit_100_splatfacto.splat",
+      "format": "splat",
+      "size_mb": 3.79
+    },
+    {
+      "name": "book_stack_1_orbit_100_splatfacto.ply",
+      "url": "../assets/book_stack_1_orbit_100_splatfacto.ply",
+      "format": "ply",
+      "size_mb": 22.47
+    },
+    {
+      "name": "box_1_orbit_100_splatfacto.ply",
+      "url": "../assets/box_1_orbit_100_splatfacto.ply",
+      "format": "ply",
+      "size_mb": 29.4
+    }
+  ],
+  "figures": [
+    {
+      "title": "Nerfacto Billboard Trap (rejection_sample_mask=True)",
+      "url": "../../professor_feedback/ieee_bundle/fig_nerfacto_rejection_mask_trap.png"
+    },
+    {
+      "title": "Rejection-Mask Ablation Recovery (box_1)",
+      "url": "../../professor_feedback/ieee_bundle/fig_rejection_mask_ablation_box_1.png"
+    },
+    {
+      "title": "shoe_1 Static-Desk Physical Rotation Proof",
+      "url": "../../professor_feedback/ieee_bundle/fig_shoe_1_physical_rotation_proof.png"
+    },
+    {
+      "title": "Head-to-Head: box_1 (f00)",
+      "url": "../../professor_feedback/ieee_bundle/fig_head_to_head_box_1_f00.png"
+    },
+    {
+      "title": "Head-to-Head: book_stack_1 (f10)",
+      "url": "../../professor_feedback/ieee_bundle/fig_head_to_head_book_stack_1_f10.png"
+    },
+    {
+      "title": "Sparsity Curves (80 -> 40 -> 20 Views)",
+      "url": "../../professor_feedback/ieee_bundle/fig_view_sparsity_curves.png"
+    },
+    {
+      "title": "Efficiency Pareto Frontier (L4 GPU)",
+      "url": "../../professor_feedback/ieee_bundle/fig_efficiency_pareto.png"
+    },
+    {
+      "title": "Trajectory & Motion Blur Sensitivity",
+      "url": "../../professor_feedback/ieee_bundle/fig_trajectory_blur_comparison.png"
+    },
+    {
+      "title": "Splatfacto Sparsity Strip: box_1",
+      "url": "../../professor_feedback/ieee_bundle/fig_sparsity_strip_box_1_splatfacto.png"
+    }
+  ],
+  "master_benchmark": [
+    {
+      "object_id": "box_1",
+      "experiment": "orbit_100",
+      "aligned_for_accuracy": "True",
+      "nerf_def_fg_psnr": "14.41",
+      "nerf_def_ssim": "0.5186",
+      "nerf_def_lpips": "0.1541",
+      "nerf_noapp_fg_psnr": "18.61",
+      "nerf_noapp_ssim": "0.6218",
+      "nerf_noapp_lpips": "0.1059",
+      "splat_fg_psnr": "23.76",
+      "splat_ssim": "0.6778",
+      "splat_lpips": "0.0763",
+      "delta_noapp_vs_def_db": "4.2",
+      "delta_splat_vs_noapp_db": "5.15",
+      "nerf_noapp_fps": "0.22",
+      "splat_fps": "126.83",
+      "splat_num_gaussians": "124297",
+      "notes": "Aligned"
+    },
+    {
+      "object_id": "box_1",
+      "experiment": "spiral_100",
+      "aligned_for_accuracy": "True",
+      "nerf_def_fg_psnr": "15.97",
+      "nerf_def_ssim": "0.5444",
+      "nerf_def_lpips": "0.1517",
+      "nerf_noapp_fg_psnr": "20.99",
+      "nerf_noapp_ssim": "0.6241",
+      "nerf_noapp_lpips": "0.0896",
+      "splat_fg_psnr": "22.79",
+      "splat_ssim": "0.637",
+      "splat_lpips": "0.0731",
+      "delta_noapp_vs_def_db": "5.02",
+      "delta_splat_vs_noapp_db": "1.8",
+      "nerf_noapp_fps": "0.22",
+      "splat_fps": "126.61",
+      "splat_num_gaussians": "150615",
+      "notes": "Aligned"
+    },
+    {
+      "object_id": "box_1",
+      "experiment": "blur_moderate_100",
+      "aligned_for_accuracy": "True",
+      "nerf_def_fg_psnr": "16.05",
+      "nerf_def_ssim": "0.5542",
+      "nerf_def_lpips": "0.1439",
+      "nerf_noapp_fg_psnr": "21.12",
+      "nerf_noapp_ssim": "0.6258",
+      "nerf_noapp_lpips": "0.0992",
+      "splat_fg_psnr": "23.5",
+      "splat_ssim": "0.6429",
+      "splat_lpips": "0.0923",
+      "delta_noapp_vs_def_db": "5.07",
+      "delta_splat_vs_noapp_db": "2.38",
+      "nerf_noapp_fps": "0.22",
+      "splat_fps": "134.19",
+      "splat_num_gaussians": "112622",
+      "notes": "Aligned"
+    },
+    {
+      "object_id": "box_1",
+      "experiment": "blur_heavy_100",
+      "aligned_for_accuracy": "True",
+      "nerf_def_fg_psnr": "14.8",
+      "nerf_def_ssim": "0.5514",
+      "nerf_def_lpips": "0.1535",
+      "nerf_noapp_fg_psnr": "17.69",
+      "nerf_noapp_ssim": "0.601",
+      "nerf_noapp_lpips": "0.1289",
+      "splat_fg_psnr": "23.73",
+      "splat_ssim": "0.6411",
+      "splat_lpips": "0.1168",
+      "delta_noapp_vs_def_db": "2.89",
+      "delta_splat_vs_noapp_db": "6.04",
+      "nerf_noapp_fps": "0.22",
+      "splat_fps": "132.95",
+      "splat_num_gaussians": "93701",
+      "notes": "Aligned"
+    },
+    {
+      "object_id": "box_1",
+      "experiment": "orbit_050",
+      "aligned_for_accuracy": "True",
+      "nerf_def_fg_psnr": "13.07",
+      "nerf_def_ssim": "0.4739",
+      "nerf_def_lpips": "0.1577",
+      "nerf_noapp_fg_psnr": "11.04",
+      "nerf_noapp_ssim": "0.4448",
+      "nerf_noapp_lpips": "0.1689",
+      "splat_fg_psnr": "21.63",
+      "splat_ssim": "0.6346",
+      "splat_lpips": "0.0913",
+      "delta_noapp_vs_def_db": "-2.03",
+      "delta_splat_vs_noapp_db": "10.59",
+      "nerf_noapp_fps": "0.22",
+      "splat_fps": "99.25",
+      "splat_num_gaussians": "165627",
+      "notes": "Aligned"
+    },
+    {
+      "object_id": "box_1",
+      "experiment": "orbit_025",
+      "aligned_for_accuracy": "True",
+      "nerf_def_fg_psnr": "12.78",
+      "nerf_def_ssim": "0.4569",
+      "nerf_def_lpips": "0.1551",
+      "nerf_noapp_fg_psnr": "11.75",
+      "nerf_noapp_ssim": "0.4382",
+      "nerf_noapp_lpips": "0.1546",
+      "splat_fg_psnr": "18.86",
+      "splat_ssim": "0.5726",
+      "splat_lpips": "0.1149",
+      "delta_noapp_vs_def_db": "-1.03",
+      "delta_splat_vs_noapp_db": "7.11",
+      "nerf_noapp_fps": "0.22",
+      "splat_fps": "98.67",
+      "splat_num_gaussians": "278086",
+      "notes": "Aligned"
+    },
+    {
+      "object_id": "book_stack_1",
+      "experiment": "orbit_100",
+      "aligned_for_accuracy": "True",
+      "nerf_def_fg_psnr": "11.69",
+      "nerf_def_ssim": "0.5548",
+      "nerf_def_lpips": "0.2224",
+      "nerf_noapp_fg_psnr": "20.02",
+      "nerf_noapp_ssim": "0.7898",
+      "nerf_noapp_lpips": "0.0669",
+      "splat_fg_psnr": "22.12",
+      "splat_ssim": "0.8187",
+      "splat_lpips": "0.0589",
+      "delta_noapp_vs_def_db": "8.33",
+      "delta_splat_vs_noapp_db": "2.1",
+      "nerf_noapp_fps": "0.22",
+      "splat_fps": "131.8",
+      "splat_num_gaussians": "95005",
+      "notes": "Aligned"
+    },
+    {
+      "object_id": "book_stack_1",
+      "experiment": "spiral_100",
+      "aligned_for_accuracy": "True",
+      "nerf_def_fg_psnr": "15.82",
+      "nerf_def_ssim": "0.6777",
+      "nerf_def_lpips": "0.1128",
+      "nerf_noapp_fg_psnr": "20.34",
+      "nerf_noapp_ssim": "0.793",
+      "nerf_noapp_lpips": "0.0757",
+      "splat_fg_psnr": "22.27",
+      "splat_ssim": "0.8236",
+      "splat_lpips": "0.0604",
+      "delta_noapp_vs_def_db": "4.52",
+      "delta_splat_vs_noapp_db": "1.93",
+      "nerf_noapp_fps": "0.22",
+      "splat_fps": "127.08",
+      "splat_num_gaussians": "105816",
+      "notes": "Aligned"
+    },
+    {
+      "object_id": "book_stack_1",
+      "experiment": "blur_moderate_100",
+      "aligned_for_accuracy": "True",
+      "nerf_def_fg_psnr": "16.68",
+      "nerf_def_ssim": "0.6597",
+      "nerf_def_lpips": "0.1086",
+      "nerf_noapp_fg_psnr": "19.88",
+      "nerf_noapp_ssim": "0.7859",
+      "nerf_noapp_lpips": "0.0906",
+      "splat_fg_psnr": "22.41",
+      "splat_ssim": "0.8254",
+      "splat_lpips": "0.0769",
+      "delta_noapp_vs_def_db": "3.2",
+      "delta_splat_vs_noapp_db": "2.53",
+      "nerf_noapp_fps": "0.22",
+      "splat_fps": "142.66",
+      "splat_num_gaussians": "80178",
+      "notes": "Aligned"
+    },
+    {
+      "object_id": "book_stack_1",
+      "experiment": "blur_heavy_100",
+      "aligned_for_accuracy": "True",
+      "nerf_def_fg_psnr": "15.89",
+      "nerf_def_ssim": "0.6547",
+      "nerf_def_lpips": "0.1234",
+      "nerf_noapp_fg_psnr": "19.27",
+      "nerf_noapp_ssim": "0.7663",
+      "nerf_noapp_lpips": "0.0968",
+      "splat_fg_psnr": "22.29",
+      "splat_ssim": "0.8175",
+      "splat_lpips": "0.0801",
+      "delta_noapp_vs_def_db": "3.38",
+      "delta_splat_vs_noapp_db": "3.02",
+      "nerf_noapp_fps": "0.22",
+      "splat_fps": "134.61",
+      "splat_num_gaussians": "96106",
+      "notes": "Aligned"
+    },
+    {
+      "object_id": "book_stack_1",
+      "experiment": "orbit_050",
+      "aligned_for_accuracy": "True",
+      "nerf_def_fg_psnr": "11.51",
+      "nerf_def_ssim": "0.5576",
+      "nerf_def_lpips": "0.2215",
+      "nerf_noapp_fg_psnr": "10.82",
+      "nerf_noapp_ssim": "0.5351",
+      "nerf_noapp_lpips": "0.2165",
+      "splat_fg_psnr": "21.53",
+      "splat_ssim": "0.8041",
+      "splat_lpips": "0.0644",
+      "delta_noapp_vs_def_db": "-0.69",
+      "delta_splat_vs_noapp_db": "10.71",
+      "nerf_noapp_fps": "0.22",
+      "splat_fps": "113.54",
+      "splat_num_gaussians": "110959",
+      "notes": "Aligned"
+    },
+    {
+      "object_id": "book_stack_1",
+      "experiment": "orbit_025",
+      "aligned_for_accuracy": "True",
+      "nerf_def_fg_psnr": "11.08",
+      "nerf_def_ssim": "0.5268",
+      "nerf_def_lpips": "0.2217",
+      "nerf_noapp_fg_psnr": "10.25",
+      "nerf_noapp_ssim": "0.5216",
+      "nerf_noapp_lpips": "0.2183",
+      "splat_fg_psnr": "20.21",
+      "splat_ssim": "0.7821",
+      "splat_lpips": "0.0734",
+      "delta_noapp_vs_def_db": "-0.83",
+      "delta_splat_vs_noapp_db": "9.96",
+      "nerf_noapp_fps": "0.22",
+      "splat_fps": "115.36",
+      "splat_num_gaussians": "111943",
+      "notes": "Aligned"
+    },
+    {
+      "object_id": "shoe_1",
+      "experiment": "orbit_100",
+      "aligned_for_accuracy": "False",
+      "nerf_def_fg_psnr": "10.91",
+      "nerf_def_ssim": "0.5579",
+      "nerf_def_lpips": "0.2148",
+      "nerf_noapp_fg_psnr": "",
+      "nerf_noapp_ssim": "",
+      "nerf_noapp_lpips": "",
+      "splat_fg_psnr": "10.49",
+      "splat_ssim": "0.5722",
+      "splat_lpips": "0.2136",
+      "delta_noapp_vs_def_db": "",
+      "delta_splat_vs_noapp_db": "",
+      "nerf_noapp_fps": "",
+      "splat_fps": "238.23",
+      "splat_num_gaussians": "87759",
+      "notes": "Excluded from pooled accuracy: Joint-SfM cross-take pose offset (~40-60px); no_app rerun skipped"
+    },
+    {
+      "object_id": "shoe_1",
+      "experiment": "spiral_100",
+      "aligned_for_accuracy": "False",
+      "nerf_def_fg_psnr": "10.8",
+      "nerf_def_ssim": "0.5479",
+      "nerf_def_lpips": "0.219",
+      "nerf_noapp_fg_psnr": "",
+      "nerf_noapp_ssim": "",
+      "nerf_noapp_lpips": "",
+      "splat_fg_psnr": "10.47",
+      "splat_ssim": "0.5766",
+      "splat_lpips": "0.218",
+      "delta_noapp_vs_def_db": "",
+      "delta_splat_vs_noapp_db": "",
+      "nerf_noapp_fps": "",
+      "splat_fps": "239.89",
+      "splat_num_gaussians": "87640",
+      "notes": "Excluded from pooled accuracy: Joint-SfM cross-take pose offset (~40-60px); no_app rerun skipped"
+    },
+    {
+      "object_id": "shoe_1",
+      "experiment": "blur_moderate_100",
+      "aligned_for_accuracy": "True",
+      "nerf_def_fg_psnr": "10.07",
+      "nerf_def_ssim": "0.561",
+      "nerf_def_lpips": "0.2259",
+      "nerf_noapp_fg_psnr": "18.27",
+      "nerf_noapp_ssim": "0.7833",
+      "nerf_noapp_lpips": "0.1227",
+      "splat_fg_psnr": "23.14",
+      "splat_ssim": "0.8276",
+      "splat_lpips": "0.1042",
+      "delta_noapp_vs_def_db": "8.2",
+      "delta_splat_vs_noapp_db": "4.87",
+      "nerf_noapp_fps": "0.71",
+      "splat_fps": "254.28",
+      "splat_num_gaussians": "80970",
+      "notes": "Aligned"
+    },
+    {
+      "object_id": "shoe_1",
+      "experiment": "blur_heavy_100",
+      "aligned_for_accuracy": "True",
+      "nerf_def_fg_psnr": "9.46",
+      "nerf_def_ssim": "0.562",
+      "nerf_def_lpips": "0.2333",
+      "nerf_noapp_fg_psnr": "15.98",
+      "nerf_noapp_ssim": "0.7475",
+      "nerf_noapp_lpips": "0.1461",
+      "splat_fg_psnr": "22.83",
+      "splat_ssim": "0.8207",
+      "splat_lpips": "0.1144",
+      "delta_noapp_vs_def_db": "6.52",
+      "delta_splat_vs_noapp_db": "6.85",
+      "nerf_noapp_fps": "0.71",
+      "splat_fps": "261.91",
+      "splat_num_gaussians": "73883",
+      "notes": "Aligned"
+    },
+    {
+      "object_id": "shoe_1",
+      "experiment": "orbit_050",
+      "aligned_for_accuracy": "False",
+      "nerf_def_fg_psnr": "9.81",
+      "nerf_def_ssim": "0.5383",
+      "nerf_def_lpips": "0.2276",
+      "nerf_noapp_fg_psnr": "",
+      "nerf_noapp_ssim": "",
+      "nerf_noapp_lpips": "",
+      "splat_fg_psnr": "10.5",
+      "splat_ssim": "0.5657",
+      "splat_lpips": "0.2131",
+      "delta_noapp_vs_def_db": "",
+      "delta_splat_vs_noapp_db": "",
+      "nerf_noapp_fps": "",
+      "splat_fps": "247.87",
+      "splat_num_gaussians": "100572",
+      "notes": "Excluded from pooled accuracy: Joint-SfM cross-take pose offset (~40-60px); no_app rerun skipped"
+    },
+    {
+      "object_id": "shoe_1",
+      "experiment": "orbit_025",
+      "aligned_for_accuracy": "False",
+      "nerf_def_fg_psnr": "10.16",
+      "nerf_def_ssim": "0.5208",
+      "nerf_def_lpips": "0.2373",
+      "nerf_noapp_fg_psnr": "",
+      "nerf_noapp_ssim": "",
+      "nerf_noapp_lpips": "",
+      "splat_fg_psnr": "10.71",
+      "splat_ssim": "0.5599",
+      "splat_lpips": "0.2111",
+      "delta_noapp_vs_def_db": "",
+      "delta_splat_vs_noapp_db": "",
+      "nerf_noapp_fps": "",
+      "splat_fps": "225.65",
+      "splat_num_gaussians": "126343",
+      "notes": "Excluded from pooled accuracy: Joint-SfM cross-take pose offset (~40-60px); no_app rerun skipped"
+    },
+    {
+      "object_id": "POOLED_ALIGNED_DENSE_80V (n=10)",
+      "experiment": "MEAN",
+      "aligned_for_accuracy": "True",
+      "nerf_def_fg_psnr": "14.08",
+      "nerf_def_ssim": "0.5838",
+      "nerf_def_lpips": "0.163",
+      "nerf_noapp_fg_psnr": "19.22",
+      "nerf_noapp_ssim": "0.7139",
+      "nerf_noapp_lpips": "0.1022",
+      "splat_fg_psnr": "22.88",
+      "splat_ssim": "0.7532",
+      "splat_lpips": "0.0853",
+      "delta_noapp_vs_def_db": "5.14",
+      "delta_splat_vs_noapp_db": "3.66",
+      "nerf_noapp_fps": "0.32",
+      "splat_fps": "157.29",
+      "splat_num_gaussians": "101319",
+      "notes": "box_1 (4) + book_stack_1 (4) + shoe_1 blur (2)"
+    },
+    {
+      "object_id": "POOLED_ALIGNED_SPARSE_40V (n=2)",
+      "experiment": "MEAN",
+      "aligned_for_accuracy": "True",
+      "nerf_def_fg_psnr": "12.29",
+      "nerf_def_ssim": "0.5157",
+      "nerf_def_lpips": "0.1896",
+      "nerf_noapp_fg_psnr": "10.93",
+      "nerf_noapp_ssim": "0.4899",
+      "nerf_noapp_lpips": "0.1927",
+      "splat_fg_psnr": "21.58",
+      "splat_ssim": "0.7194",
+      "splat_lpips": "0.0779",
+      "delta_noapp_vs_def_db": "-1.36",
+      "delta_splat_vs_noapp_db": "10.65",
+      "nerf_noapp_fps": "0.22",
+      "splat_fps": "106.4",
+      "splat_num_gaussians": "138293",
+      "notes": "box_1 orbit_050 + book_stack_1 orbit_050"
+    },
+    {
+      "object_id": "POOLED_ALIGNED_SPARSE_20V (n=2)",
+      "experiment": "MEAN",
+      "aligned_for_accuracy": "True",
+      "nerf_def_fg_psnr": "11.93",
+      "nerf_def_ssim": "0.4919",
+      "nerf_def_lpips": "0.1884",
+      "nerf_noapp_fg_psnr": "11.0",
+      "nerf_noapp_ssim": "0.4799",
+      "nerf_noapp_lpips": "0.1865",
+      "splat_fg_psnr": "19.54",
+      "splat_ssim": "0.6774",
+      "splat_lpips": "0.0942",
+      "delta_noapp_vs_def_db": "-0.93",
+      "delta_splat_vs_noapp_db": "8.54",
+      "nerf_noapp_fps": "0.22",
+      "splat_fps": "107.02",
+      "splat_num_gaussians": "195014",
+      "notes": "box_1 orbit_025 + book_stack_1 orbit_025"
+    }
+  ],
+  "shoe_physical_rotation": {
+    "orbit": {
+      "best_pair": "orbit_00052.png -> holdout_00035.png",
+      "num_matched_frames": 5,
+      "best_desk_inliers": 636,
+      "best_desk_rmse_px": 1.542,
+      "best_corner_disp_px": 149.97,
+      "best_mask_pca_yaw_deg": -12.18,
+      "best_fg_sift_yaw_deg": -11.97,
+      "best_centroid_shift_cm": 2.29,
+      "best_mask_iou": 0.631,
+      "median_mask_pca_yaw_deg": -14.24,
+      "median_centroid_shift_cm": 1.87,
+      "median_mask_iou": 0.6123,
+      "median_desk_rmse_px": 1.364,
+      "median_desk_inliers": 558
+    },
+    "spiral": {
+      "best_pair": "spiral_00057.png -> holdout_00027.png",
+      "num_matched_frames": 3,
+      "best_desk_inliers": 1422,
+      "best_desk_rmse_px": 0.666,
+      "best_corner_disp_px": 97.78,
+      "best_mask_pca_yaw_deg": -27.02,
+      "best_fg_sift_yaw_deg": -15.14,
+      "best_centroid_shift_cm": 2.07,
+      "best_mask_iou": 0.5204,
+      "median_mask_pca_yaw_deg": -25.8,
+      "median_centroid_shift_cm": 1.61,
+      "median_mask_iou": 0.5445,
+      "median_desk_rmse_px": 1.031,
+      "median_desk_inliers": 1112
+    },
+    "blur_moderate": {
+      "best_pair": "blur_moderate_00042.png -> holdout_00027.png",
+      "num_matched_frames": 5,
+      "best_desk_inliers": 585,
+      "best_desk_rmse_px": 1.016,
+      "best_corner_disp_px": 144.62,
+      "best_mask_pca_yaw_deg": 0.33,
+      "best_fg_sift_yaw_deg": 0.09,
+      "best_centroid_shift_cm": 0.81,
+      "best_mask_iou": 0.8532,
+      "median_mask_pca_yaw_deg": -0.04,
+      "median_centroid_shift_cm": 0.99,
+      "median_mask_iou": 0.7984,
+      "median_desk_rmse_px": 1.424,
+      "median_desk_inliers": 278
+    },
+    "blur_heavy": {
+      "best_pair": "blur_heavy_00027.png -> holdout_00031.png",
+      "num_matched_frames": 2,
+      "best_desk_inliers": 304,
+      "best_desk_rmse_px": 1.178,
+      "best_corner_disp_px": 120.0,
+      "best_mask_pca_yaw_deg": -1.85,
+      "best_fg_sift_yaw_deg": 1.72,
+      "best_centroid_shift_cm": 0.5,
+      "best_mask_iou": 0.913,
+      "median_mask_pca_yaw_deg": 0.34,
+      "median_centroid_shift_cm": 0.64,
+      "median_mask_iou": 0.8974,
+      "median_desk_rmse_px": 1.266,
+      "median_desk_inliers": 212
+    }
+  },
+  "rejection_mask_forensics": [
+    {
+      "object_id": "book_stack_1",
+      "experiment": "blur_heavy_100",
+      "num_rendered_frames": "6",
+      "fg_psnr_27v_mean": "19.27",
+      "fg_area_pct": "28.99",
+      "bg_area_pct": "71.01",
+      "unmasked_bg_nonblack_pct": "99.46",
+      "unmasked_bg_grad_mean": "43.29",
+      "unmasked_bg_psnr_vs_gt": "12.8"
+    },
+    {
+      "object_id": "book_stack_1",
+      "experiment": "blur_moderate_100",
+      "num_rendered_frames": "6",
+      "fg_psnr_27v_mean": "19.88",
+      "fg_area_pct": "28.99",
+      "bg_area_pct": "71.01",
+      "unmasked_bg_nonblack_pct": "99.54",
+      "unmasked_bg_grad_mean": "42.64",
+      "unmasked_bg_psnr_vs_gt": "12.05"
+    },
+    {
+      "object_id": "book_stack_1",
+      "experiment": "orbit_025",
+      "num_rendered_frames": "6",
+      "fg_psnr_27v_mean": "10.25",
+      "fg_area_pct": "28.99",
+      "bg_area_pct": "71.01",
+      "unmasked_bg_nonblack_pct": "99.81",
+      "unmasked_bg_grad_mean": "36.62",
+      "unmasked_bg_psnr_vs_gt": "10.76"
+    },
+    {
+      "object_id": "book_stack_1",
+      "experiment": "orbit_050",
+      "num_rendered_frames": "6",
+      "fg_psnr_27v_mean": "10.82",
+      "fg_area_pct": "28.99",
+      "bg_area_pct": "71.01",
+      "unmasked_bg_nonblack_pct": "99.87",
+      "unmasked_bg_grad_mean": "35.73",
+      "unmasked_bg_psnr_vs_gt": "10.42"
+    },
+    {
+      "object_id": "book_stack_1",
+      "experiment": "orbit_100",
+      "num_rendered_frames": "6",
+      "fg_psnr_27v_mean": "20.02",
+      "fg_area_pct": "28.99",
+      "bg_area_pct": "71.01",
+      "unmasked_bg_nonblack_pct": "99.88",
+      "unmasked_bg_grad_mean": "45.49",
+      "unmasked_bg_psnr_vs_gt": "13.28"
+    },
+    {
+      "object_id": "book_stack_1",
+      "experiment": "spiral_100",
+      "num_rendered_frames": "6",
+      "fg_psnr_27v_mean": "20.34",
+      "fg_area_pct": "28.99",
+      "bg_area_pct": "71.01",
+      "unmasked_bg_nonblack_pct": "99.91",
+      "unmasked_bg_grad_mean": "49.0",
+      "unmasked_bg_psnr_vs_gt": "12.96"
+    },
+    {
+      "object_id": "box_1",
+      "experiment": "blur_heavy_100",
+      "num_rendered_frames": "6",
+      "fg_psnr_27v_mean": "17.69",
+      "fg_area_pct": "22.84",
+      "bg_area_pct": "77.16",
+      "unmasked_bg_nonblack_pct": "99.62",
+      "unmasked_bg_grad_mean": "20.05",
+      "unmasked_bg_psnr_vs_gt": "11.89"
+    },
+    {
+      "object_id": "box_1",
+      "experiment": "blur_moderate_100",
+      "num_rendered_frames": "6",
+      "fg_psnr_27v_mean": "21.12",
+      "fg_area_pct": "22.84",
+      "bg_area_pct": "77.16",
+      "unmasked_bg_nonblack_pct": "98.99",
+      "unmasked_bg_grad_mean": "26.76",
+      "unmasked_bg_psnr_vs_gt": "12.46"
+    },
+    {
+      "object_id": "box_1",
+      "experiment": "orbit_025",
+      "num_rendered_frames": "6",
+      "fg_psnr_27v_mean": "11.75",
+      "fg_area_pct": "22.84",
+      "bg_area_pct": "77.16",
+      "unmasked_bg_nonblack_pct": "99.35",
+      "unmasked_bg_grad_mean": "45.78",
+      "unmasked_bg_psnr_vs_gt": "10.85"
+    },
+    {
+      "object_id": "box_1",
+      "experiment": "orbit_050",
+      "num_rendered_frames": "6",
+      "fg_psnr_27v_mean": "11.04",
+      "fg_area_pct": "22.84",
+      "bg_area_pct": "77.16",
+      "unmasked_bg_nonblack_pct": "99.4",
+      "unmasked_bg_grad_mean": "45.2",
+      "unmasked_bg_psnr_vs_gt": "10.72"
+    },
+    {
+      "object_id": "box_1",
+      "experiment": "orbit_100",
+      "num_rendered_frames": "6",
+      "fg_psnr_27v_mean": "18.61",
+      "fg_area_pct": "22.84",
+      "bg_area_pct": "77.16",
+      "unmasked_bg_nonblack_pct": "99.84",
+      "unmasked_bg_grad_mean": "31.78",
+      "unmasked_bg_psnr_vs_gt": "11.67"
+    },
+    {
+      "object_id": "box_1",
+      "experiment": "spiral_100",
+      "num_rendered_frames": "6",
+      "fg_psnr_27v_mean": "20.99",
+      "fg_area_pct": "22.84",
+      "bg_area_pct": "77.16",
+      "unmasked_bg_nonblack_pct": "99.9",
+      "unmasked_bg_grad_mean": "28.71",
+      "unmasked_bg_psnr_vs_gt": "12.32"
+    },
+    {
+      "object_id": "shoe_1",
+      "experiment": "blur_heavy_100",
+      "num_rendered_frames": "6",
+      "fg_psnr_27v_mean": "15.98",
+      "fg_area_pct": "27.79",
+      "bg_area_pct": "72.21",
+      "unmasked_bg_nonblack_pct": "98.25",
+      "unmasked_bg_grad_mean": "47.95",
+      "unmasked_bg_psnr_vs_gt": "11.5"
+    },
+    {
+      "object_id": "shoe_1",
+      "experiment": "blur_moderate_100",
+      "num_rendered_frames": "6",
+      "fg_psnr_27v_mean": "18.27",
+      "fg_area_pct": "27.79",
+      "bg_area_pct": "72.21",
+      "unmasked_bg_nonblack_pct": "99.11",
+      "unmasked_bg_grad_mean": "45.82",
+      "unmasked_bg_psnr_vs_gt": "12.19"
+    }
+  ]
+}

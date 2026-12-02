@@ -1,0 +1,18 @@
+{
+  "source_ply": "/content/project_r2/roadmap2_outputs/assets/box_1_orbit_100_splatfacto.ply",
+  "output_splat": "/content/project_r2/roadmap2_outputs/assets/box_1_orbit_100_splatfacto.splat",
+  "input_gaussians": 124296,
+  "exported_gaussians": 124270,
+  "ply_size_mb": 29.4,
+  "splat_size_mb": 3.79,
+  "bbox_min": [
+    -9.4027,
+    -9.0053,
+    -8.787
+  ],
+  "bbox_max": [
+    14.8224,
+    12.3141,
+    6.7556
+  ]
+}

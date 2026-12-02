@@ -1,0 +1,16 @@
+condition,rank,source_frame,reference_frame,desk_inliers,desk_rmse_px,corner_disp_px,mask_pca_yaw_deg,fg_sift_yaw_deg,fg_sift_inliers,centroid_shift_px,centroid_shift_cm,mask_iou
+orbit,1,orbit_00052.png,holdout_00035.png,636,1.542,149.97,-12.18,-11.97,23,158.68,2.29,0.631
+orbit,2,orbit_00069.png,holdout_00026.png,768,1.364,155.45,-28.37,-26.17,16,64.17,1.46,0.5261
+orbit,3,orbit_00053.png,holdout_00036.png,355,1.218,164.51,-12.91,-15.12,35,121.29,1.67,0.6123
+orbit,4,orbit_00049.png,holdout_00026.png,558,1.532,177.46,-27.34,-14.07,16,85.72,1.94,0.5202
+orbit,5,orbit_00024.png,holdout_00031.png,179,1.357,216.62,-14.24,-9.51,15,118.63,1.87,0.6798
+spiral,1,spiral_00057.png,holdout_00027.png,1422,0.666,97.78,-27.02,-15.14,15,93.49,2.07,0.5204
+spiral,2,spiral_00056.png,holdout_00027.png,1112,1.031,143.65,-25.8,-19.33,28,69.09,1.53,0.5445
+spiral,3,spiral_00062.png,holdout_00035.png,485,1.278,181.58,-12.02,-15.53,17,111.73,1.61,0.5989
+blur_moderate,1,blur_moderate_00042.png,holdout_00027.png,585,1.016,144.62,0.33,0.09,10,36.75,0.81,0.8532
+blur_moderate,2,blur_moderate_00021.png,holdout_00031.png,278,1.094,153.96,-2.67,5.37,52,58.54,0.92,0.8539
+blur_moderate,3,blur_moderate_00060.png,holdout_00026.png,255,1.563,182.91,-0.04,0.45,7,52.58,1.19,0.7984
+blur_moderate,4,blur_moderate_00061.png,holdout_00027.png,255,1.424,191.32,-0.38,,0,44.73,0.99,0.7898
+blur_moderate,5,blur_moderate_00080.png,holdout_00036.png,427,1.86,212.93,4.97,2.77,10,167.95,2.32,0.5407
+blur_heavy,1,blur_heavy_00027.png,holdout_00031.png,304,1.178,120.0,-1.85,1.72,82,31.5,0.5,0.913
+blur_heavy,2,blur_heavy_00026.png,holdout_00031.png,120,1.354,171.76,2.54,0.29,27,48.83,0.77,0.8818

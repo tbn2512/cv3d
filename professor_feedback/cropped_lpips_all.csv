@@ -1,0 +1,15 @@
+object_id,experiment,method,num_frames,fg_psnr_mean,masked_psnr_mean,ssim_mean,full_lpips_mean,cropped_lpips_mean,lpips_dilution_ratio,fg_area_fraction_mean,bg_area_fraction_mean,bg_nonblack_fraction_mean,source_suite
+book_stack_1,blur_heavy_100,nerfacto,6,20.01,25.4,0.7813,0.0887,0.2036,2.295,0.2899,0.7101,0.9946,nerfacto_no_app
+book_stack_1,blur_moderate_100,nerfacto,6,20.22,25.61,0.785,0.0886,0.2017,2.277,0.2899,0.7101,0.9954,nerfacto_no_app
+book_stack_1,orbit_025,nerfacto,6,9.91,15.3,0.5218,0.2196,0.5043,2.296,0.2899,0.7101,0.9981,nerfacto_no_app
+book_stack_1,orbit_050,nerfacto,6,10.93,16.32,0.5423,0.2133,0.4941,2.316,0.2899,0.7101,0.9987,nerfacto_no_app
+book_stack_1,orbit_100,nerfacto,6,19.21,24.6,0.7794,0.0737,0.1658,2.25,0.2899,0.7101,0.9988,nerfacto_no_app
+book_stack_1,spiral_100,nerfacto,6,20.22,25.62,0.7945,0.0753,0.1691,2.246,0.2899,0.7101,0.9991,nerfacto_no_app
+box_1,blur_heavy_100,nerfacto,6,18.52,25.09,0.5757,0.1348,0.409,3.034,0.2284,0.7716,0.9962,nerfacto_no_app
+box_1,blur_moderate_100,nerfacto,6,21.04,27.62,0.5962,0.1084,0.3462,3.194,0.2284,0.7716,0.9899,nerfacto_no_app
+box_1,orbit_025,nerfacto,6,11.77,18.34,0.4321,0.1539,0.4813,3.127,0.2284,0.7716,0.9935,nerfacto_no_app
+box_1,orbit_050,nerfacto,6,12.02,18.59,0.4449,0.1744,0.5358,3.072,0.2284,0.7716,0.994,nerfacto_no_app
+box_1,orbit_100,nerfacto,6,19.42,26.0,0.6196,0.1029,0.3412,3.316,0.2284,0.7716,0.9984,nerfacto_no_app
+box_1,spiral_100,nerfacto,6,18.45,25.02,0.5661,0.1188,0.3471,2.922,0.2284,0.7716,0.999,nerfacto_no_app
+shoe_1,blur_heavy_100,nerfacto,6,16.16,21.83,0.7661,0.1482,0.2725,1.839,0.2779,0.7221,0.9825,nerfacto_no_app
+shoe_1,blur_moderate_100,nerfacto,6,16.59,22.26,0.7734,0.1349,0.2496,1.85,0.2779,0.7221,0.9911,nerfacto_no_app

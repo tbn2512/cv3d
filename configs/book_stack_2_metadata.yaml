@@ -14,8 +14,8 @@ lens: main_1x (24mm, f/1.78)
 resolution: 3840x2160 (decoded upright portrait 2160x3840)
 frame_rate_fps: 25
 iso: 100 (clean & holdout) / 64 (blur conditions)
-white_balance_kelvin: 5510
-white_balance_tint: 46
+white_balance_kelvin: 5500
+white_balance_tint: 47
 focus: locked
 codec: Apple ProRes 422 HQ
 color_space: Rec.709 SDR
